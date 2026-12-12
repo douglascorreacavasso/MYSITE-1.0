@@ -1,3 +1,8 @@
+## V5.7.2 — Desafio progressivo e homologação funcional das plataformas
+
+- Uma plataforma fixa por grupo e outra segura fixa ou móvel, mais uma mutante; maior diversidade sem bloquear rota. Vida automática somente a cada terceiro guardião, corações menos frequentes, chefes com resistência progressiva, inimigos mais resistentes/rápidos e ataques mais intensos com avanço. Em paisagem os comandos ficam nas margens laterais reservadas, liberando altura. Spin com face projetada. Cache 5.7.2.
+- Comparativo de 100.000 passos com controlador simples, mesma semente, teste funcional dos onze tipos e 240 sucessões forçadas: {"before":{"lost":8,"wins":47,"maxAltMeters":3007,"maxEntities":82},"after":{"lost":14,"wins":39,"maxAltMeters":3457,"maxEntities":85},"behavior":{"still":"OK","slide":"OK","spin":"OK","hop":"OK","vanish":"OK","zigzag":"OK","trap":"OK","spring":"OK","ice":"OK","fire":"OK","thorn":"OK"},"forced":240}. Não equivale a teste físico ou qualidade percebida.
+
 ## V5.7.1 — Estufa transitável e envelhecimento de vidro
 
 - Jardim: plantas deslocadas das travessias para estantes laterais, corredores e ligação H preservados; colisão com plantas, estantes, objetos e lago. 22 estantes de madeira com níveis, cogumelos variados, vasos de ervas, ramos secos suspensos e vassouras. Espantalhos redesenhados em tecido, palha, chapéu e travessa, posicionados fora da passagem. Vidros substituem gosma animada por manchas amplas escuras, amarelamento, arranhões e focos de mofo estático. Salas restantes: ganho de som aumentado com compressor, sons de interação e respeito à preferência geral na primeira interação. Plataformas opcionais herdam tipo e parâmetros; centro de rotação acompanha jogador. Cache 5.7.1.
