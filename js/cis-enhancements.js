@@ -1,12 +1,14 @@
 (() => {
   'use strict';
-  if (window.__cisEnhancements) return;
+  if (window.__cisEnhancements || new URLSearchParams(location.search).has('portal-preview')) return;
   window.__cisEnhancements = true;
 
   const root = document.documentElement;
   const reduceSystem = matchMedia('(prefers-reduced-motion: reduce)');
-  let motionOff = reduceSystem.matches || localStorage.getItem('mysite-motion') === 'off';
-  let contrast = localStorage.getItem('mysite-contrast') === 'on';
+  const readPref = k => {try{return localStorage.getItem(k)}catch{return null}};
+  const writePref = (k,v) => {try{localStorage.setItem(k,v)}catch{}};
+  let motionOff = reduceSystem.matches || readPref('mysite-motion') === 'off';
+  let contrast = readPref('mysite-contrast') === 'on';
   let frame = 0;
 
   root.classList.add('cis-enhanced');
@@ -58,11 +60,11 @@
     if (!action) return;
     if (action === 'motion') {
       motionOff = !motionOff;
-      localStorage.setItem('mysite-motion', motionOff ? 'off' : 'on');
+      writePref('mysite-motion', motionOff ? 'off' : 'on');
       applyPrefs();
     } else if (action === 'contrast') {
       contrast = !contrast;
-      localStorage.setItem('mysite-contrast', contrast ? 'on' : 'off');
+      writePref('mysite-contrast', contrast ? 'on' : 'off');
       applyPrefs();
     } else if (action === 'fullscreen') {
       try {
@@ -126,13 +128,13 @@
     if (event.altKey && event.key.toLowerCase() === 'm') {
       event.preventDefault();
       motionOff = !motionOff;
-      localStorage.setItem('mysite-motion', motionOff ? 'off' : 'on');
+      writePref('mysite-motion', motionOff ? 'off' : 'on');
       applyPrefs();
     }
     if (event.altKey && event.key.toLowerCase() === 'c') {
       event.preventDefault();
       contrast = !contrast;
-      localStorage.setItem('mysite-contrast', contrast ? 'on' : 'off');
+      writePref('mysite-contrast', contrast ? 'on' : 'off');
       applyPrefs();
     }
   });

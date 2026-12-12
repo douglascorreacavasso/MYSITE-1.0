@@ -182,3 +182,6 @@ html.cis-enhanced {
   #cis-access { right: 8px; bottom: 8px; }
   #cis-access > button { min-width: 38px; min-height: 38px; }
 }
+
+/* V5.1: keep auxiliary controls away from triangular portal targets. */
+body.mystic-wind #cis-access{visibility:hidden} @media(max-width:600px),(max-height:480px){#cis-access>button{min-width:44px;min-height:44px}body[data-room] #cis-access{bottom:64px;right:6px}#cis-access-panel{max-height:70dvh;overflow:auto}}

@@ -144,3 +144,7 @@ body[data-room=alquimia] .rack26{background:linear-gradient(90deg,#0e0a13aa,tran
 
 /* V4.7 — secret archive, same circular library. */
 .archive47{position:absolute;z-index:14;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,440px);max-height:82%;overflow:auto;padding:26px;background:radial-gradient(ellipse,#c1a27d,#8c684d);color:#302128;border:8px double #563b32;box-shadow:0 10px 60px #07050b,inset 0 0 30px #67472d;text-align:center}.archive47 p{line-height:1.6;font-style:italic}.archive47 small{display:block;margin:16px}.archive47 .tool{margin:auto}
+
+/* V5.1: touch controls stay above the eye and within narrow viewports. */
+@media(max-width:600px),(max-height:480px){.walk-controls{width:max-content;max-width:calc(100vw - 12px);flex-wrap:wrap;justify-content:center;gap:4px;bottom:max(72px,calc(env(safe-area-inset-bottom) + 66px))}.walk-controls .tool{width:44px;height:44px;flex:0 0 44px}.controls .tool{min-width:42px;min-height:42px}.booknav .tool,.mixbuttons .tool{min-height:44px}.note{bottom:max(126px,21vh)}}
+@media(max-width:350px){.walk-controls{max-width:202px}.note{bottom:170px}}

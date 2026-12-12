@@ -1,3 +1,7 @@
+# MYSITE V5.1 — Portal e Ascensão sem fim
+
+A entrada principal é o triângulo com Iniciar, sem autenticação. Textos preservados em `textos.html`. Portal triangular responsivo, sons e vibração quando suportados; escalada contínua com guardiões sucessivos, poderes evolutivos e plataformas móveis. [Histórico e validação](documentos/HISTORICO.md).
+
 # MYSITE V5.0 — Ascensão do Caçador
 
 Novo modo principal de escalada procedural infinita, poder de disparo desbloqueável, inimigos com vida e chefe com três barras. O modo clássico de sobrevivência continua disponível na tela inicial do jogo. Vitória registrada na Biblioteca e ajuste de identidade dos espécimes do Jardim. [Histórico e validação](documentos/HISTORICO.md).

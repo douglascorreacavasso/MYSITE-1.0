@@ -1,1 +1,16 @@
-{"name":"MYSITE — Nuvem de notícias","short_name":"MYSITE","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#090e1b","theme_color":"#090e1b","icons":[{"src":"imagens/icone/android-icon-192x192.png","sizes":"192x192","type":"image/png"}]}
+{
+  "name": "MYSITE — Portal",
+  "short_name": "MYSITE",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090e1b",
+  "theme_color": "#090e1b",
+  "icons": [
+    {
+      "src": "imagens/icone/android-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
