@@ -1,3 +1,7 @@
+# MYSITE V3.7 — jardim e mecanismos do tempo
+
+Novos canteiros de rosas e campânulas, dois relógios independentes (placas basculantes e anel de 24 horas), correção das frequências sonoras das flores. A versão mantém os ambientes anteriores.
+
 # MYSITE V3.6 — jardim vivo e relógios históricos
 
 Abra `index.html` ou `preview-completo.html` para explorar a versão hospedada. As prévias portáteis completas da V3.6 estão no pacote ZIP entregue separadamente; as prévias antigas V3.1 foram preservadas em `legado-v31/`. As capturas históricas integrais também permanecem no ZIP. A [captura atual](documentos/testes-v36/visao-geral.jpg) está disponível no repositório. [Relatório de melhorias e validação](documentos/testes-v36/RELATORIO.md). Autenticação real e coleta online necessitam de servidor.
