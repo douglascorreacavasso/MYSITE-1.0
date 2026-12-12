@@ -1,3 +1,9 @@
+## V5.7 — Ascensão quadrada, plataformas evolutivas e som do portal
+
+- Campo lógico 960×960, três faixas com alturas alternadas, dois apoios estáveis por conjunto e um mutável; câmera acompanha descida limitada, salto diagonal ampliado, disparo para baixo (↓+Espaço ou Abaixo), inimigos também abaixo. Onze tipos, incluindo spin por projeção horizontal, salto vertical, desaparecimento, zigue-zague, alçapão, mola, gelo, fogo e espinhos. Parâmetros herdados em arquivo de 96 genomas, rota segura, maior pressão e menor frequência de vida. Controles fora do campo.
+- Portal: ganho maior, compressor, harmônicos e vento filtrado. Jogo: efeitos mais audíveis. Cache 5.7. Textos e galeria original não editados; áudio compartilhado do portal.
+- Testes: {"syntax":"OK","square":[960,960],"downward":true,"diagonal":true,"platformKinds":["still","zigzag","slide","spring","spin","trap","hop","thorn","vanish","fire","ice"],"threeLaneRows":203,"forced":240,"platformArchive":96}. Sem homologação de imagem, áudio ou toque em dispositivo.
+
 ## V5.6.1 — Recortes de artes ancestrais
 
 - Além das superfícies paramétricas do genoma, dois recortes das artes reais dos dez chefes anteriores são compostos no corpo do descendente, com máscara poligonal ou elíptica e transparência controlada. Deformação radial discreta evolui por fase, e padrões de pontos passam a admitir deslocamento entre linhas. Tudo confinado ao retângulo do chefe. Cache 5.6.1. Sintaxe e execução de desenho com contexto Canvas simulado; não constitui inspeção visual real.
