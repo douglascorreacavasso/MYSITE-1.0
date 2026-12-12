@@ -1,3 +1,7 @@
+# MYSITE V4.6 — vidros sombrios e trajetórias distintas
+
+[Relatório da rodada](documentos/testes-v46/RELATORIO.md). Ritmos de jardinagem, objetos examináveis, escorrimentos animados e três padrões de inimigos. Demais ambientes preservados.
+
 # MYSITE V4.5 — jardineiros e criaturas de papel
 
 [Relatório da rodada](documentos/testes-v45/RELATORIO.md). Transplante de cultivares existentes e inimigos diferenciados por mundo. Mantidos os demais ambientes.

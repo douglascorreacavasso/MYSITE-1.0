@@ -1,0 +1,5 @@
+# V4.6 — Vidros sombrios e trajetórias distintas
+
+Jardim: quatro ritmos de trabalho alternados por gnomo, destinos laterais, conservação do espécime, gotas escuras animadas nos vidros próximos, interação com seis categorias de objetos cenográficos. Mantidos os 200 cultivares e os 101 grupos. Jogo: olhos perseguem, engrenagens avançam em linha horizontal e criaturas aladas oscilam durante o voo. Avisos visuais diferenciados e textura de papel pré-calculada. Cache shell 4.6; notícias preservadas.
+
+Validação: 6/6 verificações na prévia portátil em cada uma das resoluções 1280×800 e 390×844, sem erros JavaScript observados; 37.800 amostras determinísticas das funções de movimento (36.000 de jardineiros e 1.800 de inimigos); 6/6 testes do leitor; sintaxe JavaScript aprovada. As amostras são verificações matemáticas, não agentes independentes. O teste de interface não percorreu integralmente os três mundos nem verificou individualmente todos os objetos examináveis. Áudio, serviço online e GitHub Pages ainda não homologados.
