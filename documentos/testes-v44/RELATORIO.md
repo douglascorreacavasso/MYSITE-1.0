@@ -1,0 +1,6 @@
+# V4.4 — Jardim H, colagem gótica e diários
+
+- Catálogo procedural de 200 cultivares imaginárias (10 famílias com variações): 100 claras para o exterior, 100 sombrias para o interior; 101 grupos de três no interior, incluindo uma cultivar compartilhada. 234 células conectadas no modelo da estufa em H, vidro escurecido, ossos, ferramentas, espantalhos, abóboras, adubos fictícios e jardineiros animados com olhos vermelhos em proximidade.
+- Jogo: três composições originais de recortes e fragmentos coletáveis; preservada a jogabilidade anterior.
+- Biblioteca: diário com fragmentos interativos. Catacumbas: novos ornamentos por setor. Relógios preservados.
+- Testes Chromium: oito verificações em 1280 px e oito em 390 px, sem erros JS; seis testes do leitor aprovados. Validação do modelo: 200 nomes únicos, 100 cultivares de cada categoria, 101 grupos de três, uma cultivar compartilhada, 234/234 células conectadas. Validação de interface inclui entrada, travessia até ala leste, diário, abertura das catacumbas, jogo e coleta de fragmento. A arte ainda é procedural, não 200 ilustrações botânicas desenhadas individualmente; não foram homologadas todas as animações e todas as interações, áudio físico, servidor ou GitHub Pages. Nenhum agente independente ou novos 100 mil ciclos. Cache de notícias preservado.
