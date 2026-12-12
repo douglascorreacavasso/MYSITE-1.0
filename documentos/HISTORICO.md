@@ -1,3 +1,7 @@
+## V5.3.1 — Ajustes de encaixe
+
+- Reforçada a prioridade CSS da posição dos controles auxiliares nos dez ambientes; painel auxiliar do jogo abre dentro dos limites da tela, e o modo clássico pausa enquanto ele estiver aberto. Cache 5.3.1. Revisão estática e sintaxe, sem homologação visual.
+
 ## V5.3 — Campo de jogo livre e interação móvel
 
 - Jogo: campo Canvas separado das faixas de HUD e controles em telas compactas/táteis, botões com rótulos Pular, Atirar e Acima, movimento à esquerda, áreas de toque de pelo menos 48 px. Faixa inferior reorganizada em paisagem. ResizeObserver acompanha a área real do Canvas. Salto com retenção breve do toque e buffer de 120 ms antes do pouso. Teclado e modo clássico mantidos.
