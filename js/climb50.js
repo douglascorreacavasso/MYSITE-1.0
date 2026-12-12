@@ -1,6 +1,43 @@
+/* V5.6 — Oficina evolutiva: genoma, cruzamento, mutação e aprendizagem contextual local. */
+function createGuardianForge56(seed=0x856ac1, saved=null){
+ const caps=[10,10,8,6,8,5,6,7,5,10,10,10,5,8,6,8,5,7,6,8,10,10,7,6],limit=128;
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const hash=x=>{x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return (x^(x>>>16))>>>0};
+ let serial=Number.isSafeInteger(saved?.serial)&&saved.serial>=0?Math.min(saved.serial,Number.MAX_SAFE_INTEGER-1000000):0;
+ let state=hash((seed>>>0)^hash(serial+1))||1;
+ function random(){state=(state+0x6d2b79f5)>>>0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
+ const int=n=>Math.floor(random()*n);
+ const valid=g=>Array.isArray(g)&&g.length===caps.length&&g.every((v,i)=>Number.isInteger(v)&&v>=0&&v<caps[i]);
+ const archive=(Array.isArray(saved?.archive)?saved.archive.slice(-limit):[]).filter(x=>x&&valid(x.g)&&Number.isSafeInteger(x.id)&&x.id>0&&x.id<=serial).map(x=>({id:x.id,g:x.g.slice(),quality:clamp(Number.isFinite(x.quality)?x.quality:0,0,1)}));
+ const stats=Array.from({length:4},(_,c)=>Array.from({length:10},(_,i)=>{const v=saved?.stats?.[c]?.[i];const n=Number.isFinite(v?.n)?clamp(Math.floor(v.n),0,10000):0;return {n,h:Number.isFinite(v?.h)?clamp(v.h,0,n):0}}));
+ const roots=Array.from({length:10},(_,k)=>caps.map((cap,i)=>i===0?k:hash((k+1)*197+i*709)%cap));
+ function key(g){return g.join('.')}
+ function make(primary,previous){
+  const root=roots[primary%10], pick=()=>{if(!archive.length)return {id:0,g:roots[int(10)]};const a=archive[int(archive.length)],b=archive[int(archive.length)];return random()<.65?(a.quality>=b.quality?a:b):a};
+  const a=pick(),b=pick();let g=root.map((v,i)=>{const r=random();return r<.27?v:r<.65?a.g[i]:b.g[i]});
+  const count=4+int(9);for(let i=0;i<count;i++){const at=int(caps.length);g[at]=int(caps[at])}
+  g[0]=primary%10;if(g[1]===g[0])g[1]=(g[1]+1+int(9))%10;
+  if(previous&&g[2]===previous.g[2]&&g[3]===previous.g[3])g[2]=(g[2]+1)%caps[2];
+  const seen=new Set(archive.map(x=>key(x.g)));for(let i=0;i<32&&seen.has(key(g));i++){let at=2+int(caps.length-2);g[at]=(g[at]+1+int(caps[at]-1))%caps[at]}
+  // A bounded archive preserves recent creations and seeds future offspring.
+  const item={id:++serial,g:g.slice(),quality:0};archive.push(item);if(archive.length>limit)archive.shift();
+  return {id:item.id,g:g.slice(),parents:[a.id,b.id],signature:key(g),seed:hash(item.id^hash(seed)),attack:[g[0],g[1],g[9],g[10],g[11],g[20],g[21]].filter((v,i,a)=>a.indexOf(v)===i)};
+ }
+ function choose(genome,context,pattern,primary){
+  if(pattern===0)return primary;const row=stats[context],pool=genome.attack;if(random()<.22)return int(10);
+  if(random()<.28)return pool[int(pool.length)];
+  const total=row.reduce((n,v)=>n+v.n,0);
+  return pool.reduce((best,i)=>{const score=k=>{const v=row[k];return (v.h+1)/(v.n+4)+.24*Math.sqrt(Math.log(total+2)/(v.n+1))};return score(i)>score(best)?i:best},pool[0]);
+ }
+ function attempt(context,mode){const v=stats[context][mode];if(v.n>=10000){v.n=Math.floor(v.n/2);v.h=Math.min(v.n,v.h/2)}v.n++;return {context,mode,hit:false}}
+ function reward(token,id){if(!token||token.hit)return;token.hit=true;const v=stats[token.context][token.mode];v.h=Math.min(v.n,v.h+1);const item=archive.find(x=>x.id===id);if(item)item.quality=Math.min(1,item.quality*.92+.08)}
+ function snapshot(){return {version:1,serial,archive:archive.map(x=>({id:x.id,g:x.g.slice(),quality:x.quality})),stats:stats.map(row=>row.map(x=>({...x})))}}
+ return {make,choose,attempt,reward,snapshot};
+}
 /* MYSITE V5.1 — ascensão infinita, guardiões sucessivos e poderes. */
-function createClimb50(random=Math.random){
+function createClimb50(random=Math.random,heritage=null){
  const W=720,H=900,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+random()*(b-a),over=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+ const forge=createGuardianForge56(Math.floor(random()*4294967296),heritage);let previousGenome=null;let airborne=0,moving=0;
  const s={W,H,time:0,camera:0,altitude:0,level:0,score:0,kills:0,power:0,unlocked:false,status:'playing',platforms:[],enemies:[],shots:[],threats:[],bonuses:[],boss:null,events:[],nextSpawn:4,nextId:0,lastPlatform:0,empty:0,shotWait:0,jumpHeld:false,jumpBuffer:0,defeated:0,nextBoss:420,bossRest:0,serial:0,realm:0,lifeGap:0,coyote:0};
  const p=s.p={x:346,y:772,w:28,h:38,vx:0,vy:0,hp:5,maxHp:5,facing:1,ground:false,inv:0};
  const emit=(name)=>{s.events.push(name);if(s.events.length>40)s.events.shift()};
@@ -18,12 +55,12 @@ function createClimb50(random=Math.random){
  function damagePlayer(){if(p.inv>0||s.status!=='playing')return;p.hp=Math.max(0,p.hp-1);p.inv=1.85;emit('hurt');if(!p.hp){s.status='lost';emit('lost')}}
  function collect(b){if(b.kind==='life'){p.hp=Math.min(p.maxHp,p.hp+1);emit('life')}else{const old=tier51();s.power=Math.min(30,s.power+1);emit('power');if(tier51()>old)emit('evolve')}s.score+=50;}
  const archetypes51=[['A Máscara do Véu',172,126,0],['O Relógio Sem Rosto',148,158,1],['A Flor de Ossos',198,142,2],['O Corvo de Trapos',212,112,3],['A Marionete Vazia',138,184,4],['A Catedral Ambulante',185,165,5],['A Viúva de Vitral',204,148,6],['O Leviatã de Névoa',240,112,7],['O Cálice Invertido',155,177,8],['A Serpente do Eclipse',218,135,9]];
- function createBoss(){const n=s.defeated,entry=archetypes51[n%archetypes51.length],generation=Math.floor(n/archetypes51.length)+1,hp=128+Math.min(272,n*20),morph=Math.imul(n+1,2654435761)>>>0,form={crest:morph%5,limbs:3+(morph>>>4)%5,eyeCount:1+(morph>>>9)%4,palette:(morph>>>15)%5,sigil:(morph>>>21)%7},titles=['do Abismo','da Lua Partida','das Cinzas','do Silêncio','do Espelho Negro','da Noite Sem Fim','do Osso Frio'],w=entry[1]+(generation>1?(form.limbs-5)*7:0),h=entry[2]+(generation>1?form.crest*5:0);s.boss={x:W/2-w/2,y:s.camera+95,w,h,name:entry[0]+(generation>1?' '+titles[(generation+form.sigil)%titles.length]+' · '+generation:''),kind:entry[3],phase:0,hp,maxHp:hp,attack:3,flash:0,age:0,pattern:0,variant:n,form,ritual:(Math.floor(n/archetypes51.length)+form.sigil)%10};emit('boss')}
+ function createBoss(){const n=s.defeated,entry=archetypes51[n%archetypes51.length],genome=forge.make(entry[3],previousGenome),genes=genome.g,generation=Math.floor(n/archetypes51.length)+1,hp=128+Math.min(272,n*20),morph=Math.imul(n+1,2654435761)>>>0,form={crest:morph%5,limbs:3+(morph>>>4)%5,eyeCount:1+(morph>>>9)%4,palette:(morph>>>15)%5,sigil:(morph>>>21)%7},titles=['do Abismo','da Lua Partida','das Cinzas','do Silêncio','do Espelho Negro','da Noite Sem Fim','do Osso Frio'],w=clamp(entry[1]+(genes[3]-2)*9,120,265),h=clamp(entry[2]+(genes[4]-3)*7,100,205);previousGenome=genome;s.boss={x:W/2-w/2,y:s.camera+95,w,h,name:entry[0]+(generation>1?' '+titles[(generation+form.sigil)%titles.length]+' · '+generation:''),kind:entry[3],phase:0,hp,maxHp:hp,attack:3,flash:0,age:0,pattern:0,variant:n,form,genome,ritual:(Math.floor(n/archetypes51.length)+form.sigil)%10};emit('boss')}
  function hurtBoss(d){const b=s.boss;if(!b||s.status!=='playing'||b.flash>0)return;b.hp=Math.max(0,b.hp-d);b.flash=.12;emit('bossHit');if(!b.hp){if(b.phase===2){s.defeated++;s.score+=5000;s.boss=null;s.threats=[];s.nextBoss=s.altitude+240;s.bossRest=6;s.nextSpawn=Math.max(s.nextSpawn,3);p.hp=Math.min(p.maxHp,p.hp+1);const oldTier=tier51();s.power=Math.min(30,s.power+1);p.inv=Math.max(p.inv,2);emit('victory');if(tier51()>oldTier)emit('evolve')}else{b.phase++;b.hp=b.maxHp;b.attack=2.1;b.flash=.85;b.pattern=0;s.threats=[];p.inv=Math.max(p.inv,.85);s.score+=1000;emit('phase')}}}
  function shoot(up,explicitUp=false){if(!s.unlocked||s.shotWait>0||s.status!=='playing')return false;const tier=tier51();s.shotWait=[.28,.26,.23][tier-1];const vertical=up&&(!p.ground||explicitUp),b=s.boss,baseAngle=vertical?-Math.PI/2:p.facing<0?Math.PI:0;let angle=baseAngle;if(vertical&&b){const a=Math.atan2(b.y+b.h/2-p.y-p.h/2,b.x+b.w/2-p.x-p.w/2);const diff=Math.atan2(Math.sin(a-baseAngle),Math.cos(a-baseAngle));angle+=clamp(diff,-.19,.19);}for(const spread of tier===1?[0]:tier===2?[0,.16*p.facing]:[0,-.19,.19]){const a=angle+spread,side=spread!==0,sz=side?10:12+(tier-1)*3;s.shots.push({x:p.x+p.w/2-sz/2,y:p.y+p.h/2-sz/2,w:sz,h:sz,vx:Math.cos(a)*(vertical?830:760),vy:Math.sin(a)*(vertical?830:760),ttl:1.6,damage:Math.max(1,Math.round((8+s.power*2)*(side?.38:1))),tier,side});}emit('shot');return true}
  function spawnEnemy(){const k=Math.floor(random()*3),side=random()<.5?-1:1,maxHp=14+Math.min(30,difficulty()*3)+k*4; s.enemies.push({x:side<0?-48:W+5,y:clamp(p.y+rnd(-185,75),s.camera+250,s.camera+H-60),w:44+k*5,h:38,kind:k,variant49:Math.floor(random()*2),side,age:0,hp:maxHp,maxHp,delay:.85,dir:side<0?1:-1});}
  function step(dt,input={}){
-  if(s.status!=='playing')return;dt=clamp(dt,0,1/30);s.time+=dt;s.events.length=0;p.inv=Math.max(0,p.inv-dt);s.shotWait=Math.max(0,s.shotWait-dt);
+  if(s.status!=='playing')return;dt=clamp(dt,0,1/30);s.time+=dt;s.events.length=0;airborne+=(Number(!p.ground)-airborne)*dt*.7;moving+=(Math.abs(p.vx)/300-moving)*dt*.7;p.inv=Math.max(0,p.inv-dt);s.shotWait=Math.max(0,s.shotWait-dt);
   for(const b of s.platforms){if(!b.motion||b.motion==='still')continue;const old=b.x;b.x=clamp(b.baseX+Math.sin(s.time*(b.motion==='slide'?1.15:.68)+b.id)*b.amplitude,14,W-b.w-14);const dx=b.x-old;if(p.ground&&s.lastPlatform===b.id)p.x=clamp(p.x+dx,0,W-p.w);for(const item of s.bonuses)if(item.platform===b.id)item.x+=dx;}
   const dir=Number(!!input.right)-Number(!!input.left);if(dir)p.facing=dir;p.vx=dir*300;
   s.coyote=p.ground?.085:Math.max(0,s.coyote-dt);s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);if(input.jump&&!s.jumpHeld)s.jumpBuffer=.12;if(s.jumpBuffer>0&&(p.ground||s.coyote>0)){p.vy=-715;p.ground=false;s.coyote=0;s.jumpBuffer=0;emit('jump')}s.jumpHeld=!!input.jump;
@@ -35,10 +72,10 @@ function createClimb50(random=Math.random){
   if(p.y>s.camera+H+100){damagePlayer();if(s.status!=='playing')return;const b=s.platforms.filter(b=>b.y>=s.camera+H*.48&&b.y<s.camera+H*.86).sort((a,b)=>b.y-a.y)[0]||s.platforms.find(b=>b.id===s.lastPlatform);if(b){p.x=clamp(b.x+b.w/2-p.w/2,0,W-p.w);p.y=b.y-p.h;p.vy=0;p.ground=true;s.lastPlatform=b.id;}}
   if(!s.unlocked&&s.altitude>=260){s.unlocked=true;s.power=Math.max(1,s.power);emit('unlock')}
   s.bossRest=Math.max(0,s.bossRest-dt);if(!s.boss&&s.altitude>=s.nextBoss&&s.bossRest<=0)createBoss();
-  if(s.boss){const b=s.boss;b.age+=dt;b.flash=Math.max(0,b.flash-dt);const motion=b.kind%5,clock=b.age*(.55+b.phase*.17),range=Math.min(195,100+b.phase*45),wave=motion===1?Math.sin(clock)*.75+Math.sin(clock*2)*.25:motion===2?Math.sin(clock*.72):motion===3?Math.sin(clock)*Math.cos(clock*.32):motion===4?Math.sin(clock*1.35):Math.sin(clock);b.x=clamp(W/2-b.w/2+wave*range,18,W-b.w-18);b.y=s.camera+90+Math.sin(b.age*(motion===2?.65:1.3))*(motion===3?34:14);
-   b.attack-=dt;if(b.attack<=0){b.attack=[4.1,3.15,2.45][b.phase];const pattern=b.pattern++;const add=(x,y,vx,vy,kind,delay)=>s.threats.push({x,y,w:18,h:18,vx,vy,kind,ttl:5,delay});
+  if(s.boss){const b=s.boss;b.age+=dt;b.flash=Math.max(0,b.flash-dt);const motion=b.genome.g[12],clock=b.age*(.55+b.phase*.17),range=Math.min(195,100+b.phase*45),wave=motion===1?Math.sin(clock)*.75+Math.sin(clock*2)*.25:motion===2?Math.sin(clock*.72):motion===3?Math.sin(clock)*Math.cos(clock*.32):motion===4?Math.sin(clock*1.35):Math.sin(clock);b.x=clamp(W/2-b.w/2+wave*range,18,W-b.w-18);b.y=s.camera+90+Math.sin(b.age*(motion===2?.65:1.3))*(motion===3?34:14)+(b.genome.g[13]-3)*2;
+   b.attack-=dt;if(b.attack<=0){b.attack=[4.1,3.15,2.45][b.phase];const pattern=b.pattern++,context=Number(airborne>.55)*2+Number(moving>.48);const mode=forge.choose(b.genome,context,pattern,b.kind),token=forge.attempt(context,mode);const add=(x,y,vx,vy,kind,delay)=>s.threats.push({x,y,w:18,h:18,vx,vy,kind,ttl:5,delay:Math.max(.75,delay),learn:token,genomeId:b.genome.id,curve:(b.genome.g[22]-3)*8});
    const cx=b.x+b.w/2-9,cy=b.y+b.h-5,px=p.x+p.w/2,py=p.y+p.h/2;
-   const mode=pattern===0?b.kind:(pattern%4===3?b.ritual:b.kind),speed=145+b.phase*32,aim=Math.atan2(py-cy,px-cx);
+   const speed=145+b.phase*32+(b.genome.g[14]-2)*4,aim=Math.atan2(py-cy,px-cx);
    if(mode===0){const n=2+b.phase;for(let i=0;i<n;i++){const angle=aim+(i-(n-1)/2)*.28;add(cx,cy,Math.cos(angle)*speed,Math.sin(angle)*speed,'eye',.85)}emit('warning')}
    else if(mode===1){const n=4+b.phase;for(let i=0;i<n;i++){const angle=Math.PI*(.10+.80*i/(n-1));add(cx,cy,Math.cos(angle)*speed,Math.sin(angle)*speed,'gear',.95+i*.06)}emit('warning')}
    else if(mode===2){const center=clamp(px,90,W-90);for(let i=-1-b.phase;i<=1+b.phase;i++)add(clamp(center+i*55,12,W-24),s.camera+24,0,180+b.phase*30,'rain',1.05);emit('rain')}
@@ -53,7 +90,7 @@ function createClimb50(random=Math.random){
 
   s.nextSpawn-=dt;if(s.nextSpawn<=0){const limit=s.boss?Math.min(5,2+Math.floor(s.defeated/3)):Math.min(10,4+Math.floor(s.defeated/2));if(s.enemies.length<limit&&s.bossRest<=0)spawnEnemy();s.nextSpawn=(s.boss?Math.max(2.2,4.4-s.defeated*.09):Math.max(1.15,3.8/(1+(difficulty()-1)*.12)))+rnd(.15,.65)}
   for(const b of s.enemies){b.age+=dt;if(b.age<b.delay)continue;const speed=Math.min(230,92+difficulty()*7),dx=p.x-b.x,dy=p.y-b.y;if(b.kind===1){b.x+=b.dir*speed*.86*dt;}else{const d=Math.max(1,Math.hypot(dx,dy));b.x+=dx/d*speed*dt;b.y+=(dy/d*speed+(b.kind===2?Math.sin(b.age*7)*55:0))*dt;}if(over(p,b))damagePlayer();}
-  for(const q of s.threats){q.ttl-=dt;if(q.delay>0){q.delay-=dt;continue}q.x+=q.vx*dt;q.y+=q.vy*dt;if(over(p,q)){damagePlayer();q.ttl=0}}
+  for(const q of s.threats){q.ttl-=dt;if(q.delay>0){q.delay-=dt;continue}q.vx=clamp(q.vx+(q.curve||0)*dt,-290,290);q.x+=q.vx*dt;q.y+=q.vy*dt;if(over(p,q)){const hp=p.hp;damagePlayer();if(p.hp<hp)forge.reward(q.learn,q.genomeId);q.ttl=0}}
   if(s.status!=='playing')return;
   for(const q of s.shots){q.ttl-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.ttl<=0)continue;const b=s.enemies.find(b=>b.hp>0&&b.age>=b.delay&&over(q,b));if(b){b.hp-=q.damage;q.ttl=0;if(b.hp<=0){s.kills++;s.score+=100;emit('kill');if(random()<.08)s.bonuses.push({x:clamp(b.x,0,W-20),y:b.y,w:20,h:22,kind:random()<.5?'life':'power',ttl:9});}continue}if(s.boss&&over(q,s.boss)){hurtBoss(q.damage);q.ttl=0}}
   s.enemies=s.enemies.filter(b=>b.hp>0&&b.age<15&&b.x>-100&&b.x<W+100&&b.y>s.camera-250&&b.y<s.camera+H+250);
@@ -61,5 +98,5 @@ function createClimb50(random=Math.random){
   if(s.status!=='playing')return;
   s.bonuses=s.bonuses.filter(b=>{if(b.ttl!==undefined)b.ttl-=dt;if(over(p,b)){collect(b);return false}return b.y<s.camera+H+180&&(b.ttl===undefined||b.ttl>0)});s.level=difficulty();
  }
- return {s,step,shoot,hurtBoss,damagePlayer,collect,generate,tier51};
+ return {s,step,shoot,hurtBoss,damagePlayer,collect,generate,tier51,heritage:forge.snapshot};
 }
