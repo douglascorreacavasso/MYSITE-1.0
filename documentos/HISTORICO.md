@@ -1,3 +1,7 @@
+## V4.8
+
+Recortes, relíquia temporária e acabamentos das flores góticas. [Relatório](testes-v48/RELATORIO.md).
+
 ## V3.6
 
 - Jardim: jasmim e nenúfares; relógios de lira e misterioso; mosaicos e nichos nas catacumbas; acabamentos dos livros e cache atualizado. [Relatório](testes-v36/RELATORIO.md).

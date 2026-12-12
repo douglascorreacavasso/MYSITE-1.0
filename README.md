@@ -1,3 +1,7 @@
+# MYSITE V4.8 — recortes e relíquias errantes
+
+[Relatório da rodada](documentos/testes-v48/RELATORIO.md). Novos acabamentos do jogo e da estufa, com relíquia temporária. Demais ambientes preservados.
+
 # MYSITE V4.7 — o livro sem nome
 
 [Relatório da rodada](documentos/testes-v47/RELATORIO.md). Quatro inscrições nas catacumbas e um volume oculto na biblioteca. Demais ambientes preservados.
