@@ -1,3 +1,9 @@
+## V5.2 — Navegação tátil e rituais dos guardiões
+
+- Menu compartilhado: em telas compactas, seis prévias triangulares por grupo em uma grade estável, com rótulos maiores, alvos de toque amplos e adaptação à orientação. Órbita original mantida no desktop; entrada Iniciar e autenticação desativada mantidas.
+- Ascensão: ataques próprios para cada uma das seis anatomias, com rituais secundários por geração; avisos antes de cada ataque e novas formas de projéteis. Áudio ativado ao despertar quando a preferência do portal permite. Controles táteis ampliados. Cache atualizado para 5.2.
+- Teste de sintaxe dos scripts e sucessão forçada de 120 guardiões no modelo; seis famílias de ataques iniciais verificadas. Não equivale a vitórias jogadas. Sem teste físico em celular, renderização, áudio ou implantação Pages nesta rodada. Textos e galeria original não editados; o menu compartilhado é atualizado.
+
 ## V5.1 — Portal e Ascensão sem fim
 
 - Entrada principal: botão Iniciar, transformação do triângulo em olho, menu orbital, fundo desfocado, expansão recortada na navegação. Login temporariamente desativado, rota antiga redireciona à entrada; implementação anterior permanece no histórico Git. Página Textos movida integralmente para textos.html (mesmo blob), sem alterar seu conteúdo. 17 destinos incluindo Início. Menu em três grupos (6/6/5) nos celulares; miniaturas estáticas em telas compactas para reduzir custo. Som e vibração configuráveis na entrada; vibração depende da API do navegador e do aparelho. Cache 5.1, preserva notícias e inclui nova entrada.
