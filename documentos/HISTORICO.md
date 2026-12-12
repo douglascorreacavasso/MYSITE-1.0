@@ -1,3 +1,12 @@
+## V4.9 — Teatro dos impossíveis
+
+- Três novas composições de cenário: rostos suspensos, engrenagens pendulares e flores surrealistas. Seis variantes visuais de inimigos, membros articulados, animações em passos e procissão cenográfica temporária. Mantidas as colisões e mecânicas anteriores. Liberação de nós de áudio; cache 4.9, notícias preservadas.
+- Validação: 7/7 verificações de interface em 1280×800 e 7/7 em 390×844; 3/3 mundos renderizados por fixture visual; 6/6 testes do leitor; sintaxe JS aprovada. Simulação de 100.000 passos com cinco estratégias determinísticas, sem invulnerabilidade: 74 mortes, maior duração 26,217 s, nenhuma inconsistência numérica observada; as estratégias não chegaram ao terceiro mundo nem viram a procissão. Um teste separado com invulnerabilidade exclusiva de teste verificou os três tipos de inimigos, relíquia, procissão e reinício. Não equivale a uma partida integral normal. Sem agentes independentes. Áudio físico, balanceamento da dificuldade, servidor e GitHub Pages não homologados.
+
+## V4.8
+
+Recortes, relíquia temporária e acabamentos das flores góticas. [Relatório](testes-v48/RELATORIO.md).
+
 ## V3.6
 
 - Jardim: jasmim e nenúfares; relógios de lira e misterioso; mosaicos e nichos nas catacumbas; acabamentos dos livros e cache atualizado. [Relatório](testes-v36/RELATORIO.md).

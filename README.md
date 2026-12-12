@@ -1,3 +1,15 @@
+# MYSITE V4.9 — Teatro dos impossíveis
+
+Três composições de recortes, seis variantes de criaturas e procissão ambiental. [Histórico e validação](documentos/HISTORICO.md). Demais ambientes preservados.
+
+# MYSITE V4.8 — recortes e relíquias errantes
+
+[Relatório da rodada](documentos/testes-v48/RELATORIO.md). Novos acabamentos do jogo e da estufa, com relíquia temporária. Demais ambientes preservados.
+
+# MYSITE V4.7 — o livro sem nome
+
+[Relatório da rodada](documentos/testes-v47/RELATORIO.md). Quatro inscrições nas catacumbas e um volume oculto na biblioteca. Demais ambientes preservados.
+
 # MYSITE V4.6 — vidros sombrios e trajetórias distintas
 
 [Relatório da rodada](documentos/testes-v46/RELATORIO.md). Ritmos de jardinagem, objetos examináveis, escorrimentos animados e três padrões de inimigos. Demais ambientes preservados.
