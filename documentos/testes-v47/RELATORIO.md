@@ -1,0 +1,5 @@
+# V4.7 — O livro sem nome
+
+Quatro inscrições exploráveis nas catacumbas, com verificação de proximidade, marcas individuais e registro sem duplicação. Reunir todas revela um quinto fragmento no diário da biblioteca; lê-lo faz surgir um volume oculto que pode ser examinado caminhando até a estante. Mantidos a geometria circular, o personagem, o chão e a navegação existente. Cache 4.7; notícias preservadas.
+
+Validação: 8/8 verificações em 1280×800 e 8/8 em 390×844 na prévia portátil, sem erros JS registrados. Primeiro selo coletado por deslocamento, três outros preparados pelo adaptador de armazenamento de teste; desbloqueio, leitura e retorno à biblioteca testados por interface. Busca em largura confirmou 650 células conectadas e quatro posições de selo alcançáveis a partir da entrada (2, 12, 25 e 40 passos de grade). Sintaxe JS aprovada e 6/6 testes do leitor. A persistência real, o percurso integral por interface, o áudio e GitHub Pages não foram homologados. Sem novos 100 mil ciclos ou agentes independentes.
