@@ -161,3 +161,13 @@ body[data-room=alquimia] .rack26{background:linear-gradient(90deg,#0e0a13aa,tran
  body[data-room] .booknav .tool,body[data-room] .mixbuttons .tool{min-width:44px;min-height:44px}
  body[data-room] .tool{touch-action:manipulation}
 }
+
+/* V5.4 — atmospheric lighting under the interactive foreground. */
+body[data-room] #scene{--room-light54:#c29b7730}
+body[data-room=catacumbas] #scene,body[data-room=bestiario] #scene{--room-light54:#8d425c38}
+body[data-room=jardim] #scene,body[data-room=herbario] #scene{--room-light54:#7fac8b32}
+body[data-room=automatos] #scene,body[data-room=relogio] #scene{--room-light54:#d1b46d36}
+body[data-room=grimorio] #scene,body[data-room=alquimia] #scene{--room-light54:#a47ad43a}
+body[data-room] #scene:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 14%,var(--room-light54),transparent 66%),linear-gradient(0deg,#08050b66,transparent 42%);opacity:.8}
+@media(prefers-reduced-motion:no-preference) and (pointer:fine){body[data-room] #scene:after{animation:room-light54 12s ease-in-out infinite alternate}@keyframes room-light54{from{opacity:.45}to{opacity:.95}}}
+@media(pointer:coarse){body[data-room] .dust i{box-shadow:0 0 4px #f9a36b}body[data-room] .back{filter:blur(12px) brightness(.53)}}

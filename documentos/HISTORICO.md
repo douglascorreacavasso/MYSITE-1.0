@@ -1,3 +1,9 @@
+## V5.4 — Novos guardiões e atmosfera
+
+- Ascensão: quatro novas anatomias (Viúva de Vitral, Leviatã de Névoa, Cálice Invertido e Serpente do Eclipse), total de dez. Novas famílias de ataques, cinco movimentos de chefe, rituais secundários e nomes por geração. Gradientes de materiais, iluminação de fundo e sinais sonoros posicionados em estéreo quando suportado. Vibração distinta no despertar e mudança de fase. Faixas de toque mantidas.
+- Dez ambientes: iluminação ambiental por família temática, estéreo opcional na paisagem sonora, vibração de descoberta e redução de partículas/blur em aparelhos de toque. Galerias não originais: acesso direto a categorias e suspensão de troca de miniaturas com portal ou movimento desativado. Loja: filtro Guardados. Entrada: iluminação radial durante despertar. Páginas Textos e galeria original não editadas. Cache 5.4.
+- Validação do modelo e sintaxe: {"syntax":"OK","forced":240,"types":10,"attacks":["eye","gear","rain","feather","thread","bell","sigil","mist","chalice","eclipse"],"uniqueNames":240,"simulationSteps":100000,"losses":38,"actualWins":1,"maxAltitudeMeters":322,"maxEntities":40}. Sucessões forçadas não são partidas reais; simulação automatizada usa controlador simples. Não houve teste de navegador, dispositivo, áudio ou implantação Pages nesta rodada. Realismo ainda é estilizado em Canvas 2D.
+
 ## V5.3.1 — Ajustes de encaixe
 
 - Reforçada a prioridade CSS da posição dos controles auxiliares nos dez ambientes; painel auxiliar do jogo abre dentro dos limites da tela, e o modo clássico pausa enquanto ele estiver aberto. Cache 5.3.1. Revisão estática e sintaxe, sem homologação visual.

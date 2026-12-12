@@ -17,3 +17,6 @@ body.mystic-wind .piece svg{animation:paper-wind .7s ease-in-out infinite altern
  #viewer .photo-frame{touch-action:pan-y pinch-zoom}
  #viewer .viewer-nav{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
 }
+
+#gallery-categories54{position:fixed;right:max(62px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:21;max-width:calc(50vw - 62px);min-height:44px;color:#f5e1c1;background:#21152f;border:1px solid #9473aa;border-radius:6px;font:12px system-ui;padding:5px}
+@media(max-width:360px){#gallery-categories54{right:8px;bottom:62px;max-width:45vw}}
