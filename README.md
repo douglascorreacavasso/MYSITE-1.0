@@ -1,3 +1,7 @@
+# MYSITE V3.9 — catacumbas e folheamento
+
+[Relatório da rodada](documentos/testes-v39/RELATORIO.md). Mantidas as páginas e recursos anteriores. A prévia portátil atualizada está no pacote local.
+
 # MYSITE V3.8 — teatro de recortes e autômatos inquietos
 
 Quatro cenários animados de teatro, recortes ornamentais nos personagens, dez pupilas independentes nos cinco autômatos e novas reações mecânicas e sonoras. Sons de borbulhas na alquimia. Vinte verificações de ambientes no Chromium e quatro verificações adicionais da nova camada, seis testes do leitor. A homologação auditiva e GitHub Pages permanece pendente.
