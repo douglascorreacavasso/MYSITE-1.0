@@ -1,3 +1,9 @@
+## V5.8 — Plataformas híbridas e organização botânica
+
+- Genoma de plataforma ampliado de cinco para oito parâmetros, com migração do arquivo anterior; movimento e efeito combináveis, padrões de superfície, distribuição irregular e uma cadeia de apoios fixos com mudança máxima de uma faixa por grupo. A distância de queda antes de resgate foi reduzida para manter o personagem no campo visual. Corações quando a vida está cheia valem pontos; danos e recuperação são contados separadamente. Mais inimigos surgem abaixo. Controles existentes preservados.
+- Estufa: 303 espécimes internos alinhados com as 14 estantes externas, três níveis por grupo; oito estantes internas reservadas a cogumelos, ervas e ferramentas; espantalhos e objetos deslocados para fora das estruturas. Cogumelos, ervas e vassouras agora interativos com descrição e registro de descoberta. Mantidos catálogo e IDs de plantas. Cache 5.8. Textos e galeria original não editados.
+- Testes: {"syntax":"OK","anchors":1425,"combinations":24,"archive":96,"indoorPlants":303,"allOnShelves":true,"reachable":true,"navCells":7630,"simulationSteps":100000,"lost":24,"wins":17,"damage":149,"healed":29,"maxAltMeters":1496}. Verificação geométrica dos apoios, não prova de passagem em todas as circunstâncias; grade de navegação não é inspeção visual. Sem homologação física de celular ou áudio nesta rodada.
+
 ## V5.7.2 — Desafio progressivo e homologação funcional das plataformas
 
 - Uma plataforma fixa por grupo e outra segura fixa ou móvel, mais uma mutante; maior diversidade sem bloquear rota. Vida automática somente a cada terceiro guardião, corações menos frequentes, chefes com resistência progressiva, inimigos mais resistentes/rápidos e ataques mais intensos com avanço. Em paisagem os comandos ficam nas margens laterais reservadas, liberando altura. Spin com face projetada. Cache 5.7.2.
