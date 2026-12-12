@@ -1,3 +1,7 @@
+# MYSITE V4.1 — descobertas de alquimia
+
+[Relatório da rodada](documentos/testes-v41/RELATORIO.md). Seis fórmulas fictícias secretas, caderno de descobertas e proteção contra travamentos no retorno dos frascos. Mantidos os demais ambientes.
+
 # MYSITE V4.0 — alquimia, jardim e autômatos
 
 [Relatório da rodada](documentos/testes-v40/RELATORIO.md). Mantidas as páginas anteriores; a prévia portátil atualizada está no pacote local.
