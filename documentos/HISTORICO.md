@@ -1,3 +1,7 @@
+## V5.6.1 — Recortes de artes ancestrais
+
+- Além das superfícies paramétricas do genoma, dois recortes das artes reais dos dez chefes anteriores são compostos no corpo do descendente, com máscara poligonal ou elíptica e transparência controlada. Deformação radial discreta evolui por fase, e padrões de pontos passam a admitir deslocamento entre linhas. Tudo confinado ao retângulo do chefe. Cache 5.6.1. Sintaxe e execução de desenho com contexto Canvas simulado; não constitui inspeção visual real.
+
 ## V5.6 — Oficina evolutiva dos guardiões
 
 - Genoma de 24 parâmetros discretos; dez arquétipos iniciais, cruzamento com descendentes, mutação de 4–12 loci por nascimento, arquivo local móvel de até 128 genomas, seleção por qualidade e exploração aleatória. Identidade serial e linhagem, persistência local sem envio externo. Padrões geométricos, monocromia, sobreposições recortadas, gradientes, deformação radial, membros articulados opcionais e órgãos sensoriais; desenho limitado ao retângulo do chefe, mantendo colisões e controles. As artes anteriores permanecem no código como fallback.
