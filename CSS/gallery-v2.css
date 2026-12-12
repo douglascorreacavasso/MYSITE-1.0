@@ -9,3 +9,11 @@ body.mystic-wind .piece svg{animation:paper-wind .7s ease-in-out infinite altern
 @media(prefers-reduced-motion:no-preference){#sky{animation:sky-breathe 24s ease-in-out infinite alternate}@keyframes sky-breathe{from{filter:brightness(.91) saturate(.92)}to{filter:brightness(1.04) saturate(1.12)}}}
 /* V2.5: continuous mystical reflections without interrupting carousels. */
 .piece .rimlight{animation:rim25 8s ease-in-out infinite alternate;animation-delay:var(--delay)}.piece .corner-star{animation-duration:7s}.piece .inner{animation:inner25 10s ease-in-out infinite alternate;animation-delay:var(--delay)}@keyframes rim25{from{opacity:.28}to{opacity:.82}}@keyframes inner25{from{opacity:.32}to{opacity:.75}}.piece .sweep{animation-duration:16s}.piece:hover .gold-bevel{filter:drop-shadow(0 0 2px #ffdf8c)}@media(prefers-reduced-motion:reduce){.piece .rimlight,.piece .inner{animation:none}}
+
+@media(pointer:coarse),(max-width:600px){
+ #gallery-mode{min-width:48px;min-height:48px;bottom:max(10px,env(safe-area-inset-bottom,0px));left:max(10px,env(safe-area-inset-left,0px))}
+ #viewer .toolbar,#viewer .viewer-nav{padding:10px max(10px,env(safe-area-inset-right,0px)) 10px max(10px,env(safe-area-inset-left,0px))}
+ #viewer .toolbar :is(button,a),#viewer .viewer-nav button{min-height:48px;min-width:48px;display:grid;place-items:center;touch-action:manipulation}
+ #viewer .photo-frame{touch-action:pan-y pinch-zoom}
+ #viewer .viewer-nav{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+}

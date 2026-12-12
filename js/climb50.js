@@ -1,7 +1,7 @@
 /* MYSITE V5.1 — ascensão infinita, guardiões sucessivos e poderes. */
 function createClimb50(random=Math.random){
  const W=720,H=900,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+random()*(b-a),over=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
- const s={W,H,time:0,camera:0,altitude:0,level:0,score:0,kills:0,power:0,unlocked:false,status:'playing',platforms:[],enemies:[],shots:[],threats:[],bonuses:[],boss:null,events:[],nextSpawn:4,nextId:0,lastPlatform:0,empty:0,shotWait:0,jumpHeld:false,defeated:0,nextBoss:420,bossRest:0,serial:0};
+ const s={W,H,time:0,camera:0,altitude:0,level:0,score:0,kills:0,power:0,unlocked:false,status:'playing',platforms:[],enemies:[],shots:[],threats:[],bonuses:[],boss:null,events:[],nextSpawn:4,nextId:0,lastPlatform:0,empty:0,shotWait:0,jumpHeld:false,jumpBuffer:0,defeated:0,nextBoss:420,bossRest:0,serial:0};
  const p=s.p={x:346,y:772,w:28,h:38,vx:0,vy:0,hp:5,maxHp:5,facing:1,ground:false,inv:0};
  const emit=(name)=>{s.events.push(name);if(s.events.length>40)s.events.shift()};
  function generate(){
@@ -26,7 +26,7 @@ function createClimb50(random=Math.random){
   if(s.status!=='playing')return;dt=clamp(dt,0,1/30);s.time+=dt;s.events.length=0;p.inv=Math.max(0,p.inv-dt);s.shotWait=Math.max(0,s.shotWait-dt);
   for(const b of s.platforms){if(!b.motion||b.motion==='still')continue;const old=b.x;b.x=clamp(b.baseX+Math.sin(s.time*(b.motion==='slide'?1.15:.68)+b.id)*b.amplitude,14,W-b.w-14);const dx=b.x-old;if(p.ground&&s.lastPlatform===b.id)p.x=clamp(p.x+dx,0,W-p.w);for(const item of s.bonuses)if(item.platform===b.id)item.x+=dx;}
   const dir=Number(!!input.right)-Number(!!input.left);if(dir)p.facing=dir;p.vx=dir*300;
-  if(input.jump&&!s.jumpHeld&&p.ground){p.vy=-715;p.ground=false;emit('jump')}s.jumpHeld=!!input.jump;
+  s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);if(input.jump&&!s.jumpHeld)s.jumpBuffer=.12;if(s.jumpBuffer>0&&p.ground){p.vy=-715;p.ground=false;s.jumpBuffer=0;emit('jump')}s.jumpHeld=!!input.jump;
   if(input.fire)shoot(!!input.up||!!input.jump);
   const oldY=p.y;p.x=clamp(p.x+p.vx*dt,0,W-p.w);p.vy+=1450*dt;p.y+=p.vy*dt;p.ground=false;
   if(p.vy>=0){let landing=null;for(const b of s.platforms){if(oldY+p.h<=b.y+.5&&p.y+p.h>=b.y&&p.x+p.w>b.x&&p.x<b.x+b.w&&(!landing||b.y<landing.y))landing=b}if(landing){p.y=landing.y-p.h;p.vy=0;p.ground=true;s.lastPlatform=landing.id}}

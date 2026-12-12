@@ -1,3 +1,9 @@
+## V5.3 — Campo de jogo livre e interação móvel
+
+- Jogo: campo Canvas separado das faixas de HUD e controles em telas compactas/táteis, botões com rótulos Pular, Atirar e Acima, movimento à esquerda, áreas de toque de pelo menos 48 px. Faixa inferior reorganizada em paisagem. ResizeObserver acompanha a área real do Canvas. Salto com retenção breve do toque e buffer de 120 ms antes do pouso. Teclado e modo clássico mantidos.
+- Dez ambientes: controles e mensagens ajustados para toque, painéis de leitura roláveis, vibração discreta em ações, respeitando a preferência existente. Galerias geométrica e prismas: gesto lateral no visualizador, alvos maiores e pausa na troca de miniaturas enquanto o visualizador está aberto. Loja: filtros maiores, detalhes roláveis e proteção contra dados locais inválidos. Entrada: ajustes para telas estreitas e paisagem. Textos e galeria original preservados nesta rodada.
+- Validação: sintaxe JS, salto com movimento simultâneo, salto em buffer antes do pouso e 120 sucessões forçadas de guardiões no modelo. Sem navegador ou celular físico nesta rodada: dimensões reais, sobreposições, multitoque, áudio e vibração ainda precisam de homologação. Cache 5.3.
+
 ## V5.2 — Navegação tátil e rituais dos guardiões
 
 - Menu compartilhado: em telas compactas, seis prévias triangulares por grupo em uma grade estável, com rótulos maiores, alvos de toque amplos e adaptação à orientação. Órbita original mantida no desktop; entrada Iniciar e autenticação desativada mantidas.
