@@ -358,20 +358,88 @@
     "source": "Ministério da Saúde",
     "feed": "https://www.gov.br/saude/pt-br/assuntos/noticias-ms/RSS",
     "full_prefix": "https://www.gov.br/saude/pt-br/assuntos/noticias-ms/",
-    "status": "candidata — RSS e licença individual devem ser validados no servidor"
+    "status": "candidata — RSS e licença individual devem ser validados no servidor",
+    "list": "https://www.gov.br/saude/pt-br/assuntos/noticias-ms/"
   },
   {
     "category": "Ciência",
     "source": "Ministério da Ciência, Tecnologia e Inovação",
     "feed": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/RSS",
     "full_prefix": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/",
-    "status": "candidata — RSS e licença individual devem ser validados no servidor"
+    "status": "candidata — RSS e licença individual devem ser validados no servidor",
+    "list": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/"
   },
   {
     "category": "LGBTQIA+",
     "source": "Ministério dos Direitos Humanos e da Cidadania",
     "feed": "https://www.gov.br/mdh/pt-br/assuntos/noticias/RSS",
     "full_prefix": "https://www.gov.br/mdh/pt-br/assuntos/noticias/",
-    "status": "candidata — RSS e licença individual devem ser validados no servidor"
+    "status": "candidata — RSS e licença individual devem ser validados no servidor",
+    "list": "https://www.gov.br/mdh/pt-br/assuntos/noticias/",
+    "topic": "lgbtqia"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Governo Digital",
+    "feed": "https://www.gov.br/governodigital/pt-br/noticias/RSS",
+    "full_prefix": "https://www.gov.br/governodigital/pt-br/noticias/",
+    "status": "candidata — licença e corpo integral verificados em cada artigo",
+    "list": "https://www.gov.br/governodigital/pt-br/noticias/"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Ministério das Comunicações",
+    "feed": "https://www.gov.br/mcom/pt-br/noticias/RSS",
+    "full_prefix": "https://www.gov.br/mcom/pt-br/noticias/",
+    "status": "candidata — licença e corpo integral verificados em cada artigo",
+    "list": "https://www.gov.br/mcom/pt-br/noticias/"
+  },
+  {
+    "category": "Ciência",
+    "source": "Instituto Nacional de Tecnologia",
+    "feed": "https://www.gov.br/int/pt-br/assuntos/noticias/RSS",
+    "full_prefix": "https://www.gov.br/int/pt-br/assuntos/noticias/",
+    "status": "candidata — licença e corpo integral verificados em cada artigo",
+    "list": "https://www.gov.br/int/pt-br/assuntos/noticias/"
+  },
+  {
+    "category": "Ciência",
+    "source": "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+    "feed": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/RSS",
+    "full_prefix": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/",
+    "status": "candidata — licença e corpo integral verificados em cada artigo",
+    "list": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/"
+  },
+  {
+    "category": "Saúde",
+    "source": "Departamento de HIV, Aids, Tuberculose, Hepatites Virais e IST",
+    "feed": "https://www.gov.br/aids/pt-br/assuntos/noticias/RSS",
+    "full_prefix": "https://www.gov.br/aids/pt-br/assuntos/noticias/",
+    "status": "candidata — licença e corpo integral verificados em cada artigo",
+    "list": "https://www.gov.br/aids/pt-br/assuntos/noticias/"
+  },
+  {
+    "category": "Saúde",
+    "source": "Anvisa",
+    "feed": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/RSS",
+    "full_prefix": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/",
+    "status": "candidata — licença e corpo integral verificados em cada artigo",
+    "list": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/"
+  },
+  {
+    "category": "Saúde",
+    "source": "HU Brasil",
+    "feed": "https://www.gov.br/hubrasil/pt-br/assuntos/noticias/RSS",
+    "full_prefix": "https://www.gov.br/hubrasil/pt-br/assuntos/noticias/",
+    "status": "candidata — licença e corpo integral verificados em cada artigo",
+    "list": "https://www.gov.br/hubrasil/pt-br/assuntos/noticias/"
+  },
+  {
+    "category": "Ciência",
+    "source": "Instituto Nacional de Pesquisas Espaciais",
+    "feed": "https://www.gov.br/inpe/pt-br/assuntos/noticias/RSS",
+    "full_prefix": "https://www.gov.br/inpe/pt-br/assuntos/noticias/",
+    "status": "candidata — licença e corpo integral verificados em cada artigo",
+    "list": "https://www.gov.br/inpe/pt-br/assuntos/noticias/"
   }
 ]

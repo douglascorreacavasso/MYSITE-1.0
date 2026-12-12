@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parent
 SOURCES=json.loads((ROOT/'data/sources.json').read_text(encoding='utf-8'))
 SEED=json.loads((ROOT/'data/seed.json').read_text(encoding='utf-8'))
-CACHE=ROOT/'data/news-cache.json'; LOCK=threading.Lock(); DATA={'items':SEED,'live':False,'updated':'','sources':[]}
+CACHE=ROOT/'data/news-cache.json'; SNAPSHOT=ROOT/'data/news-live.json'; LOCK=threading.Lock(); REFRESH_LOCK=threading.Lock(); DATA={'items':[],'live':False,'updated':'','sources':[],'collecting':False}; VERSION=2; MIN_WORDS=230; MIN_PARAGRAPHS=5
 class Plain(HTMLParser):
  def __init__(self): super().__init__(convert_charrefs=True); self.out=[]; self.skip=0
  def handle_starttag(self,t,a):
@@ -61,11 +61,15 @@ def parse(raw,source):
 GOV_LICENSE='https://creativecommons.org/licenses/by-nd/3.0/'
 class ArticleBody(HTMLParser):
  def __init__(self):
-  super().__init__(convert_charrefs=True);self.stack=[];self.capture=False;self.finished=False;self.parts=[];self.license=False;self.author='';self.skip=0;self.ab=False
+  super().__init__(convert_charrefs=True);self.stack=[];self.capture=False;self.finished=False;self.parts=[];self.license=False;self.author='';self.skip=0;self.ab=False;self.subtitle='';self.published='';self.excluded=[]
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
-  if t=='a' and 'creativecommons.org/licenses/by-nd/3.0' in a.get('href',''):self.license=True
-  if t=='meta' and a.get('name','').lower()=='author':self.author=a.get('content','')
+  if t in ('a','link') and re.match(r'^https?://creativecommons\.org/licenses/by-nd/3\.0(?:/|$)',a.get('href','')):self.license=True
+  if t=='meta':
+   key=(a.get('name') or a.get('property') or '').lower()
+   if key in ('author','article:author'):self.author=a.get('content','')
+   if key in ('article:published_time','datepublished','date'):self.published=a.get('content','')
+   if key in ('description','og:description'):self.subtitle=a.get('content','')
   if t in ('br','img','meta','link','input','hr','source','wbr','area','base','embed','param','track','col'):
    if self.capture and t in ('br','hr'):self.parts.append('\n')
    return
@@ -89,22 +93,29 @@ class ArticleBody(HTMLParser):
  def text(self):
   return '\n\n'.join(' '.join(p.split()) for p in re.split(r'\n\s*\n',''.join(self.parts)) if p.strip())
 
+def complete_body(body,summary=''):
+ paragraphs=[p for p in body.split('\n\n') if len(p.split())>=12]
+ if len(body.split())<MIN_WORDS or len(paragraphs)<MIN_PARAGRAPHS or len(body)>90000:return False
+ if body.rstrip().endswith(('…','...','[...]','[…]')):return False
+ if re.search(r'(?:continue (?:a )?ler|leia (?:a matéria|o artigo|a notícia) (?:complet[ao]|na íntegra)|assine para (?:ler|continuar)|conteúdo exclusivo para assinantes|read (?:the full|more)|subscribe to continue)\s*[.!…]*$',body,re.I):return False
+ if re.search(r'\b(?:Agência Reuters|Associated Press|France-Presse|Agência EFE|Reuters|conteúdo de terceiros|direitos reservados)\b',body,re.I):return False
+ if summary and ' '.join(summary.split())==' '.join(body.split()):return False
+ return True
+
 def full_gov(raw,source,url):
  if not source.get('full_prefix') or not url.startswith(source['full_prefix']):return None
  parser=ArticleBody();parser.feed(raw);body=parser.text()
- # The complete selected body must close, carry the source's explicit licence and not be a teaser.
- if not parser.finished or not parser.license or len(body)<350 or len(body)>250000 or body.rstrip().endswith(('…','...')):return None
- if re.search(r'\b(?:Agência Reuters|Associated Press|France-Presse|Agência EFE|Reuters|conteúdo de terceiros|direitos reservados)\b',body,re.I):return None
- return {'fullText':body,'fullStatus':'complete','rights':'Texto da fonte original, CC BY-ND 3.0: '+GOV_LICENSE,'author':parser.author or source['source']}
+ if not parser.finished or not parser.license or not complete_body(body):return None
+ if re.search(r'\b(?:reprodução proibida|proibida a reprodução|proibida reprodução)\b',body,re.I):return None
+ return {'fullText':body,'fullStatus':'complete','rights':'CC BY-ND 3.0 — '+GOV_LICENSE,'author':parser.author or source['source'],'verified':VERSION,'articleDate':parser.published[:10]}
 
 def full_agencia(raw,source,url):
  if not url.startswith('https://agenciabrasil.ebc.com.br/') or '/noticia/' not in url:return None
- if re.search(r'proibid[ao]\s+(?:a\s+)?reprodu[cç][aã]o\s+(?:deste|desse)\s+conte[uú]do',plain(raw,4000000),re.I):return None
  parser=ArticleBody();parser.ab=True;parser.feed(raw);body=parser.text()
- if not parser.finished or len(body)<350 or body.endswith(('…','...')):return None
+ if not parser.finished or not complete_body(body):return None
  if not parser.author or re.search(r'Reuters|Associated Press|France-Presse|Agência EFE|Lusa|Sputnik',parser.author,re.I):return None
- if re.search(r'Agência Reuters|Associated Press|France-Presse|Agência EFE',body,re.I):return None
- return {'fullText':body,'fullStatus':'complete','author':parser.author,'rights':'Agência Brasil — reprodução jornalística com crédito: https://agenciabrasil.ebc.com.br/sobre'}
+ if re.search(r'proibid[ao]\s+(?:a\s+)?reprodu[cç][aã]o',body,re.I):return None
+ return {'fullText':body,'fullStatus':'complete','author':parser.author,'rights':'Agência Brasil — reprodução jornalística com crédito: https://agenciabrasil.ebc.com.br/sobre','verified':VERSION,'articleDate':parser.published[:10]}
 
 def fetch_full(a,source):
  ab=source.get('source','').startswith('Agência Brasil')
@@ -124,40 +135,145 @@ def fetch_full(a,source):
    raw=f.read(3_000_001)
    if len(raw)>3_000_000:return a
    result=(full_agencia if ab else full_gov)(raw.decode(f.headers.get_content_charset() or 'utf-8',errors='strict'),source,a['url'])
-  if result:a.update(result)
+  if result and complete_body(result['fullText'],a.get('summary','')):
+   a.update(result)
+   if not a.get('date') and re.fullmatch(r'\d{4}-\d{2}-\d{2}',result.get('articleDate','')):a['date']=result['articleDate']
+   if not a.get('summary'):a['summary']=' '.join(a['fullText'].split()[:24])+'…'
  except Exception:pass
  return a
 
-def collect(s):
- try:
-  req=urllib.request.Request(s['feed'],headers={'User-Agent':'MYSITE/1.1 RSS reader (public feed; no paywall bypass)','Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml'})
-  with urllib.request.urlopen(req,timeout=8) as f:raw=f.read(2_000_001)
-  if len(raw)>2_000_000:raise ValueError('feed too large')
-  a=parse(raw,s)
-  if s.get('full_prefix') or s.get('source','').startswith('Agência Brasil'):
-   # Fetch a bounded batch per refresh; keep permitted texts cached.
-   with LOCK: previous={x['url']:x for x in DATA['items'] if x.get('fullStatus')=='complete'}
-   for item in a[:20]:
-    old=previous.get(item['url'])
-    if old:item.update({k:old[k] for k in ('fullText','fullStatus','rights','author') if k in old})
-    else:fetch_full(item,s)
-  return a,{'source':s['source'],'count':len(a),'full':sum(x.get('fullStatus')=='complete' for x in a),'status':'ok' if a else 'empty'}
- except Exception as e:return [],{'source':s['source'],'count':0,'status':type(e).__name__}
-def refresh():
+def eligible(a):
+ return isinstance(a,dict) and a.get('verified')==VERSION and a.get('fullStatus')=='complete' and isinstance(a.get('fullText'),str) and complete_body(a['fullText']) and bool(a.get('rights')) and bool(a.get('title')) and bool(a.get('url'))
+
+def enabled_source(s):
+ return bool(s.get('full_prefix')) or (s.get('source','').startswith('Agência Brasil') and os.environ.get('MYSITE_EBC_JORNALISTICO')=='1')
+
+def relevant(a,s):
+ if s.get('topic')!='lgbtqia':return True
+ return bool(re.search(r'\b(?:lgbt\w*|transgêner\w*|travesti\w*|transexu\w*|homofobia|transfobia|homossexu\w*|diversidade sexual|orientação sexual|identidade de gênero|população trans)\b',a.get('title','')+' '+a.get('summary','')+' '+a.get('fullText',''),re.I))
+
+class Listing(HTMLParser):
+ def __init__(self,source):super().__init__(convert_charrefs=True);self.source=source;self.href='';self.parts=[];self.results=[]
+ def handle_starttag(self,t,attrs):
+  if t=='a':
+   self.href=urllib.parse.urljoin(self.source['list'],dict(attrs).get('href',''));self.parts=[]
+ def handle_data(self,d):
+  if self.href:self.parts.append(d)
+ def handle_endtag(self,t):
+  if t!='a' or not self.href:return
+  url=canonical(self.href);title=' '.join(''.join(self.parts).split());self.href=''
+  prefix=self.source['full_prefix']
+  if url.startswith(prefix) and re.search(r'/20\d{2}/',url) and len(title)>=25 and len(title)<=400 and not url.endswith(('.pdf','.jpg','.png','.zip')) and '@@' not in url:
+   self.results.append(dict(category=self.source['category'],source=self.source['source'],date='',title=title,summary='',url=url))
+
+def request_bytes(url,accept,limit=3_000_000):
+ req=urllib.request.Request(url,headers={'User-Agent':'MYSITE/2.0 news reader; public licensed sources','Accept':accept})
+ with urllib.request.urlopen(req,timeout=8) as response:
+  raw=response.read(limit+1)
+  if len(raw)>limit:raise ValueError('response too large')
+  return raw
+
+def discover(s):
+ candidates=[]
+ try:candidates=parse(request_bytes(s['feed'],'application/rss+xml, application/atom+xml, application/xml, text/xml',2_000_000),s)
+ except Exception:pass
+ if s.get('list') and len(candidates)<16:
+  try:
+   p=Listing(s);p.feed(request_bytes(s['list'],'text/html').decode('utf-8',errors='strict'));candidates+=p.results
+  except Exception:pass
+ return list({a['url']:a for a in reversed(candidates)}.values())[::-1][:40]
+
+def collect(s,previous=None):
+ previous=previous or {};accepted=[];candidates=discover(s);attempted=0
+ # A per-publisher budget avoids hammering an unavailable site. Every rejection advances to the next candidate.
+ for item in candidates:
+  if len(accepted)>=12 or attempted>=24:break
+  attempted+=1
+  old=previous.get(item['url'])
+  if old and eligible(old):item=dict(old,category=s['category'])
+  else:fetch_full(item,s)
+  if eligible(item) and relevant(item,s):accepted.append(item)
+ return accepted,{'source':s['source'],'category':s['category'],'count':len(candidates),'attempted':attempted,'full':len(accepted),'status':'ok' if accepted else 'sem texto integral validado'}
+
+def merge_news(items):
+ by_url={};titles=set()
+ for item in sorted((a for a in items if eligible(a)),key=lambda a:a.get('date',''),reverse=True):
+  key=' '.join(re.findall(r'\w+',item['title'].lower()))
+  if item['url'] in by_url or key in titles:continue
+  by_url[item['url']]=item;titles.add(key)
+ # Balance categories and retain a bounded collection.
+ groups={}
+ for item in by_url.values():groups.setdefault(item['category'],[]).append(item)
+ result=[]
+ while any(groups.values()) and len(result)<240:
+  for group in groups.values():
+   if group and len(result)<240:result.append(group.pop(0))
+ return result
+
+def load_collection():
+ for path in (SNAPSHOT,CACHE):
+  try:
+   d=json.loads(path.read_text(encoding='utf-8'))
+   if isinstance(d,dict) and isinstance(d.get('items'),list):
+    return dict(d,items=merge_news(d['items']),live=False,collecting=False)
+  except (OSError,ValueError,TypeError):pass
+ return {'items':[],'live':False,'updated':'','sources':[],'collecting':False}
+
+def write_collection(path,data):
+ tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8');tmp.replace(path)
+
+def refresh_once(snapshot=False):
  global DATA
- while True:
-  with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool: results=list(pool.map(collect,SOURCES))
-  new=[a for items,_ in results for a in items]; stats=[s for _,s in results]
+ with REFRESH_LOCK:
   with LOCK:
-   merged={a['url']:a for a in DATA['items']};
-   for a in new:
-    old=merged.get(a['url'],{})
-    if old.get('fullStatus')=='complete' and not a.get('fullText'):a={**a,**{k:old[k] for k in ('fullText','fullStatus','rights','author') if k in old}}
-    merged[a['url']]=a
-   DATA={'items':sorted(merged.values(),key=lambda a:a.get('date',''),reverse=True)[:1800],'live':bool(new),'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':stats}
-   try:tmp=CACHE.with_suffix('.tmp');tmp.write_text(json.dumps(DATA,ensure_ascii=False),encoding='utf-8');tmp.replace(CACHE)
+   old=dict(DATA);DATA=dict(DATA,collecting=True)
+  active=[s for s in SOURCES if enabled_source(s)]
+  previous={a['url']:a for a in old['items'] if eligible(a)}
+  with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+   results=list(pool.map(lambda s:collect(s,previous),active))
+  new=[a for items,_ in results for a in items];stats=[s for _,s in results]
+  now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  data={'items':merge_news(new+old['items']),'live':bool(new),'updated':now if new else old.get('updated',''),'checked':now,'sources':stats,'collecting':False,'version':VERSION,'attempted':sum(s['attempted'] for s in stats),'rejected':sum(s['attempted']-s['full'] for s in stats)}
+  with LOCK:
+   DATA=data
+   try:
+    write_collection(SNAPSHOT if snapshot else CACHE,data)
    except OSError:pass
+  print(json.dumps({'accepted':len(new),'available':len(data['items']),'sources':stats},ensure_ascii=False),flush=True)
+  return data
+
+def refresh():
+ while True:
+  try:refresh_once()
+  except Exception as e:
+   with LOCK:DATA['collecting']=False
+   print(type(e).__name__,flush=True)
   time.sleep(900)
+
+def self_test():
+ source={'source':'Fonte teste','category':'Ciência','full_prefix':'https://www.gov.br/teste/noticias/'}
+ para='Este é um parágrafo sintético de teste do coletor contendo uma sequência de palavras para verificar a integridade estrutural do conteúdo sem publicar notícias falsas. '
+ body=''.join('<p>'+para*2+str(i)+'</p>' for i in range(6))
+ html_text='<html><head><meta name="author" content="Autor de teste"></head><body><div id="parent-fieldname-text">'+body+'</div><a href="https://creativecommons.org/licenses/by-nd/3.0/">Licença</a></body></html>'
+ url=source['full_prefix']+'2026/teste'
+ good=full_gov(html_text,source,url)
+ assert good and good['verified']==VERSION and good['fullText'].endswith('5')
+ assert full_gov(html_text.replace(body,'<p>Resumo breve...</p>'),source,url) is None
+ assert full_gov(html_text.replace('</div>',''),source,url) is None
+ assert full_gov(html_text.replace('creativecommons.org','example.org'),source,url) is None
+ assert full_gov(html_text.replace('5</p>','5 Leia a matéria completa</p>'),source,url) is None
+ assert not eligible({'fullStatus':'complete','fullText':'fixo','rights':'teste'})
+ original_discover,original_fetch=globals()['discover'],globals()['fetch_full']
+ try:
+  globals()['discover']=lambda s:[dict(title='Falha',url=url+'-1',summary='',source=s['source'],category=s['category']),dict(title='Completa',url=url+'-2',summary='',source=s['source'],category=s['category'])]
+  globals()['fetch_full']=lambda item,s:item.update(good) if item['url'].endswith('-2') else None
+  accepted,stats=collect(source)
+  assert len(accepted)==1 and stats['attempted']==2
+  assert len(merge_news(accepted+accepted))==1
+ finally:
+  globals()['discover'],globals()['fetch_full']=original_discover,original_fetch
+ print('OK: artigo completo, teaser, corpo aberto, licença, continuação, texto fixo, avanço de candidato, duplicação.')
+
 class Handler(http.server.SimpleHTTPRequestHandler):
  def __init__(self,*a,**k):super().__init__(*a,directory=str(ROOT),**k)
  def do_GET(self):
@@ -170,9 +286,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
   super().do_GET()
 if __name__=='__main__':
  import argparse
- a=argparse.ArgumentParser();a.add_argument('--port',type=int,default=8000);a.add_argument('--host',default='127.0.0.1');a.add_argument('--no-refresh',action='store_true');args=a.parse_args()
- try:
-  saved=json.loads(CACHE.read_text(encoding='utf-8'));DATA=saved;DATA['live']=False;known={x['url']:x for x in DATA['items']};known.update({x['url']:x for x in SEED if x.get('fullStatus')=='complete' and not known.get(x['url'],{}).get('fullText')});DATA['items']=list(known.values())
- except (OSError,ValueError):pass
+ a=argparse.ArgumentParser();a.add_argument('--port',type=int,default=8000);a.add_argument('--host',default='127.0.0.1');a.add_argument('--no-refresh',action='store_true');a.add_argument('--collect-once',action='store_true');a.add_argument('--self-test',action='store_true');args=a.parse_args()
+ if args.self_test:self_test();raise SystemExit(0)
+ DATA=load_collection()
+ if args.collect_once:refresh_once(snapshot=True);raise SystemExit(0)
  if not args.no_refresh:threading.Thread(target=refresh,daemon=True).start()
  print(f'MYSITE: http://{args.host}:{args.port}',flush=True);http.server.ThreadingHTTPServer((args.host,args.port),Handler).serve_forever()
