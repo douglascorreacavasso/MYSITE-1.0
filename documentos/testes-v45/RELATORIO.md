@@ -1,0 +1,5 @@
+# V4.5 — Jardineiros e criaturas de papel
+
+Quatro gnomos transplantam quatro cultivares existentes entre dois pontos, sem duplicar o espécime. Fases de repouso, escavação, transporte e plantio; pazinhas animadas, roupas distintas e olhos vermelhos por proximidade. Orquídeas, lírios e dálias receberam contornos diferentes. Mantidos o catálogo de 200 cultivares, a estufa em H e os 101 grupos. O jogo mantém suas três fases e recebe três silhuetas de inimigos com tamanhos, velocidades e tempos de aviso diferenciados, novas camadas de recortes e limpeza das teclas ao ocultar a página. Cache 4.5; notícias preservadas.
+
+Validação local na prévia portátil: 6/6 verificações em 1280×800 e 6/6 em 390×844, sem erros JS observados. Verificados catálogo, quatro cultivares, movimento/transporte, início do jogo, surgimento de inimigo e movimento do jogador. Não homologados os três mundos completos, todos os transplantes, áudio, servidor ou GitHub Pages. Sem nova bateria de 100 mil testes ou agentes independentes.
