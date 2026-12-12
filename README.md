@@ -1,3 +1,7 @@
+# MYSITE V3.8 — teatro de recortes e autômatos inquietos
+
+Quatro cenários animados de teatro, recortes ornamentais nos personagens, dez pupilas independentes nos cinco autômatos e novas reações mecânicas e sonoras. Sons de borbulhas na alquimia. Vinte verificações de ambientes no Chromium e quatro verificações adicionais da nova camada, seis testes do leitor. A homologação auditiva e GitHub Pages permanece pendente.
+
 # MYSITE V3.7 — jardim e mecanismos do tempo
 
 Novos canteiros de rosas e campânulas, dois relógios independentes (placas basculantes e anel de 24 horas), correção das frequências sonoras das flores. A versão mantém os ambientes anteriores.
