@@ -1,3 +1,19 @@
+## V3.6
+
+- Jardim: jasmim e nenúfares; relógios de lira e misterioso; mosaicos e nichos nas catacumbas; acabamentos dos livros e cache atualizado. [Relatório](testes-v36/RELATORIO.md).
+
+## V3.4
+
+Arcos floridos, mariposas, planetário e carrilhão, pisos por setor e reflexo de folha. Ver `testes-v34/RELATORIO.md`.
+
+## V3.3
+
+Novas plantas, marionetes articuladas, relógios de água, vela e torre, relevos e névoa. Ver `testes-v33/RELATORIO.md`.
+
+## V3.2
+
+Pranchas do Bestiário, oficina de manivela e biela, novas plantas e detalhes de catacumbas e relógios. Ver `testes-v32/RELATORIO.md`.
+
 ## V3.1
 
 Folhas com frente e verso e lombada fixa; novos tipos de relógio; jardim ampliado; detalhes no teatro, catacumbas e alquimia. Pesquisa e resultados em `testes-v31/RELATORIO.md`.

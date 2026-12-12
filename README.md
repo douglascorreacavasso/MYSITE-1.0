@@ -1,3 +1,23 @@
+# MYSITE V3.6 — jardim vivo e relógios históricos
+
+Abra `index.html` ou `preview-completo.html` para explorar a versão hospedada. As prévias portáteis completas da V3.6 estão no pacote ZIP entregue separadamente; as prévias antigas V3.1 foram preservadas em `legado-v31/`. As capturas históricas integrais também permanecem no ZIP. A [captura atual](documentos/testes-v36/visao-geral.jpg) está disponível no repositório. [Relatório de melhorias e validação](documentos/testes-v36/RELATORIO.md). Autenticação real e coleta online necessitam de servidor.
+
+# MYSITE V3.5 — Estufa gótica e relógios cinéticos
+
+Abra `preview-completo.html` para explorar. [Relatório V3.5](documentos/testes-v35/RELATORIO.md).
+
+# MYSITE V3.4 — Arcos lunares e relógios mecânicos
+
+Abra `preview-completo.html` para explorar. [Relatório V3.4](documentos/testes-v34/RELATORIO.md).
+
+# MYSITE V3.3 — Noite botânica e teatro articulado
+
+Abra `preview-completo.html` para explorar. [Relatório V3.3](documentos/testes-v33/RELATORIO.md).
+
+# MYSITE V3.2 — Bestiário e oficina mecânica
+
+Abra `preview-completo.html` para explorar. Consulte o [relatório V3.2](documentos/testes-v32/RELATORIO.md). Os 17 destinos permanecem disponíveis.
+
 # MYSITE V3.1 — pesquisa e folheamento corrigido
 
 Abra `preview-completo.html` para explorar. [Relatório e referências](documentos/testes-v31/RELATORIO.md). Para GitHub Pages, envie o conteúdo da pasta interna à raiz do repositório. Autenticação e coleta online continuam dependentes de servidor.
