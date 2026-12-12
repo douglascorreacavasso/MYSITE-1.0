@@ -43,7 +43,7 @@ function createClimb50(random=Math.random,heritage=null){
  const emit=(name)=>{s.events.push(name);if(s.events.length>40)s.events.shift()};
  function makePlatform57(lane,y,safe){
   const id=++s.nextId,root=[safe?0:Math.floor(random()*11),Math.floor(random()*7),Math.floor(random()*5),Math.floor(random()*4),Math.floor(random()*5)],pick=()=>platformPool.length?platformPool[Math.floor(random()*platformPool.length)]:root,a=pick(),b=pick(),genes=root.map((v,i)=>random()<.35?v:random()<.5?a[i]:b[i]),at=Math.floor(random()*5);
-  genes[at]=Math.floor(random()*caps57[at]);genes[0]=safe?0:root[0];if(!safe){platformPool.push(genes.slice());if(platformPool.length>96)platformPool.shift()}
+  genes[at]=Math.floor(random()*caps57[at]);genes[0]=safe?0:random()<.42?root[0]:genes[0];if(!safe){platformPool.push(genes.slice());if(platformPool.length>96)platformPool.shift()}
   const kind=kinds57[genes[0]],w=safe?182+genes[1]*3:118+genes[1]*9,x=clamp(160+lane*320+rnd(-37,37)-w/2,14,W-w-14);
   return {id,x,y,w,h:20,baseX:x,baseY:y,baseW:w,style48:genes[3],motion:kind,kind,genes,solid:true,amplitude:18+genes[2]*9,phase:rnd(0,6.28),period:3.4+genes[4]*.48,trapAt:null,warning:false,hot:false,angle:0,safe};
  }
@@ -79,7 +79,7 @@ function createClimb50(random=Math.random,heritage=null){
  function step(dt,input={}){
   if(s.status!=='playing')return;dt=clamp(dt,0,1/30);s.time+=dt;s.events.length=0;airborne+=(Number(!p.ground)-airborne)*dt*.7;moving+=(Math.abs(p.vx)/390-moving)*dt*.7;p.inv=Math.max(0,p.inv-dt);s.shotWait=Math.max(0,s.shotWait-dt);
   p.frozen=Math.max(0,p.frozen-dt);const priorGround=p.ground,priorId=s.lastPlatform;
-  for(const b of s.platforms){const ox=b.x,oy=b.y;platformState57(b);if(priorGround&&priorId===b.id){if(b.solid){p.x=clamp(p.x+b.x-ox,0,W-p.w);p.y+=b.y-oy}else{p.ground=false;s.coyote=0}}for(const item of s.bonuses)if(item.platform===b.id){item.x+=b.x-ox;item.y+=b.y-oy}}
+  for(const b of s.platforms){const ox=b.x,oy=b.y,ow=b.w;platformState57(b);if(priorGround&&priorId===b.id){if(b.solid){p.x=clamp(p.x+b.x-ox+(b.w-ow)/2,0,W-p.w);p.y+=b.y-oy}else{p.ground=false;s.coyote=0}}for(const item of s.bonuses)if(item.platform===b.id){item.x+=b.x-ox+(b.w-ow)/2;item.y+=b.y-oy}}
   const dir=Number(!!input.right)-Number(!!input.left);if(dir)p.facing=dir;p.vx=dir*(p.frozen>0?175:390);
   s.coyote=p.ground?.085:Math.max(0,s.coyote-dt);s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);if(input.jump&&!s.jumpHeld)s.jumpBuffer=.12;if(s.jumpBuffer>0&&(p.ground||s.coyote>0)){p.vy=-850;p.ground=false;s.coyote=0;s.jumpBuffer=0;emit('jump')}s.jumpHeld=!!input.jump;
   if(input.fire)shoot(!!input.up||!!input.jump,!!input.aimUp,!!input.down);
