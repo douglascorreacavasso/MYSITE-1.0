@@ -1,3 +1,7 @@
+# MYSITE V4.3 — consequências dos segredos
+
+[Relatório da rodada](documentos/testes-v43/RELATORIO.md). Novas consequências persistentes nos quatro ambientes ligados pelas relíquias. Mantidos os demais ambientes.
+
 # MYSITE V4.2 — segredos entre ambientes
 
 [Relatório da rodada](documentos/testes-v42/RELATORIO.md). Quatro relíquias ocultas com descobertas entre páginas; mantida a navegação livre e o progresso anterior.
