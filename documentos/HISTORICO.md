@@ -1,0 +1,69 @@
+## V3.1
+
+Folhas com frente e verso e lombada fixa; novos tipos de relógio; jardim ampliado; detalhes no teatro, catacumbas e alquimia. Pesquisa e resultados em `testes-v31/RELATORIO.md`.
+
+# V3.0 — revisão incremental
+
+Reações de alquimia, folheamento, teatro, relógios, autômatos, detalhes das catacumbas e regressões. Ver testes-v30/RELATORIO.md.
+
+# V2.8 — 11/12/2026
+Frascos volumétricos, objetos sobre a bancada, estantes responsivas, ornamentação e efeitos nos ambientes; revisão de entradas e navegação. 20.000 casos automatizados em 20 perfis e 34 cenários Chromium aprovados. Ver README para limites.
+
+# V2.6 — 11/12/2026
+Diversidade de relógios e autômatos, labirinto ampliado, três estantes com 36 poções, capas, teatro e jardim enriquecidos. Ver README para testes e limites.
+
+# V2.4 — 11/12/2026
+Três galerias independentes no portal compartilhado e login, recuperação da galeria original, melhorias incrementais nos dez ambientes e prévia integral. Ver README para testes e limitações.
+
+## V2.1 — 11/12/2026
+- Véu translúcido desfoca a página quando o olho abre; triângulos e brilho continuam nítidos.
+- Dez salas SVG/CSS com mecânicas próprias e arquivo de descobertas; navegação compartilhada em 14 triângulos, duas órbitas.
+- Prévia portátil dos dez ambientes, 20 cenários de teste e seis testes unitários do leitor. Limitações no README.
+
+## V2.0 — 11/12/2026
+- Duas composições de galeria com alternância discreta, 14 prismas em desktop / 7 no celular; layout clássico preservado.
+- Carrosséis independentes por categoria, dupla camada pré-carregada com transição suave, molduras facetadas, brilho itinerante e estrelas nos vértices.
+- Pirâmide CSS compartilhada, olho maior quando aberto, 52 raios, 22 fragmentos, 12 correntes de luz e 3 ondas; emissão desligada quando fechado; simulação de vento na galeria e nos textos.
+- Revisão das prévias autônomas, inclusive base URL de Textos em ambiente de prévia.
+- Testes de galeria e menu em desktop/celular e seis testes de regressão do leitor; limitações de integração descritas no README.
+
+## V1.9 — Galeria geométrica
+94 imagens originais preservadas, janelas triangulares e hexagonais flutuantes, visualizador e download, fundo violeta gerado. Galeria anterior preservada em galeria-original.html.
+
+## V1.8 — 11/12/2026
+- Olho exclusivamente CSS, abertura e partículas radiais.
+- Janelas triangulares orbitais no menu compartilhado; plano independente por destino.
+- Login preserva giro 3D e recortes automáticos.
+- Cache de shell atualizado, cache anterior de notícias mantido.
+
+## V1.7 — 11/12/2026
+
+- Protótipo de login triangular com giro CSS 3D, contração e órbita autônoma de três recortes sobre páginas fixas. Prévia avulsa usa imagens; servidor usa páginas reais quando carregadas. Sem autenticação nesta etapa.
+- Matéria fornecida pelo usuário incorporada integralmente ao acervo local; ocultação de matérias incompletas; conector experimental Agência Brasil com opt-in jornalístico `MYSITE_EBC_JORNALISTICO=1`, sujeito a validação de direitos e estrutura HTML.
+
+## V1.5 — 11/12/2026
+
+- Movimento contínuo, órbita de triângulos apontados ao olho e leitor integral com download fiel.
+- Adicionados três conectores candidatos de conteúdo licenciado; sem homologação externa.
+- Seis testes de extração e testes de interface com dados locais; sem publicação no GitHub.
+
+## V1.4 — 11/12/2026
+
+Movimento contínuo para a direita, retorno aleatório pela esquerda, transparência, sete formas, menu triangular, títulos móveis e capacidade inicial de 400 notícias. 20 notícias iniciais reais; teste de carga com 400 registros sintéticos, coleta externa não homologada.
+
+# V1.2 — 11/12/2026
+
+- Refinamento visual e funcional da página Textos.
+- Prévia autônoma e capturas do HTML executado no Chromium.
+- Testes da interface em desktop e celular; coleta externa e cache PWA ainda não homologados.
+
+# Histórico
+## 1.1 — 11/12/2026
+- Nuvem responsiva com tamanhos/cores determinísticos variados, movimento suave e opção de pausa.
+- Leitura em tela preta, transição de recorte, download TXT, RSS/Atom, cache local e service worker.
+- Portal ocular compartilhado com quatro destinos existentes e transição por recorte.
+- Conteúdo original dos textos preservado; login legado inseguro não publicado.
+- Testes em ambiente local; rede externa indisponível neste ambiente, portanto fontes candidatas ainda não homologadas individualmente.
+
+## V1.3 — 11/12/2026
+Removido cabeçalho, marca e dicas visuais; nuvem livre com movimento aleatório; menu do olho preservado.

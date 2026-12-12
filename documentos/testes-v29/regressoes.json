@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "name": "abertura com armazenamento nulo simulado",
+      "pass": true
+    },
+    {
+      "name": "reinício dentro da prévia",
+      "pass": true
+    },
+    {
+      "name": "selecionar, despejar e devolver foco pelo teclado",
+      "pass": true
+    }
+  ],
+  "pageerrors": []
+}

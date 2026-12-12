@@ -1,0 +1,148 @@
+{
+  "seed": "0x29c531",
+  "cases": 100000,
+  "passed": 100000,
+  "profiles": [
+    {
+      "profile": "01 geometria dos frascos",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "02 continuidade das malhas",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "03 raios interpolados",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "04 volume do líquido",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "05 tampa e nível",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "06 paleta das essências",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "07 escala dos objetos",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "08 perspectiva dos frascos",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "09 triângulos orbitais",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "10 limites do portal",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "11 orientação ao olho",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "12 carrosséis por categoria",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "13 recortes da galeria",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "14 folheamento dos livros",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "15 gravuras de livro e referências",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "16 rotas dos ambientes e miniaturas",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "17 espaço da estufa e biblioteca",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "18 conectividade de cenários",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "19 jogos: colisões das catacumbas",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "profile": "20 jogos: colisões do Caçador",
+      "cases": 5000,
+      "passed": 5000,
+      "failed": 0,
+      "failures": []
+    }
+  ],
+  "limit": "Testes automatizados de propriedades e dados, não agentes LLM; não avaliam subjetivamente direção artística, nem representam 100 mil correções ou sessões reais de navegador."
+}

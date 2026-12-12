@@ -1,0 +1,377 @@
+[
+  {
+    "category": "Tecnologia",
+    "source": "Tecnoblog",
+    "feed": "https://tecnoblog.net/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Canaltech",
+    "feed": "https://canaltech.com.br/rss/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "The Verge",
+    "feed": "https://www.theverge.com/rss/index.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Ars Technica",
+    "feed": "https://feeds.arstechnica.com/arstechnica/index",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "TechCrunch",
+    "feed": "https://techcrunch.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Engadget",
+    "feed": "https://www.engadget.com/rss.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Wired",
+    "feed": "https://www.wired.com/feed/rss",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "MIT Technology Review",
+    "feed": "https://www.technologyreview.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "IEEE Spectrum",
+    "feed": "https://spectrum.ieee.org/feeds/feed.rss",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "9to5Mac",
+    "feed": "https://9to5mac.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "9to5Google",
+    "feed": "https://9to5google.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Android Authority",
+    "feed": "https://www.androidauthority.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "MacRumors",
+    "feed": "https://feeds.macrumors.com/MacRumors-All",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "XDA",
+    "feed": "https://www.xda-developers.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "BleepingComputer",
+    "feed": "https://www.bleepingcomputer.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Krebs on Security",
+    "feed": "https://krebsonsecurity.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Hacker News",
+    "feed": "https://news.ycombinator.com/rss",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "GitHub Blog",
+    "feed": "https://github.blog/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Google Blog",
+    "feed": "https://blog.google/rss/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Cloudflare Blog",
+    "feed": "https://blog.cloudflare.com/rss/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Mozilla Blog",
+    "feed": "https://blog.mozilla.org/en/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "TabNews",
+    "feed": "https://www.tabnews.com.br/rss",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Startups",
+    "feed": "https://startups.com.br/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "G1 Tecnologia",
+    "feed": "https://g1.globo.com/rss/g1/tecnologia/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "LGBTQ Nation",
+    "feed": "https://www.lgbtqnation.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "PinkNews",
+    "feed": "https://www.thepinknews.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Washington Blade",
+    "feed": "https://www.washingtonblade.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Los Angeles Blade",
+    "feed": "https://www.losangelesblade.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Queerty",
+    "feed": "https://www.queerty.com/feed",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "The Buckeye Flame",
+    "feed": "https://thebuckeyeflame.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Autostraddle",
+    "feed": "https://www.autostraddle.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "GAY TIMES",
+    "feed": "https://www.gaytimes.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Out",
+    "feed": "https://www.out.com/rss.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "The Advocate",
+    "feed": "https://www.advocate.com/rss.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Observatório G",
+    "feed": "https://observatoriog.bol.uol.com.br/feed",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Gay Blog BR",
+    "feed": "https://gay.blog.br/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Revista Híbrida",
+    "feed": "https://revistahibrida.com.br/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Queer Kentucky",
+    "feed": "https://queerkentucky.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "OMS",
+    "feed": "https://www.who.int/rss-feeds/news-english.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "ScienceDaily Saúde",
+    "feed": "https://www.sciencedaily.com/rss/top/health.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "Agência Brasil Saúde",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "G1 Saúde",
+    "feed": "https://g1.globo.com/rss/g1/saude/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "STAT",
+    "feed": "https://www.statnews.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "Medical Xpress",
+    "feed": "https://medicalxpress.com/rss-feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "KFF Health News",
+    "feed": "https://kffhealthnews.org/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "Harvard Health",
+    "feed": "https://www.health.harvard.edu/blog/feed",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "NIH",
+    "feed": "https://www.nih.gov/news-events/news-releases/rss.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "NASA",
+    "feed": "https://www.nasa.gov/news-release/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "ScienceDaily",
+    "feed": "https://www.sciencedaily.com/rss/top/science.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Nature",
+    "feed": "https://www.nature.com/nature.rss",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "BBC Science",
+    "feed": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Phys.org",
+    "feed": "https://phys.org/rss-feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Ars Technica Science",
+    "feed": "https://feeds.arstechnica.com/arstechnica/science",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Universe Today",
+    "feed": "https://www.universetoday.com/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Space.com",
+    "feed": "https://www.space.com/feeds/all",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Quanta Magazine",
+    "feed": "https://www.quantamagazine.org/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Science News",
+    "feed": "https://www.sciencenews.org/feed",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Pesquisa FAPESP",
+    "feed": "https://revistapesquisa.fapesp.br/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Jornal da USP",
+    "feed": "https://jornal.usp.br/feed/",
+    "status": "candidata — validação automática em execução no servidor"
+  },
+  {
+    "category": "Saúde",
+    "source": "Ministério da Saúde",
+    "feed": "https://www.gov.br/saude/pt-br/assuntos/noticias-ms/RSS",
+    "full_prefix": "https://www.gov.br/saude/pt-br/assuntos/noticias-ms/",
+    "status": "candidata — RSS e licença individual devem ser validados no servidor"
+  },
+  {
+    "category": "Ciência",
+    "source": "Ministério da Ciência, Tecnologia e Inovação",
+    "feed": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/RSS",
+    "full_prefix": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/",
+    "status": "candidata — RSS e licença individual devem ser validados no servidor"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "Ministério dos Direitos Humanos e da Cidadania",
+    "feed": "https://www.gov.br/mdh/pt-br/assuntos/noticias/RSS",
+    "full_prefix": "https://www.gov.br/mdh/pt-br/assuntos/noticias/",
+    "status": "candidata — RSS e licença individual devem ser validados no servidor"
+  }
+]

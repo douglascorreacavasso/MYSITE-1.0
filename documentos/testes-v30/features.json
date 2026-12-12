@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "name": "Quatro reações e limpeza dos efeitos",
+      "pass": true
+    },
+    {
+      "name": "Folhas transitórias dos três livros",
+      "pass": true
+    },
+    {
+      "name": "Camada do teatro",
+      "pass": true
+    },
+    {
+      "name": "Mostradores distintos",
+      "pass": true
+    },
+    {
+      "name": "Resposta do autômato ao toque",
+      "pass": true
+    }
+  ],
+  "pageerrors": []
+}

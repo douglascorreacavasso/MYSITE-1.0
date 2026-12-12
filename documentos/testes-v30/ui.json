@@ -1,0 +1,175 @@
+{
+  "results": [
+    {
+      "page": "index.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "LOJA DE PRODUTOS.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "galeria-prismas.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "galeria-classica.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "galeria-original.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "PHP/login.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "grimorio.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "teatro.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "relogio.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "herbario.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "bestiario.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "catacumbas.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "alquimia.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "automatos.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "jardim.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "biblioteca.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "jogo.html",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "LOJA DE PRODUTOS.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "galeria-prismas.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "galeria-classica.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "galeria-original.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "PHP/login.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "grimorio.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "teatro.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "relogio.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "herbario.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "bestiario.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "catacumbas.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "alquimia.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "automatos.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "jardim.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "biblioteca.html",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "jogo.html",
+      "width": 390,
+      "pass": true
+    }
+  ],
+  "pageerrors": []
+}

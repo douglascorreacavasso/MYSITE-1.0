@@ -1,0 +1,41 @@
+{
+  "results": [
+    [
+      "grimorio",
+      true
+    ],
+    [
+      "herbario",
+      true
+    ],
+    [
+      "bestiario",
+      true
+    ],
+    [
+      "relogio",
+      true
+    ],
+    [
+      "jardim",
+      true
+    ],
+    [
+      "catacumbas",
+      true
+    ],
+    [
+      "teatro",
+      true
+    ],
+    [
+      "alquimia",
+      true
+    ],
+    [
+      "automatos",
+      true
+    ]
+  ],
+  "errors": []
+}

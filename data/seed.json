@@ -1,0 +1,167 @@
+[
+  {
+    "category": "Tecnologia",
+    "source": "Tecnoblog",
+    "date": "2026-12-04",
+    "title": "Samsung homologa baterias do Galaxy S27 no Brasil",
+    "summary": "A homologação brasileira inclui duas baterias da futura linha Galaxy S27, uma delas com capacidade típica de 5.700 mAh.",
+    "url": "https://tecnoblog.net/noticias/samsung-homologa-duas-baterias-para-o-galaxy-s27-no-brasil/"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Tecnoblog",
+    "date": "2026-12-09",
+    "title": "Preço de chips de memória cai pela primeira vez em quase dois anos",
+    "summary": "O preço médio de um chip NAND de 128 Gb recuou em novembro, encerrando uma sequência de 23 meses sem queda mensal.",
+    "url": "https://tecnoblog.net/noticias/preco-de-chips-de-memoria-cai-pela-primeira-vez-em-quase-dois-anos/"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Tecnoblog",
+    "date": "2026-12-08",
+    "title": "Amazon testa robô de entrega que sobe degraus",
+    "summary": "A empresa está experimentando tecnologia de robótica de entrega desenvolvida pela startup suíça RIVR.",
+    "url": "https://tecnoblog.net/noticias/amazon-testa-robo-de-entrega-que-sobe-degraus/"
+  },
+  {
+    "category": "Ciência",
+    "source": "Agência FAPESP",
+    "date": "",
+    "title": "Campos naturais em recuperação mantêm vegetação alterada por mais de um século",
+    "summary": "Uma pesquisa internacional analisou como a recuperação de campos naturais é dificultada pelo crescimento lento de espécies típicas desses ecossistemas.",
+    "url": "https://agencia.fapesp.br/campos-naturais-em-recuperacao-mantem-vegetacao-alterada-por-mais-de-um-seculo/59690"
+  },
+  {
+    "category": "Ciência",
+    "source": "Agência FAPESP",
+    "date": "2026-12-02",
+    "title": "Leite materno ativa produção de calor em recém-nascidos e protege contra hipotermia",
+    "summary": "Pesquisadores estudaram a relação entre a proteína IL-10 no leite e mecanismos de regulação térmica, incluindo experimentos em camundongos e acompanhamento de mães e bebês.",
+    "url": "https://agencia.fapesp.br/index.php/leite-materno-ativa-producao-de-calor-em-recem-nascidos-e-protege-contra-hipotermia/59730"
+  },
+  {
+    "category": "Saúde",
+    "source": "Agência Brasil",
+    "date": "2026-12-10",
+    "title": "Casos de covid ainda estão em alta no estado do Rio",
+    "summary": "A Secretaria de Saúde fluminense informou aumento dos casos e a continuidade da distribuição de doses de vacina aos municípios.",
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/casos-de-covid-ainda-estao-em-alta-no-estado-do-rio"
+  },
+  {
+    "category": "Saúde",
+    "source": "Agência Brasil",
+    "date": "2026-12-01",
+    "title": "Preconceito contra pessoas com HIV persiste no Brasil, diz pesquisa",
+    "summary": "O levantamento relata que o medo de discriminação pode afastar pessoas de testes e serviços de saúde.",
+    "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/preconceito-contra-pessoas-com-hiv-persiste-no-brasil-diz-pesquisa"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "The Advocate",
+    "date": "2026-12-10",
+    "title": "Winter Party moves forward in Miami despite loss in funds over anti-DEI law",
+    "summary": "O festival Winter Party deve continuar em Miami apesar de mudanças no financiamento e na legislação local. Título original em inglês.",
+    "url": "https://www.advocate.com/politics/states/winter-party-festival-miami-2027"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "PinkNews",
+    "date": "2026-12-11",
+    "title": "Ghana anti-LGBTQ+ bill that would jail people for being queer nears final vote",
+    "summary": "O veículo relata a tramitação de um projeto de lei que restringe direitos de pessoas LGBTQIA+ em Gana. Título original em inglês.",
+    "url": "https://www.thepinknews.com/2026/12/11/ghana-anti-lgbtq-bill-2026/"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "The Advocate",
+    "date": "2026-12-10",
+    "title": "Ohio bill to ban conversion therapy on minors gets hearing",
+    "summary": "Uma comissão legislativa de Ohio recebeu uma proposta de proibição de práticas de conversão dirigidas a menores por determinados profissionais de saúde.",
+    "url": "https://www.advocate.com/politics/states/ohio-conversion-therapy-ban-hearing"
+  },
+  {
+    "category": "Saúde",
+    "source": "Agência Brasil",
+    "date": "2026-12-10",
+    "title": "Ministério da Saúde recebe 25 mil doses de vacina contra mpox",
+    "summary": "O Ministério da Saúde recebeu um novo lote de vacinas contra a mpox.",
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/ministerio-da-saude-recebe-25-mil-doses-de-vacina-contra-mpox"
+  },
+  {
+    "category": "Saúde",
+    "source": "Agência Brasil",
+    "date": "2026-12-01",
+    "title": "Aids: em 40 anos, Brasil registra queda em infecções, casos e mortes",
+    "summary": "O país registrou redução simultânea de novas infecções, casos e mortes.",
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/aids-em-40-anos-brasil-registra-queda-em-infeccoes-casos-e-mortes"
+  },
+  {
+    "category": "Saúde",
+    "source": "Agência Brasil",
+    "date": "2026-12-03",
+    "title": "Casos graves de Covid-19 aumentam em dez estados e no DF, diz Fiocruz",
+    "summary": "A Fiocruz identificou crescimento de casos graves em parte do país.",
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/casos-graves-de-covid-19-aumentam-em-dez-estados-e-no-df-diz-fiocruz"
+  },
+  {
+    "category": "Ciência",
+    "source": "Radioagência Nacional",
+    "date": "2026-12-08",
+    "title": "Soro contra picadas de abelhas avança para nova fase de testes",
+    "summary": "O Instituto Vital Brazil desenvolve um tratamento para vítimas de múltiplas picadas.",
+    "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/saude/audio/2026-12/soro-contra-picadas-de-abelhas-avanca-para-nova-fase-de-testes"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Agência Brasil",
+    "date": "2026-12-01",
+    "title": "Sistema passa a monitorar fumaça e poluição em terras indígenas",
+    "summary": "O sistema AlertaAr busca antecipar riscos relacionados a incêndios e à qualidade do ar.",
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sistema-passa-a-monitorar-fumaca-e-poluicao-em-terras-indigenas"
+  },
+  {
+    "category": "Saúde",
+    "source": "Agência Brasil",
+    "date": "2026-12-08",
+    "title": "Em Cuba, Padilha discute proposta de vacina contra o câncer",
+    "summary": "A cooperação bilateral inclui pesquisas e políticas de oncologia.",
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/em-cuba-padilha-discute-proposta-de-vacina-contra-o-cancer"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "The Advocate",
+    "date": "2026-12-11",
+    "title": "A Colorado school board must answer in court for pulling books about race and LGBTQ+ people",
+    "summary": "Um conselho escolar do Colorado enfrenta processo sobre a retirada de livros.",
+    "url": "https://www.advocate.com/politics/states/colorado-book-ban-trial"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "The Advocate",
+    "date": "2026-12-09",
+    "title": "Nonbinary candidate gives California city an LGBTQ+ majority",
+    "summary": "Uma eleição municipal alterou a composição do conselho de Ventura.",
+    "url": "https://www.advocate.com/politics/states/ventura-city-council-lgbtq-majority"
+  },
+  {
+    "category": "LGBTQIA+",
+    "source": "The Advocate",
+    "date": "2026-12-08",
+    "title": "Ohio Republicans revive LGBTQ+ library book restrictions",
+    "summary": "Uma proposta legislativa aborda restrições a livros de bibliotecas.",
+    "url": "https://www.advocate.com/politics/states/ohio-gop-lgbtq-books"
+  },
+  {
+    "category": "Saúde",
+    "source": "Agência Brasil",
+    "date": "2026-12-04",
+    "title": "São Paulo registra 1.871 casos de covid-19 desde o início do ano",
+    "summary": "A reportagem reúne dados de casos e orientações das autoridades de saúde.",
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sao-paulo-registra-1871-casos-de-covid-19-desde-o-inicio-do-ano",
+    "fullText": "O estado de São Paulo registrou 1.871 casos de Síndrome Respiratória Aguda Grave (SRAG) causados pela covid-19 e 240 óbitos, de janeiro a 2 de dezembro deste ano. O resultado é quase 3 vezes menor que o registrado no ano passado: 5.174 casos e 864 mortes. Os dados são da Secretaria de Estado da Saúde de São Paulo (SES-SP)\n\nSegundo a diretora do Centro de Vigilância Epidemiológica do Estado de São Paulo (CVE-SP), Tatiana Lang, embora o número seja inferior ao registrado em 2025, o aumento recente na taxa de positividade de exames em regiões como a metropolitana de São Paulo e Campinas colocou as autoridades de saúde em alerta.\n\n“O cenário atual não é alarmante, mas nós continuamos monitorando para identificar se há ou não mudança do padrão dos casos. E é importante lembrar que ainda temos a vacina à disposição. Essa é a melhor maneira que temos para evitar que esses casos sejam graves e até evoluam a óbito.”\n\nEla explicou que um dos pontos que mais preocupa as autoridades de saúde é a baixa adesão vacinal. De acordo com Tatiana, um estudo interno recente da CVE-SP apontou que, entre as crianças menores de 4 anos que desenvolveram SRAG associada à covid-19, quase a totalidade não havia sido vacinada.\n\n“A vacina contra a covid-19 está disponível no calendário de imunização para crianças a partir dos 6 meses de idade, sendo recomendadas três doses para este público.”\n\nGrupos prioritários\n\nAtualmente, a recomendação do Ministério da Saúde restringe a vacinação aos grupos prioritários devido à quantidade limitada de doses disponíveis, que não é suficiente para atender toda a população.\n\nOs grupos elegíveis incluem crianças menores de 4 anos (esquema de três doses); idosos acima de 60 anos (uma dose a cada 6 meses); gestantes e puérperas; imunocomprometidos (duas doses); além de pessoas acima de 5 anos com alguma comorbidade.\n\n“As pessoas que estão nesses grupos devem buscar a unidade de saúde com um documento com foto e levar uma comprovação da gravidez ou da comorbidade que tem. O médico pode dar uma carta dizendo qual é a doença. Para as crianças é basicamente o documento de identificação e se tiver a carteirinha da criança é importante para ela fazer o acompanhamento. Caso não tenha, não tem problema algum, porque a equipe do município vai avaliar e vai vacinar\", disse.\n\nAlém da imunização, Tatiana reforçou a importância de manter hábitos de higiene e prevenção para conter a disseminação de vírus respiratórios.\n\n“Medidas como a etiqueta respiratória (cobrir a boca e o nariz ao tossir ou falar) e a higienização frequente das mãos com água, sabão ou álcool em gel ajudam a reduzir não apenas os casos de covid-19, mas também de influenza, norovírus e vírus sincicial respiratório\", afirmou.\n\nFim de ano\n\nSegundo a diretora do CVE-SP, historicamente, o período de transição entre o fim e o início do ano apresenta uma tendência de aumento nas doenças respiratórias, comportamento impulsionado pelas confraternizações e pelo clima de verão, com uso mais frequente de ar-condicionado em ambientes fechados.\n\n“Esses fatores facilitam a transmissão viral. A recomendação é que qualquer pessoa que apresente sintomas respiratórios procure uma unidade de saúde para avaliação, evitando colocar a si mesma e aos outros em risco”, finalizou Tatiana.\n\nMinistério da Saúde\n\nNo mês passado, o Ministério da Saúde (MS) começou a enviar mensagens pelo WhatsApp e pelo aplicativo Gov.br para orientar a população a se vacinar contra a covid-19 e disponibilizou mais doses aos estados. As mensagens reforçam a importância de procurar os postos de saúde e manter a imunização em dia, especialmente entre os grupos mais vulneráveis às formas graves da doença.\n\n“O conteúdo destaca a recomendação de vacinação, conforme determina Calendário Nacional de Vacinação do SUS. A mensagem também lembra que o coronavírus continua em circulação no país e que a vacina é gratuita e está disponível nas Unidades Básicas de Saúde (UBS)”, diz o MS.\n\nO MS envia doses aos estados mensalmente. As secretarias estaduais são as responsáveis pela distribuição aos municípios. Segundo o MS, em 2026, mais de 25,7 milhões de doses foram distribuídas no Brasil. Desse total, mais de 8,5 milhões foram aplicadas.\n\n“Além da distribuição regular, o MS disponibilizou mais de 2,1 milhões de doses adicionais, conforme as necessidades locais e as solicitações das secretarias estaduais de Saúde. A vacina ofertada pelo SUS protege contra as cepas em circulação, conforme recomendação da Organização Mundial da Saúde (OMS)”.\n\nDe acordo com dados do MS, em 2026, até a primeira semana de novembro, foram notificados 132.735 casos de síndrome gripal por covid-19, o que corresponde a uma redução de 66,5% em relação ao mesmo período de 2025. Os casos de Síndrome Respiratória Aguda Grave (SRAG) caíram 59,3%, de 9,5 mil para cerca de 3,9 mil. Os óbitos tiveram redução de 68,4%, passando de 1,5 mil para 468.\n\nNo mesmo período, os atendimentos ambulatoriais por condições pós-covid-19 diminuíram 69,4%, de 725.030 para 221.507, e as internações caíram 54,5%, de 44 para 20. De janeiro a agosto de 2026, foram registrados 129.257 atendimentos e 11 internações.",
+    "fullStatus": "complete",
+    "author": "Flávia Albuquerque – repórter da Agência Brasil",
+    "rights": "Texto fornecido pelo usuário para avaliação local. Fonte: Agência Brasil. Política de reprodução jornalística: https://agenciabrasil.ebc.com.br/sobre",
+    "subtitle": "Baixa adesão vacinal preocupa autoridades de saúde"
+  }
+]
