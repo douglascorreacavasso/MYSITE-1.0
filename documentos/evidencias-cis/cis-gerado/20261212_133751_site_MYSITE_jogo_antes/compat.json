@@ -1,0 +1,77 @@
+{
+ "recursos": [
+  {
+   "nome": "backdrop-filter (vidro fosco)",
+   "tipo": "css",
+   "chrome": "76",
+   "firefox": "103",
+   "safari": "9 com -webkit- / 18",
+   "corrigido": "prefixo -webkit- acrescentado"
+  },
+  {
+   "nome": "mask / mask-image",
+   "tipo": "css",
+   "chrome": "4 com -webkit- / 120",
+   "firefox": "53",
+   "safari": "15.4 (antes -webkit-)",
+   "corrigido": "prefixo -webkit- acrescentado"
+  },
+  {
+   "nome": "inset (atalho de posição)",
+   "tipo": "css",
+   "chrome": "87",
+   "firefox": "66",
+   "safari": "14.1",
+   "corrigido": "expandido em top/right/bottom/left"
+  },
+  {
+   "nome": "aspect-ratio",
+   "tipo": "css",
+   "chrome": "88",
+   "firefox": "89",
+   "safari": "15",
+   "corrigido": null
+  },
+  {
+   "nome": "container queries / cqw",
+   "tipo": "css",
+   "chrome": "105",
+   "firefox": "110",
+   "safari": "16",
+   "corrigido": null
+  },
+  {
+   "nome": "gap no flex",
+   "tipo": "css",
+   "chrome": "84",
+   "firefox": "63",
+   "safari": "14.1",
+   "corrigido": null
+  },
+  {
+   "nome": "Web Animations (el.animate)",
+   "tipo": "js",
+   "chrome": "36",
+   "firefox": "48",
+   "safari": "13.1",
+   "corrigido": null
+  },
+  {
+   "nome": "WebGL / 3D",
+   "tipo": "js",
+   "chrome": "9",
+   "firefox": "4",
+   "safari": "8 (iPhone antigo pode ser lento)",
+   "corrigido": null
+  },
+  {
+   "nome": "Pointer Events (mouse/toque)",
+   "tipo": "js",
+   "chrome": "55",
+   "firefox": "59",
+   "safari": "13",
+   "corrigido": null
+  }
+ ],
+ "dinamico": []
+}

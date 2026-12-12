@@ -1,0 +1,79 @@
+{
+ "url": "http://127.0.0.1:64120/jogo.html",
+ "titulo": "O Caçador",
+ "arquivos": 2,
+ "falhas": 17,
+ "mb": 0.01,
+ "scripts": 2,
+ "segundos": 0.9,
+ "lista_falhas": [
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/textos.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/loja.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/galeria-prismas.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/galeria-classica.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/login.png&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/grimorio.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/teatro.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/relogio.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/herbario.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/bestiario.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/catacumbas.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/alquimia.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/automatos.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/jardim.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/biblioteca.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/galeria-original.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  },
+  {
+   "url": "http://127.0.0.1:64120/&quot;http:/127.0.0.1:64120/imagens/portal-previas/jogo.jpg&quot;",
+   "erro": "HTTP Error 404: File not found"
+  }
+ ]
+}

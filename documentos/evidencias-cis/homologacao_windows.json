@@ -1,0 +1,239 @@
+{
+  "paginas": [
+    {
+      "pagina": "alquimia.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "automatos.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "bestiario.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "biblioteca.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "catacumbas.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "GALERIA DE FOTOS.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "galeria-classica.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "galeria-prismas.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "grimorio.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "herbario.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "jardim.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "jogo.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/alquimia.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/automatos.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/bestiario.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/biblioteca.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/catacumbas.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/grimorio.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/herbario.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/jardim.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/relogio.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "legado-v21/teatro.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "LOJA DE PRODUTOS.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "loja-legado.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "PHP/login.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "relogio.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    },
+    {
+      "pagina": "teatro.html",
+      "carregou": true,
+      "cis": true,
+      "painel": true,
+      "console_erros": [],
+      "links_locais_quebrados": []
+    }
+  ],
+  "interacao": {
+    "jogo_rodando": true,
+    "painel_abriu": true,
+    "contraste_alternou": true
+  },
+  "protegidas_sem_camada": {
+    "index.html": true,
+    "textos-original.html": true,
+    "preview-textos.html": true,
+    "galeria-original.html": true,
+    "galeria-legado.html": true
+  },
+  "resumo": {
+    "total": 27,
+    "carregadas": 27,
+    "com_cis": 27,
+    "erros_console": 0,
+    "links_quebrados": 0
+  }
+}

@@ -1,0 +1,708 @@
+<!doctype html>
+<!--
+  Site gerado pelo programa "CIS - Clone Imagem Site", tudo local.
+  Estrutura:
+    .palco        = área com a mesma proporção da imagem (1440x808); tudo dentro usa % e cqw, então escala junto.
+    .el           = cada objeto detectado (posição absoluta); .mov = camada da animação contínua.
+    assets/       = fundo.jpg, fundo_extraido.jpg, original.jpg e recortes e*.png
+  Para trocar o que cada clique faz: procure "const ACOES" no fim do arquivo.
+-->
+<html lang="pt-BR">
+<head>
+<!-- CIS compatibilidade: corrigido: backdrop-filter (vidro fosco), mask / mask-image, inset (atalho de posição) | aviso (versões novas): aspect-ratio, container queries / cqw, gap no flex, Web Animations (el.animate), WebGL / 3D, Pointer Events (mouse/toque) | dinâmico: nada. Detalhes em COMPATIBILIDADE.md -->
+<meta charset="utf-8">
+<script>/* CIS: kit de compatibilidade (só age onde o navegador não tem o recurso) */
+(function(w,d){'use strict';
+if(!w.requestIdleCallback){w.requestIdleCallback=function(f){return setTimeout(function(){f({didTimeout:false,timeRemaining:function(){return 0}})},1)};w.cancelIdleCallback=clearTimeout;}
+if(!w.structuredClone){w.structuredClone=function(o){return o===undefined?o:JSON.parse(JSON.stringify(o))};}
+if(!String.prototype.replaceAll){String.prototype.replaceAll=function(a,b){return a instanceof RegExp?this.replace(a,b):this.split(a).join(typeof b==='function'?b(a):b)};}
+if(!Array.prototype.at){Array.prototype.at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]};}
+if(!Object.hasOwn){Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};}
+if(!w.AudioContext&&w.webkitAudioContext){w.AudioContext=w.webkitAudioContext;}
+try{var mq=w.matchMedia&&w.matchMedia('(min-width:1px)');if(mq&&!mq.addEventListener&&mq.addListener){var P=Object.getPrototypeOf(mq);P.addEventListener=function(t,f){this.addListener(f)};P.removeEventListener=function(t,f){this.removeListener(f)};}}catch(e){}
+if(!w.IntersectionObserver){w.IntersectionObserver=function(cb){var L=[],me=this;this.observe=function(el){L.push(el);setTimeout(function(){var r=el.getBoundingClientRect();cb([{target:el,isIntersecting:true,intersectionRatio:1,boundingClientRect:r,intersectionRect:r,rootBounds:null,time:Date.now()}],me)},30)};this.unobserve=function(el){L=L.filter(function(x){return x!==el})};this.disconnect=function(){L=[]};this.takeRecords=function(){return[]}};}
+if(!w.ResizeObserver){w.ResizeObserver=function(cb){var L=[],me=this;function run(){cb(L.map(function(el){var r=el.getBoundingClientRect();return{target:el,contentRect:r}}),me)}w.addEventListener('resize',run);this.observe=function(el){L.push(el);setTimeout(run,30)};this.unobserve=function(el){L=L.filter(function(x){return x!==el})};this.disconnect=function(){L=[];w.removeEventListener('resize',run)}};}
+// senha com hash fora de https (crypto.subtle só existe em https/localhost): SHA-256 em JS puro
+if(!(w.crypto&&w.crypto.subtle)){var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
+function sha(b){var H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],n=b.length,m=new Uint8Array(((n+9+63)>>6)<<6);m.set(b);m[n]=128;var bits=n*8;for(var i=0;i<8;i++)m[m.length-1-i]=(bits/Math.pow(2,8*i))&255;var W=new Array(64);
+for(var o=0;o<m.length;o+=64){for(i=0;i<16;i++)W[i]=(m[o+4*i]<<24)|(m[o+4*i+1]<<16)|(m[o+4*i+2]<<8)|m[o+4*i+3];for(i=16;i<64;i++){var x=W[i-15],y=W[i-2];W[i]=(W[i-16]+((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10)))|0}
+var a=H[0],c=H[1],e=H[2],f=H[3],g=H[4],h=H[5],k=H[6],l=H[7];for(i=0;i<64;i++){var t1=(l+((g>>>6|g<<26)^(g>>>11|g<<21)^(g>>>25|g<<7))+((g&h)^(~g&k))+K[i]+W[i])|0,t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&c)^(a&e)^(c&e)))|0;l=k;k=h;h=g;g=(f+t1)|0;f=e;e=c;c=a;a=(t1+t2)|0}
+H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+e)|0;H[3]=(H[3]+f)|0;H[4]=(H[4]+g)|0;H[5]=(H[5]+h)|0;H[6]=(H[6]+k)|0;H[7]=(H[7]+l)|0}
+var r=new Uint8Array(32);for(i=0;i<8;i++){r[4*i]=H[i]>>>24;r[4*i+1]=H[i]>>>16&255;r[4*i+2]=H[i]>>>8&255;r[4*i+3]=H[i]&255}return r.buffer}
+if(!w.crypto){try{Object.defineProperty(w,'crypto',{configurable:true,value:{}})}catch(e){}}try{Object.defineProperty(w.crypto,'subtle',{configurable:true,value:{digest:function(alg,data){var u=data instanceof ArrayBuffer?new Uint8Array(data):new Uint8Array(data.buffer||data);return Promise.resolve(sha(u))}}})}catch(e){}}
+d.documentElement.classList.add('js');try{if(!w.CSS||!CSS.supports('backdrop-filter','blur(2px)')&&!CSS.supports('-webkit-backdrop-filter','blur(2px)'))d.documentElement.classList.add('sem-blur')}catch(e){}
+})(window,document);</script>
+<script nomodule>(function(){if('noModule' in document.createElement('script'))return;var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483647;padding:10px 14px;background:#2a1d00;color:#ffd77a;font:14px Arial;text-align:center';d.innerHTML='Seu navegador é antigo e pode não mostrar este site direito. Abra no Chrome, Edge, Firefox ou Safari atualizado.';(document.body||document.documentElement).appendChild(d)})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYSITE — O Caçador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--borda:rgb(10 7 13);--fonte:'Exo 2', 'Segoe UI', system-ui, sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--borda);color:#fff;font-family:var(--fonte)}
+body{display:grid;place-items:center;min-height:100vh;overflow-x:hidden}
+.palco{position:relative;width:min(100vw, calc(100vh * 1440 / 808));aspect-ratio:1440 / 808;container-type:inline-size;--ar:calc(1440 / 808);
+  background:url(assets/fundo.jpg) center/100% 100% no-repeat;overflow:hidden;perspective:1400px;isolation:isolate}
+/* (10/11) TELAS: bordas = imagem inteira e as sobras viram o próprio fundo desfocado; preencher = ocupa a tela toda
+   cortando um pouco das bordas (se cortaria demais, volta sozinho para bordas); lisa = imagem inteira com bordas lisas */
+.tela-bordas,.tela-preencher:not(.corta-pouco){background:transparent}
+.tela-bordas::before,.tela-preencher:not(.corta-pouco)::before{content:"";position:fixed;top:-8%;right:-8%;bottom:-8%;left:-8%;inset:-8%;z-index:-1;pointer-events:none;
+  background:url(assets/fundo.jpg) center/cover no-repeat;filter:blur(34px) brightness(.62) saturate(1.15)}
+.tela-preencher.corta-pouco{height:100vh;min-height:0;overflow:hidden}
+.tela-preencher.corta-pouco .palco{width:max(100vw, calc(100vh * var(--ar)));flex:none}
+#fundo3d{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.frente-ocl{position:absolute;pointer-events:none}.frente-ocl img{width:100%;height:100%;display:block}
+.camada-svg{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.camada-svg .fluxo{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:6 20;opacity:.85;
+  filter:drop-shadow(0 0 4px var(--c));vector-effect:non-scaling-stroke}
+.camada-svg .cometa{filter:drop-shadow(0 0 6px #fff)}
+.camada-texto{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:20;pointer-events:none}
+.texto-sel{position:absolute;color:transparent;white-space:nowrap;line-height:1;pointer-events:auto;-webkit-user-select:text;user-select:text;overflow:hidden}
+.texto-sel::selection{background:rgb(120 170 255 / .45);color:transparent}
+.el{position:absolute;transform-style:preserve-3d}
+.el .mov{position:relative;width:100%;height:100%}
+.el img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-select:none;user-select:none}
+[data-clicavel]{cursor:pointer;outline:none}
+.palco .el.esfera.sem-reacao{pointer-events:none;outline:none}
+/* esferas */
+.esfera .mov{transition:transform .35s cubic-bezier(.2,.8,.2,1), filter .35s}
+.esfera:hover .mov,.esfera:focus-visible .mov{filter:brightness(1.18) drop-shadow(0 0 1.2cqw var(--c));transform:scale(1.07)}
+.esfera.selecionada .mov::after{content:"";position:absolute;top:12%;right:12%;bottom:12%;left:12%;inset:12%;border-radius:50%;box-shadow:0 0 0 .35cqw #fff, 0 0 2cqw .4cqw var(--c);pointer-events:none}
+#raios,#raios2{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;
+  -webkit-mask-image:url(assets/nuvens.png);-webkit-mask-image:url(assets/nuvens.png);mask-image:url(assets/nuvens.png);-webkit-mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+#raios2{mix-blend-mode:normal}
+/* movimento escolhido por objeto (vence o automático) */
+body:not(.anim-nenhuma) .el[data-mov="nenhum"] .mov,body:not(.anim-nenhuma) .el[data-mov="fixo"] .mov{animation:none!important}
+body:not(.anim-nenhuma) .el[data-mov="flutuar"] .mov{animation:flutuar 3.6s ease-in-out var(--fase,0s) infinite alternate!important}
+body:not(.anim-nenhuma) .el[data-mov="pulsar"] .mov{animation:pulsar-el 2.4s ease-in-out infinite!important}
+body:not(.anim-nenhuma) .el[data-mov="respirar"] .mov{animation:respirar-el 10s ease-in-out infinite alternate!important;transform-origin:50% 50%}
+@keyframes respirar-el{from{transform:scale(1)}to{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.el[data-mov="respirar"] .mov{animation:none!important}}
+body:not(.anim-nenhuma) .el[data-mov="pulsar-luz"] .mov{animation:none!important}
+.el .pl-luz{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:0}
+body:not(.anim-nenhuma) .el .pl-luz{animation:pl-luz 4.2s ease-in-out infinite}
+@keyframes pl-luz{0%,100%{opacity:0}50%{opacity:1}}
+.el .pl-civ{position:absolute;width:.16cqw;height:.16cqw;min-width:1.5px;min-height:1.5px;border-radius:50%;background:#ffe2a8;box-shadow:0 0 .25cqw #ffcf80;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+body:not(.anim-nenhuma) .el .pl-civ{animation:pl-civ var(--d) steps(1,end) var(--a) infinite}
+@keyframes pl-civ{0%,100%{opacity:0}46%{opacity:0}48%{opacity:.95}53%{opacity:.35}56%{opacity:.9}60%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.el .pl-luz{opacity:.5}.el .pl-civ{opacity:.6}}
+@keyframes pulsar-luz-pl{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.5) saturate(1.25) drop-shadow(0 0 .9cqw var(--c))}}
+body:not(.anim-nenhuma) .el[data-mov="girar3d"] .mov{animation:girar3d 10s ease-in-out infinite!important}
+body:not(.anim-nenhuma) .el[data-mov="girar"] .mov{animation:girar-plano 40s linear infinite!important}
+body:not(.anim-nenhuma) .el[data-mov="percurso"] .mov{animation:none!important}
+@keyframes pulsar-el{0%,100%{scale:1;filter:none}50%{scale:1.05;filter:brightness(1.25)}}
+@keyframes girar3d{0%,100%{transform:perspective(700px) rotateY(-30deg) rotateX(7deg)}50%{transform:perspective(700px) rotateY(30deg) rotateX(-7deg)}}
+@keyframes girar-plano{to{rotate:360deg}}
+.esfera.vetor .mov{border-radius:50%}
+.esfera.v3 .mov{border-radius:0;overflow:visible}
+.esfera.v3:hover .mov,.esfera.v3:focus-visible .mov{filter:brightness(1.12);transform:scale(1.04)}
+.esfera.v3.selecionada .mov::after{top:30%;right:30%;bottom:30%;left:30%;inset:30%}
+.camada-svg .seta-curva .seta-corpo{fill:none;stroke:var(--c);stroke-linecap:round;opacity:.9;filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 9px var(--c));vector-effect:non-scaling-stroke}
+.camada-svg .seta-curva .seta-luz{fill:none;stroke:#fff;stroke-linecap:round;stroke-dasharray:18 70;opacity:.95;animation:seta-corre 3s linear infinite;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #fff)}
+.camada-svg .seta-curva .seta-ponta{fill:var(--c);stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 0 5px var(--c));animation:seta-pulsa 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes seta-corre{to{stroke-dashoffset:-88}}
+@keyframes seta-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.anim-nenhuma .seta-luz,.anim-nenhuma .seta-ponta{animation:none}
+
+.v3-orbitas{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:20}
+.v3-palco{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
+.v3-esfera{position:relative;border-radius:50%;overflow:hidden;display:grid;place-items:center;box-sizing:border-box;z-index:10}
+.v3-halo{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.v3l{position:absolute;border-radius:50%;pointer-events:none}
+.v3-detalhe svg{width:100%;height:100%;display:block}
+.v3-rotulo{position:relative;z-index:20;-webkit-user-select:none;user-select:none;line-height:1}
+.v3-orbita{position:absolute;border-radius:50%;pointer-events:none;animation:v3-giro linear infinite;transform:rotate(var(--rot))}
+.v3-sat-h{position:absolute}.v3-sat{position:relative;border-radius:50%;box-sizing:border-box}
+.v3-sat:before{content:"";position:absolute;left:14%;top:10%;width:54%;height:28%;border-radius:50%;background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,0));filter:blur(.7px);opacity:.88}
+@keyframes v3-giro{from{transform:rotate(var(--rot)) rotate(0deg)}to{transform:rotate(var(--rot)) rotate(360deg)}}
+/* giro 3D lento: a luz (vidro + detalhe) anda e o corpo inclina de leve, como uma esfera girando */
+body:not(.anim-nenhuma) .el.esfera.v3[data-mov="girar3d"] .mov{animation:none!important;transform:none!important}
+body:not(.anim-nenhuma) .el[data-mov="girar3d"] .v3-esfera{animation:v3-corpo 12s ease-in-out infinite}
+body:not(.anim-nenhuma) .el[data-mov="girar3d"] .v3-detalhe svg{animation:v3-luz 12s ease-in-out infinite}
+@keyframes v3-corpo{0%,100%{transform:perspective(80cqw) rotateY(-7deg) rotateX(2deg)}50%{transform:perspective(80cqw) rotateY(7deg) rotateX(-2deg)}}
+@keyframes v3-luz{0%,100%{transform:translateX(-4%) scaleX(.96)}50%{transform:translateX(4%) scaleX(.96)}}
+
+.palco .el.esfera.v4[data-mov] .mov{border-radius:0;overflow:visible;animation:none!important;transform:none!important;transform-style:flat}
+/* mistura aditiva não funciona dentro de contexto 3D (preserve-3d): a esfera V4 fica plana (o 3D é desenhado no canvas) */
+.palco .el.esfera.v4{transform-style:flat}
+.e4{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:grid;place-items:center}
+.e4-corpo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.e4-malha{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:plus-lighter}
+/* símbolo e letra = só a luz extraída (fundo preto = nada); soma por cima do corpo, como luz de verdade */
+.e4-simbolo,.e4-letra-img{position:absolute;pointer-events:none;mix-blend-mode:plus-lighter;image-rendering:auto}
+@supports not (mix-blend-mode:plus-lighter){.e4-simbolo,.e4-letra-img{mix-blend-mode:screen}}
+.e4-letra{position:absolute;display:grid;place-items:center;color:#fff;font-weight:700;line-height:1;pointer-events:none;
+  text-shadow:0 0 .2cqw #fff,0 0 .5cqw var(--c),0 0 1.2cqw var(--c)}
+.e4-orbitas{position:absolute;left:-100%;top:-100%;width:300%;height:300%;pointer-events:none}
+.e4-traco{position:absolute;pointer-events:none;mix-blend-mode:normal;image-rendering:auto}
+.esfera.v4:hover .e4-corpo{filter:brightness(1.1)}
+
+.esfera-svg{display:block;width:100%;height:100%;overflow:visible}
+.anim-css .esfera.vetor .camadas path[filter]{animation:pulsar-luz 3.2s ease-in-out var(--fase) infinite alternate}
+@keyframes pulsar-luz{from{opacity:.82}to{opacity:1}}
+.particula{pointer-events:none;border-radius:50%;background:radial-gradient(circle, rgb(255 255 255 / .9) 0 8%, var(--c) 18%, transparent 60%);
+  mix-blend-mode:screen;opacity:0}
+.anim-css .palco .el.particula{animation:cintilar 3.4s ease-in-out var(--fase) infinite}
+@keyframes cintilar{0%,100%{opacity:0;transform:scale(.7)}50%{opacity:.85;transform:scale(1.1)}}
+.icone-btn{flex:none;overflow:visible}
+.palco .botao-css.so-icone{padding:0;justify-content:center}
+.area{border-radius:1cqw;transition:box-shadow .3s}
+.area:hover{box-shadow:0 0 0 max(1px,.1cqw) var(--c), 0 0 1.5cqw var(--c)}
+/* esfera 3D: giro lento com a luz acompanhando (a esfera inteira, não só a imagem) */
+body:not(.anim-nenhuma) .el[data-mov="girar3d"] .mov{animation:girar3d 10s ease-in-out infinite!important;transform-style:preserve-3d}
+body:not(.anim-nenhuma) .el[data-mov="girar3d"] .camadas{animation:luz-gira 10s ease-in-out infinite}
+@keyframes luz-gira{0%,100%{transform:translateX(-2%)}50%{transform:translateX(2%)}}
+.esfera-css{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;
+  background:radial-gradient(circle at 34% 28%, #fff 0 4%, var(--c1) 12%, var(--c) 48%, var(--c2) 100%);
+  box-shadow:0 0 2.2cqw .2cqw var(--c), inset -0.6cqw -0.8cqw 1.6cqw rgb(0 0 0 / .35), inset .4cqw .5cqw 1.2cqw rgb(255 255 255 / .35);
+  text-shadow:0 0 .8cqw #fff}
+/* botões */
+.botao-img{all:unset;display:block;width:100%;height:100%;cursor:pointer;transition:transform .25s, filter .25s}
+.botao:hover .botao-img,.botao-img:focus-visible{filter:brightness(1.2) drop-shadow(0 0 .9cqw var(--c));transform:translateY(-3%)}
+.botao-img:active{transform:scale(.97)}
+.botao.fx-foto .botao-img{overflow:hidden}
+.botao.fx-foto .botao-img img{transition:transform .45s ease}
+.botao.fx-foto:hover .botao-img,.botao.fx-foto .botao-img:focus-visible{transform:none;filter:none}
+.botao.fx-foto:hover .botao-img img{transform:scale(1.07)}
+.botao.fx-icone:hover .botao-img,.botao.fx-icone .botao-img:focus-visible{transform:none;filter:brightness(1.08)}
+.botao .btn-icone{position:absolute;pointer-events:none;background-size:100% 100%;transition:transform .3s ease,filter .3s ease}
+.botao.fx-icone:hover .btn-icone{transform:scale(1.18) rotate(-5deg);filter:drop-shadow(0 0 .8cqw var(--c)) brightness(1.15)}
+.el.cartao.fx-foto{overflow:hidden}
+.el.cartao .cartao-foto{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:block;overflow:hidden;border-radius:inherit;pointer-events:none}
+.el.cartao .cartao-foto img{display:block;width:100%;height:100%;transition:transform .45s ease}
+.el.cartao.fx-foto:hover,.el.cartao.fx-foto:focus-visible{box-shadow:none;background:none}
+.el.cartao.fx-foto:hover .cartao-foto img{transform:scale(1.07)}
+@media (prefers-reduced-motion:reduce){.botao.fx-foto .botao-img img,.botao .btn-icone,.el.cartao .cartao-foto img{transition:none}}
+.palco .el.so-clique{cursor:pointer;background:none;border:0}
+.palco .el.so-clique .copia-exata{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;display:block;pointer-events:none;object-fit:fill}
+.palco .el.manter-cima,.entrada3d.anim-css .el.manter-cima{animation:none!important;transform-style:flat}
+.palco .el.so-clique:hover{box-shadow:0 0 1.2cqw rgb(255 255 255 / .35), inset 0 0 .8cqw rgb(255 255 255 / .18);border-radius:999px}
+.palco .el.so-clique:focus-visible{outline:2px solid #fff8;border-radius:50%}
+.palco .botao-css{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.6em;width:100%;height:100%;
+  padding:0 .8em;cursor:pointer;color:var(--t);font-size:var(--fs);font-family:var(--fonte);font-weight:600;letter-spacing:.01em;white-space:nowrap;
+  background:linear-gradient(180deg,var(--bg2),var(--bg));border:max(1.5px,.14cqw) solid var(--c);
+  box-shadow:0 0 1.1cqw var(--c), inset 0 0 1.1cqw rgb(255 255 255 / .08);transition:transform .25s, box-shadow .25s, filter .25s}
+.palco .botao-css:hover,.palco .botao-css:focus-visible{box-shadow:0 0 2.2cqw var(--c), inset 0 0 1.4cqw var(--c);filter:brightness(1.12);transform:translateY(-4%)}
+.palco .botao-css:active{transform:scale(.97)}
+.palco .botao-css .rotulo{flex:none;white-space:nowrap}
+.palco .botao-css .icone-btn{display:block;flex:none;pointer-events:none}
+.seta-fim{display:inline-block;transition:transform .3s;font-size:1.25em;font-weight:400}
+.palco .botao-css.tem-seta{justify-content:space-between;padding:0 1.1em}
+.palco .botao-css .rotulo{font-weight:700;margin-left:.2em}
+.botao-css:hover .seta-fim{transform:translateX(.5em)}
+.palco .campo-css{all:unset;box-sizing:border-box;width:100%;height:100%;padding:0 1em;color:var(--t);font-family:var(--fonte);
+  background:var(--bg);border:max(1px,.1cqw) solid var(--c);box-shadow:0 0 .8cqw var(--c)}
+.palco .campo-css::placeholder{color:var(--t);opacity:.65}
+.campo.fiel .campo-sobre{all:unset;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;padding-left:calc(var(--pad) + 9%);color:#fff;font-family:var(--fonte);background:transparent}
+.campo.fiel .campo-sobre:focus,.campo.fiel .campo-sobre.cheio{background:var(--bg);border-radius:1cqw;box-shadow:0 0 0 2px rgb(255 255 255 / .5) inset}
+/* cartões e painéis */
+.cartao{transition:box-shadow .3s, background .3s}
+.cartao:hover,.cartao:focus-visible{box-shadow:0 0 0 max(1px,.12cqw) var(--c), 0 0 2cqw var(--c);background:rgb(255 255 255 / .04)}
+.painel{background:var(--bg);border:max(1px,.1cqw) solid var(--c);box-shadow:0 0 1.6cqw var(--c);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.texto.real{font-size:var(--fs);white-space:nowrap;line-height:1;font-weight:600;text-shadow:0 0 .7cqw var(--c)}
+/* clique */
+.onda{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:rgb(255 255 255 / .55);
+  pointer-events:none;animation:onda .6s ease-out forwards;mix-blend-mode:screen;z-index:5}
+@keyframes onda{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+/* animações CSS (motor "css") */
+.anim-css .esfera .mov{animation:flutuar 3.6s ease-in-out var(--fase) infinite alternate}
+.anim-css .esfera.principal .mov{animation-duration:5s}
+.anim-css .seta .mov{animation:empurrar 1.6s ease-in-out infinite}
+.anim-css .camada-svg .fluxo{animation:fluir 1.4s linear infinite}
+.anim-css .botao.icone .mov{animation:pulsar 2.8s ease-in-out infinite}
+@keyframes flutuar{from{translate:0 -3%}to{translate:0 3%}}
+@keyframes empurrar{0%,100%{translate:0 0;opacity:.85}50%{translate:var(--dx) var(--dy);opacity:1}}
+@keyframes fluir{to{stroke-dashoffset:-26}}
+@keyframes pulsar{0%,100%{filter:none}50%{filter:brightness(1.25) drop-shadow(0 0 .6cqw var(--c))}}
+.anim-nenhuma .cometa{display:none}
+.entrada3d.anim-css .el{animation:entrar3d 1.1s cubic-bezier(.16,.9,.25,1) var(--ent) both}
+@keyframes entrar3d{from{opacity:0;transform:translateZ(-520px) rotateX(52deg) scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ajuda */
+#btn-ajuda{position:fixed;right:14px;bottom:14px;z-index:50;width:38px;height:38px;border-radius:50%;border:1px solid rgb(255 255 255 / .5);
+  background:rgb(10 10 25 / .7);color:#fff;font:700 18px var(--fonte);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#ajuda{position:fixed;right:14px;bottom:62px;z-index:50;max-width:min(380px,calc(100vw - 28px));padding:14px 16px;border-radius:14px;
+  background:rgb(12 12 28 / .92);border:1px solid rgb(255 255 255 / .25);font-size:14px;line-height:1.45;box-shadow:0 10px 40px rgb(0 0 0 / .5)}
+#ajuda h2{margin:0 0 6px;font-size:16px}#ajuda ul{padding-left:18px;margin:8px 0}#ajuda code{background:rgb(255 255 255 / .1);padding:0 4px;border-radius:4px}
+#ajuda button{margin-top:4px;padding:6px 12px;border-radius:8px;border:1px solid rgb(255 255 255 / .4);background:transparent;color:#fff;cursor:pointer}
+#aviso{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(120%);z-index:60;padding:10px 16px;border-radius:12px;
+  background:rgb(12 12 28 / .92);border:1px solid rgb(255 255 255 / .3);font-size:14px;transition:transform .3s;pointer-events:none}
+#aviso.ver{transform:translateX(-50%) translateY(0)}
+
+/* tokens de design medidos da imagem (cores sem repetição, escalas de texto/raio/espaço) — use var(--…) ao editar */
+:root{--cor-fundo-1:#09060c;--cor-fundo-2:#30232a;--cor-fundo-3:#5a4c4b;--cor-fundo-4:#736358;--texto-1:0.788cqw;--texto-2:1.152cqw;--texto-3:1.455cqw;--texto-4:1.969cqw;--raio-1:0.168cqw}
+
+/* ===== celular: regiões (divisão DCGen + rótulos ScreenCoder) empilhadas e ampliadas; no computador nada muda.
+   Para ver no computador: index.html?celular=1 ===== */
+.fatia{display:none}
+@media (max-width: 600px) {
+body{display:block;min-height:0}
+.palco{width:100vw!important;aspect-ratio:1 / 0.56111!important;background:none!important}
+.fatia{display:block;position:absolute;left:0;width:100%;background-image:url(assets/fundo.jpg);background-repeat:no-repeat;z-index:0}
+.palco .el{left:var(--ml)!important;top:var(--mt)!important;height:var(--mh)!important;scale:var(--ms);transform-origin:0 0}
+.camada-svg,.camada-texto,#raios,#fundo3d{display:none}
+}
+html.celular body{display:block;min-height:0}
+html.celular .palco{width:100vw!important;aspect-ratio:1 / 0.56111!important;background:none!important}
+html.celular .fatia{display:block;position:absolute;left:0;width:100%;background-image:url(assets/fundo.jpg);background-repeat:no-repeat;z-index:0}
+html.celular .palco .el{left:var(--ml)!important;top:var(--mt)!important;height:var(--mh)!important;scale:var(--ms);transform-origin:0 0}
+html.celular .camada-svg,html.celular .camada-texto,html.celular #raios,html.celular #fundo3d{display:none}
+
+/* (CIS) compatibilidade: sem vidro fosco, o painel fica mais opaco para o texto continuar legível */
+html.sem-blur .cc-cartao,html.sem-blur .cc-modal .cc-caixa{background-color:rgba(18,16,40,.92)!important}
+</style>
+</head>
+<body class="anim-css tela-bordas entrada3d">
+<main class="palco" aria-label="MYSITE — O Caçador">
+    
+    
+    <div class="fatia" data-regiao="cabecalho" aria-hidden="true" style="top:0.000%;height:100.000%;background-size:100.000% auto;background-position:-0.0000cqw -0.0000cqw"></div>
+    <div class="el area" id="s5" data-tipo="area" data-nome="menu" data-mov="auto" data-z="3" aria-label="menu" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%;--ent:0.6s;--c:rgb(200 200 255);--ml:0.000%;--mt:0.000%;--mh:100.000%;--ms:1.0000"></div>
+    <div class="el botao icone so-clique" id="u2" data-tipo="botao_icone" data-nome="u2" data-z="8" data-clicavel role="button" tabindex="0" aria-label="botão" style="left:36.3190%;top:33.5400%;width:2.9170%;height:5.1980%;--ml:36.319%;--mt:33.540%;--mh:5.198%;--ms:1.0000"><div class="mov"><img class="copia-exata" src="assets/copia_u2.png" alt="" draggable="false" style="left:-2.3654%;top:-0.0076%;width:102.3693%;height:102.3813%"></div></div>
+    <div class="el botao icone so-clique" id="u3" data-tipo="botao_icone" data-nome="u3" data-z="8" data-clicavel role="button" tabindex="0" aria-label="botão" style="left:41.1810%;top:33.5400%;width:2.6390%;height:5.1980%;--ml:41.181%;--mt:33.540%;--mh:5.198%;--ms:1.0000"><div class="mov"><img class="copia-exata" src="assets/copia_u3.png" alt="" draggable="false" style="left:-0.0168%;top:-0.0076%;width:102.6273%;height:102.3813%"></div></div>
+    <div class="el botao icone so-clique" id="u5" data-tipo="botao_icone" data-nome="u5" data-z="8" data-clicavel role="button" tabindex="0" aria-label="botão" style="left:53.5420%;top:33.5400%;width:2.9170%;height:5.1980%;--ml:53.542%;--mt:33.540%;--mh:5.198%;--ms:1.0000"><div class="mov"><img class="copia-exata" src="assets/copia_u5.png" alt="" draggable="false" style="left:-0.0114%;top:-0.0076%;width:102.3693%;height:102.3813%"></div></div>
+    <div class="el botao icone so-clique" id="u6" data-tipo="botao_icone" data-nome="u6" data-z="8" data-clicavel role="button" tabindex="0" aria-label="botão" style="left:44.0280%;top:33.5400%;width:3.0560%;height:5.1980%;--ml:44.028%;--mt:33.540%;--mh:5.198%;--ms:1.0000"><div class="mov"><img class="copia-exata" src="assets/copia_u6.png" alt="" draggable="false" style="left:-0.0073%;top:-0.0076%;width:102.2579%;height:102.3813%"></div></div>
+    <div class="el botao icone so-clique" id="u7" data-tipo="botao_icone" data-nome="u7" data-z="8" data-clicavel role="button" tabindex="0" aria-label="botão" style="left:50.1390%;top:33.5400%;width:3.1250%;height:5.1980%;--ml:50.139%;--mt:33.540%;--mh:5.198%;--ms:1.0000"><div class="mov"><img class="copia-exata" src="assets/copia_u7.png" alt="" draggable="false" style="left:-0.0036%;top:-0.0076%;width:102.2222%;height:102.3813%"></div></div>
+    <div class="el botao icone so-clique" id="u8" data-tipo="botao_icone" data-nome="u8" data-z="8" data-clicavel role="button" tabindex="0" aria-label="botão" style="left:56.9440%;top:33.5400%;width:2.9170%;height:5.1980%;--ml:56.944%;--mt:33.540%;--mh:5.198%;--ms:1.0000"><div class="mov"><img class="copia-exata" src="assets/copia_u8.png" alt="" draggable="false" style="left:-2.3654%;top:-0.0076%;width:102.3693%;height:102.3813%"></div></div>
+    <div class="el botao icone so-clique" id="u4" data-tipo="botao_icone" data-nome="u4" data-z="8" data-clicavel role="button" tabindex="0" aria-label="botão" style="left:47.3610%;top:33.5400%;width:2.6390%;height:6.6830%;--ml:47.361%;--mt:33.540%;--mh:6.683%;--ms:1.0000"><div class="mov"><img class="copia-exata" src="assets/copia_u4.png" alt="" draggable="false" style="left:-2.6273%;top:-0.0059%;width:102.6273%;height:101.8544%"></div></div>
+    <div class="el botao" id="s1" data-tipo="botao" data-nome="♪" data-mov="auto" data-z="9" data-clicavel style="left:95.9028%;top:8.7871%;width:2.9861%;height:5.5693%;--ent:0.15s;--c:rgb(200 200 255);--ml:95.903%;--mt:8.787%;--mh:5.569%;--ms:1.0000"><div class="mov"><button class="botao-img" type="button" aria-label="♪"><img src="assets/s1.png" alt="" draggable="false"></button></div></div>
+    <div class="el botao" id="s4" data-tipo="botao" data-nome="Despertar" data-mov="auto" data-z="9" data-clicavel style="left:45.6944%;top:60.1485%;width:8.6111%;height:6.1881%;--ent:0.95s;--c:rgb(200 200 255);--ml:45.694%;--mt:60.148%;--mh:6.188%;--ms:1.0000"><div class="mov"><button class="botao-img" type="button" aria-label="Despertar"><img src="assets/s4.png" alt="" draggable="false"></button></div></div>
+    <div class="el botao" id="s6" data-tipo="botao" data-nome="botao s6" data-mov="auto" data-z="9" data-clicavel style="left:46.3194%;top:88.2426%;width:7.3611%;height:11.7574%;--ent:0.98s;--c:rgb(200 200 255);--ml:46.319%;--mt:88.243%;--mh:11.757%;--ms:1.0000"><div class="mov"><button class="botao-img" type="button" aria-label="botão"><img src="assets/s6.png" alt="" draggable="false"></button></div></div>
+    <div class="el botao" id="s2" data-tipo="botao" data-nome="↩" data-mov="auto" data-z="9" data-clicavel style="left:1.2500%;top:94.5545%;width:1.3194%;height:3.3416%;--ent:1.02s;--c:rgb(200 200 255);--ml:1.250%;--mt:94.555%;--mh:3.342%;--ms:1.0000"><div class="mov"><button class="botao-img" type="button" aria-label="↩"><img src="assets/s2.png" alt="" draggable="false"></button></div></div>
+    <div class="camada-texto"><div class="texto-sel" style="left:36.9550%;top:42.5290%;width:9.9090%;height:1.9440%;font-size:1.152cqw">As pedras observam</div><div class="texto-sel" style="left:47.1360%;top:42.5290%;width:15.8640%;height:1.9440%;font-size:1.152cqw">seus passos. Quanto mais tempo</div><div class="texto-sel" style="left:36.5450%;top:45.5270%;width:26.9090%;height:1.8630%;font-size:1.152cqw">vocé sobrevive, mais elas aprendem a prever para onde</div><div class="texto-sel" style="left:47.8640%;top:48.5240%;width:4.1820%;height:1.5390%;font-size:1.152cqw">vocé vai.</div><div class="texto-sel" style="left:51.4550%;top:53.1410%;width:6.2730%;height:2.5110%;font-size:1.879cqw">espaço saltar</div><div class="texto-sel" style="left:45.0450%;top:53.0600%;width:2.6820%;height:2.7540%;font-size:2.060cqw">mover</div><div class="texto-sel" style="left:45.0910%;top:53.9510%;width:3.6360%;height:1.0530%;font-size:0.788cqw">mover</div><div class="texto-sel" style="left:49.9090%;top:53.9510%;width:1.0000%;height:1.0530%;font-size:0.788cqw">ou</div><div class="texto-sel" style="left:37.8180%;top:56.3820%;width:16.1820%;height:1.9440%;font-size:1.152cqw">Desvie dos espinhos das pedras</div><div class="texto-sel" style="left:56.0450%;top:56.3820%;width:6.0910%;height:1.9440%;font-size:1.455cqw">perseguição.</div><div class="texto-sel" style="left:47.9550%;top:56.8680%;width:0.5450%;height:1.0530%;font-size:0.788cqw">e</div><div class="texto-sel" style="left:54.2730%;top:56.8680%;width:1.5450%;height:1.0530%;font-size:0.788cqw">em</div></div>
+</main>
+<button id="btn-ajuda" type="button" aria-label="Como usar este site">?</button><aside id="ajuda" hidden><h2>Como usar</h2><p>Este site foi gerado automaticamente a partir de uma imagem (modo <b>misto</b>, base <b>css</b>, animação <b>css</b>).</p><p>Achados: 1 area, 4 botao, 1 painel, 13 texto.</p><ul><li>Botões, esferas e cartões são clicáveis (mouse, toque ou Tab + Enter).</li><li>Esferas selecionadas ficam com um anel de luz; clique de novo para soltar.</li><li>Para mudar o que cada botão faz, edite o objeto <code>ACOES</code> no fim do <code>index.html</code>.</li><li>Imagens em <code>assets/</code>: <code>fundo.jpg</code> (fundo usado), <code>fundo_extraido.jpg</code> (fundo sem objetos), <code>e*.png</code> (recortes).</li></ul><button type="button" id="fechar-ajuda">Fechar</button></aside>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script>if (/[?&]celular=1/.test(location.search)) document.documentElement.classList.add('celular');</script>
+<script>
+/* ===== O QUE CADA CLIQUE FAZ (edite aqui) =====
+   A chave é o texto do botão (como aparece no site) ou o id do elemento (e1, e2...).
+   Exemplo:  'Iniciar Jornada': () => location.href = 'jogo.html',            */
+const ACOES = {
+};
+
+(function(){
+  // ?parado=1 congela as animações (usado para comparar com a imagem original)
+  if (/[?&]parado=1/.test(location.search)) { document.body.className = 'anim-nenhuma'; }
+  const CORES = ["#09060c", "#1b131b", "#30232a", "#5a4c4b", "#483b3c", "#736358"];
+  const MOTOR = /[?&]parado=1/.test(location.search) ? 'nenhuma' : "css";
+  const ENTRADA3D = /[?&]parado=1/.test(location.search) ? false : true;
+  const palco = document.querySelector('.palco');
+  // camadas viram z-index (2 × nível); o pedaço de nuvem que fica NA FRENTE do planeta sobe junto (2 × nível + 1)
+  const zCamadas = () => { if (palco.dataset.zcam) return; palco.dataset.zcam = '1';
+    document.querySelectorAll('.palco .el[data-z]').forEach(e => { if (!e.style.zIndex || e.dataset.camada) e.style.zIndex = String(2 * (+e.dataset.z || 5)); });
+    document.querySelectorAll('.palco > .frente-ocl').forEach(e => { e.style.zIndex = String(2 * (parseInt(e.style.zIndex) || 6) + 1); }); };
+  if (document.querySelector('.palco .el[data-camada]')) zCamadas();
+  if (document.body.classList.contains('tela-preencher')) {      // corta no máximo ~22% da imagem; mais que isso, mostra inteira
+    const corte = () => { const ar = palco.offsetWidth / Math.max(1, palco.offsetHeight), v = innerWidth / Math.max(1, innerHeight);
+      document.body.classList.toggle('corta-pouco', 1 - Math.min(ar, v) / Math.max(ar, v) <= 0.22); };
+    corte(); addEventListener('resize', corte);
+  }
+  const aviso = (msg) => { const a = document.getElementById('aviso'); a.textContent = msg; a.classList.add('ver');
+    clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ver'), 1800); };
+  window.avisoSite = aviso;
+  function onda(el, ev){
+    const mov = el.querySelector('.mov') || el; const r = mov.getBoundingClientRect();
+    const s = document.createElement('span'); s.className = 'onda';
+    const d = Math.max(r.width, r.height) * 1.6; s.style.width = s.style.height = d + 'px';
+    s.style.left = ((ev.clientX || r.left + r.width/2) - r.left) + 'px'; s.style.top = ((ev.clientY || r.top + r.height/2) - r.top) + 'px';
+    mov.appendChild(s); setTimeout(() => s.remove(), 650);
+  }
+  // (30/11, aval do doug) botão pequeno dentro de um botão grande (coração no cartão, seta no carrossel) ficava POR BAIXO
+  // e o clique não chegava nele: entre os clicáveis, o menor fica por cima
+  (() => { const L = [...document.querySelectorAll('.palco [data-clicavel]')].map(e => { const r = e.getBoundingClientRect(); return [r.width * r.height, e]; })
+      .sort((p, q) => q[0] - p[0]); L.forEach(([ar, e], i) => { if (!e.style.zIndex) e.style.zIndex = String(20 + i); }); })();
+  document.querySelectorAll('[data-clicavel]').forEach(el => {
+    const agir = (ev) => {
+      onda(el, ev);
+      if (window.CIS_ACAO && CIS_ACAO[el.id] && window.cisAcao && window.cisAcao(el, CIS_ACAO[el.id], ev)) return;   // (17/11) ampliar foto, abrir post, voltar ao topo
+      if (window.CIS_LINKS && CIS_LINKS[el.id]) { setTimeout(() => { location.href = CIS_LINKS[el.id]; }, 180); return; }   // botão ligado a outra página do projeto
+      const nome = el.dataset.nome;
+      if (el.dataset.tipo === 'esfera') el.classList.toggle('selecionada');
+      const f = ACOES[nome] || ACOES[el.id];
+      if (f) f(el, ev); else aviso((el.dataset.tipo === 'esfera' ? 'Esfera: ' : 'Clicou: ') + nome);
+    };
+    el.addEventListener('click', agir);
+    el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); agir(ev); } });
+  });
+  // texto do botão sempre cabe dentro do botão
+  const caberTexto = () => document.querySelectorAll('.texto.real').forEach(t => { t.style.fontSize = '';
+    let f = parseFloat(getComputedStyle(t).fontSize), n = 0; while (t.scrollWidth > t.clientWidth * 1.04 + 1 && n++ < 30) { f *= .94; t.style.fontSize = f + 'px'; } });
+  addEventListener('load', caberTexto); addEventListener('resize', caberTexto);
+  const caber = () => document.querySelectorAll('.botao-css').forEach(b => { b.style.removeProperty('--enc'); const r = b.querySelector('.rotulo');
+    let f = parseFloat(getComputedStyle(b).fontSize), n = 0; while (r && b.scrollWidth > b.clientWidth + 1 && n++ < 30) { f *= .94; b.style.fontSize = f + 'px'; } });
+  addEventListener('load', caber); addEventListener('resize', () => { document.querySelectorAll('.botao-css').forEach(b => b.style.fontSize = ''); caber(); });
+  // se o navegador não rodar a animação de entrada, mostra tudo mesmo assim
+  setTimeout(() => document.querySelectorAll('.el').forEach(e => e.getAnimations && e.getAnimations().forEach(a => { if (a.animationName === 'entrar3d') a.finish(); })), 4000);
+  document.querySelectorAll('.campo-sobre').forEach(i => i.addEventListener('input', () => i.classList.toggle('cheio', !!i.value)));
+  // esfera principal acompanha o mouse (inclinação 3D)
+  const principais = document.querySelectorAll('.esfera.principal .mov');
+  if (principais.length) palco.addEventListener('pointermove', ev => {
+    const r = palco.getBoundingClientRect(); const x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+    principais.forEach(m => m.style.transform = `perspective(700px) rotateY(${x*22}deg) rotateX(${-y*22}deg)`);
+  });
+  // ajuda
+  const aj = document.getElementById('ajuda');
+  document.getElementById('btn-ajuda').onclick = () => aj.hidden = !aj.hidden;
+  document.getElementById('fechar-ajuda').onclick = () => aj.hidden = true;
+  // Bootstrap: dicas
+  if (window.bootstrap) document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(t => new bootstrap.Tooltip(t));
+  // GSAP (se não carregar, cai para as animações CSS)
+  if (MOTOR === 'gsap') {
+    if (!window.gsap) { document.body.classList.replace('anim-gsap', 'anim-css'); if (ENTRADA3D) document.body.classList.add('entrada3d'); }
+    else {
+      if (ENTRADA3D) { const n = document.querySelectorAll('.el').length || 1;
+        const ent = gsap.from('.el:not(.fx-grupo):not(.manter-cima)', {opacity:0, z:-520, rotationX:52, scale:.6, duration:1.1, ease:'expo.out', stagger:{each:Math.min(.035, 1.4/n), from:'center'}});
+        setTimeout(() => ent.progress(1), 4500); }
+      document.querySelectorAll('.esfera:not([data-mov="fixo"]):not([data-mov="nenhum"]) .mov').forEach((m,i) => gsap.to(m, {yPercent:-5, duration:1.8 + (i%5)*.35, ease:'sine.inOut', yoyo:true, repeat:-1, delay:(i%7)*.2}));
+      document.querySelectorAll('.seta').forEach(s => { const cs = getComputedStyle(s);
+        gsap.to(s.querySelector('.mov'), {xPercent:parseFloat(cs.getPropertyValue('--dx')), yPercent:parseFloat(cs.getPropertyValue('--dy')), duration:.8, ease:'sine.inOut', yoyo:true, repeat:-1}); });
+      document.querySelectorAll('.camada-svg .fluxo').forEach(p => gsap.to(p, {strokeDashoffset:-260, duration:12, ease:'none', repeat:-1}));
+      document.querySelectorAll('.botao.icone .mov').forEach((m,i) => gsap.to(m, {filter:'brightness(1.25)', duration:1.4, yoyo:true, repeat:-1, delay:i*.1}));
+    }
+  }
+  // (10/11, Douglas) PERCURSOS: o caminho é um item separado (imaginário). Várias esferas ligadas ao mesmo caminho
+  // andam no MESMO relógio, cada uma com a sua fase ("auto" = começa onde está desenhada na imagem).
+  // Velocidade constante pelo comprimento do caminho. Trechos ocultos: a esfera some suavemente (passa por trás)
+  // e reaparece adiante SEM o tempo parar; o trecho escondido pode ter um tempo próprio (caminho fora da tela).
+  if (MOTOR !== 'nenhuma' && window.PERCURSOS && document.querySelector('[data-perc]')) {
+    const ASP = palco.clientHeight / Math.max(1, palco.clientWidth) || (9 / 16);
+    const mod = (a, n) => ((a - Math.floor(a / n) * n));
+    const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t;
+      return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
+    const montar = (P) => {
+      const pts = P.pts, n = pts.length, fech = !!P.fechado && n >= 3, xs = [], ys = [], s = [0], K = 24;
+      const g = k => fech ? pts[mod(k, n)] : pts[Math.max(0, Math.min(n - 1, k))];
+      const segs = fech ? n : n - 1, AL = P.alcas || [], ix = k => fech ? mod(k, n) : Math.max(0, Math.min(n - 1, k));
+      // alças (CorelDRAW): Bézier por trecho; nó sem alça = tangente automática (igual ao Catmull-Rom)
+      const alca = k => { const a = AL[ix(k)], p = g(k + 1), q = g(k - 1), d = [(p[0] - q[0]) / 6, (p[1] - q[1]) / 6];
+        return a ? a : {o: d, i: [-d[0], -d[1]]}; };
+      const bz = (a, b, c_, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c_ + t * t * t * d; };
+      for (let i = 0; i < segs; i++) { const P0 = g(i), P3 = g(i + 1), o = alca(i).o, e = alca(i + 1).i;
+        for (let j = 0; j < K; j++) { const t = j / K;
+          xs.push(bz(P0[0], P0[0] + o[0], P3[0] + e[0], P3[0], t)); ys.push(bz(P0[1], P0[1] + o[1], P3[1] + e[1], P3[1], t)); } }
+      const ult = fech ? pts[0] : pts[n - 1]; xs.push(ult[0]); ys.push(ult[1]);
+      for (let i = 1; i < xs.length; i++) s.push(s[i - 1] + Math.hypot(xs[i] - xs[i - 1], (ys[i] - ys[i - 1]) * ASP));
+      const L = s[s.length - 1] || 1; for (let i = 0; i < s.length; i++) s[i] /= L;
+      // linha do tempo: pedaços visíveis (velocidade constante) e escondidos (podem ter tempo próprio)
+      const T = Math.max(0.3, P.T || 8), cortes = [];
+      (P.ocultos || []).forEach(o => { let [a, b, tt, md, nv] = o; a = Math.max(0, Math.min(1, a)); b = Math.max(0, Math.min(1, b));
+        if (b > a) cortes.push([a, b, tt, md, nv]); else if (a > b) { const ln = (1 - a) + b;
+          cortes.push([a, 1, tt == null ? null : tt * (1 - a) / ln, md, nv]); cortes.push([0, b, tt == null ? null : tt * b / ln, md, nv]); } });
+      cortes.sort((p, q) => p[0] - q[0]);
+      const ped = []; let u = 0;
+      cortes.forEach(([a, b, tt, md, nv]) => { if (a > u) ped.push([u, a, (a - u) * T, false]); a = Math.max(a, u);
+        if (b > a) { const q = [a, b, tt == null ? (b - a) * T : Math.max(0.05, tt), true]; q.md = md || 'sumir'; q.nv = nv || 9; ped.push(q); } u = Math.max(u, b); });
+      if (u < 1) ped.push([u, 1, (1 - u) * T, false]);
+      let acc = 0; ped.forEach(p => { p.push(acc); acc += p[2]; });
+      return {xs, ys, s, ped, total: acc || T, suave: Math.max(0, P.suave == null ? 0.5 : P.suave)};
+    };
+    const C = {}; Object.keys(window.PERCURSOS).forEach(k => { try { const P = window.PERCURSOS[k]; P.id_ = k; C[k] = montar(P); C[k].P = P; } catch (e) {} });
+    const posU = (c, u) => { const s = c.s; let lo = 0, hi = s.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s[m] <= u) lo = m; else hi = m; }
+      const t = (u - s[lo]) / Math.max(1e-9, s[hi] - s[lo]); return [c.xs[lo] + (c.xs[hi] - c.xs[lo]) * t, c.ys[lo] + (c.ys[hi] - c.ys[lo]) * t]; };
+    const tempoDeU = (c, u) => { for (const p of c.ped) if (u <= p[1] + 1e-9) return p[4] + (u - p[0]) / Math.max(1e-9, p[1] - p[0]) * p[2]; return c.total; };
+    const uDeTempo = (c, tau) => { for (const p of c.ped) if (tau <= p[4] + p[2] + 1e-9) return [p[0] + (tau - p[4]) / Math.max(1e-9, p[2]) * (p[1] - p[0]), p]; const l = c.ped[c.ped.length - 1]; return [1, l]; };
+    const maisPerto = (c, x, y) => { let m = 1e9, u = 0; for (let i = 0; i < c.xs.length; i++) { const d = Math.hypot(c.xs[i] - x, (c.ys[i] - y) * ASP); if (d < m) { m = d; u = c.s[i]; } } return u; };
+    const opac = (c, tau) => {      // fade centrado na borda do trecho escondido (suavidade = duração do fade)
+      let op = 1; const sv = c.suave;
+      c.ped.forEach(p => { if (!p[3] || p.md === 'baixo') return; const a = p[4], b = p[4] + p[2], tot = c.total;
+        const dentro = tau >= a && tau <= b, sd = dentro ? -Math.min(tau - a, b - tau) : Math.min(mod(a - tau, tot), mod(tau - b, tot));
+        op = Math.min(op, sv <= 0 ? (dentro ? 0 : 1) : Math.max(0, Math.min(1, 0.5 + sd / sv))); });
+      return op; };
+    // passar POR BAIXO até uma camada: as camadas viram z-index (2 × nível); a esfera desce para baixo do nível pedido
+    const temBaixo = Object.values(window.PERCURSOS).some(P => (P.ocultos || []).some(o => o[3] === 'baixo'));
+    const temOrb = Object.values(C).some(c => c.P.orb);
+    const zPorCamada = temBaixo || temOrb || !!document.querySelector('.palco .el[data-camada]');
+    if (zPorCamada) zCamadas();
+    const hx = h => { const n = parseInt(String(h || '#ffffff').replace('#', ''), 16) || 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+    const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+      if (d < 1e-6) return [0, 0, l]; const s = d / (1 - Math.abs(2 * l - 1));
+      const h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; };
+    const rgbDe = (h, s, l) => { const k = n => mod(n + h / 30, 12), a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+      return [f(0) * 255, f(8) * 255, f(4) * 255].map(Math.round); };
+    const esfDe = el => { try { return JSON.parse(el.dataset.esf); } catch (e) { return null; } };
+    const itens = [...document.querySelectorAll('[data-perc]')].map(el => { const c = C[el.dataset.perc]; if (!c) return null;
+      const c0 = JSON.parse(el.dataset.centro || '[0.5,0.5]'), f = el.dataset.percFase;
+      const u0 = (f === 'auto' || f === undefined) ? maisPerto(c, c0[0], c0[1]) : Math.max(0, Math.min(1, parseFloat(f) || 0));
+      const pa = posU(c, u0);   // se a esfera não está bem em cima da linha, ela desliza até a linha no 1º segundo (sem pulo)
+      const cor0 = hsl(hx(el.dataset.cor)), q = esfDe(el);
+      return {el, c, c0, off: tempoDeU(c, u0), base: 0, tsl: 0, cont: 0, prev: null, dx: c0[0] - pa[0], dy: c0[1] - pa[1], z0: el.style.zIndex,
+              mov: el.querySelector('.mov') || el, cor0, h: cor0[0], sa: cor0[1], alvo: null, r: q ? q[2] : 0.01, hist: []}; }).filter(Boolean);
+    // (11/11, Douglas) por padrão a esfera que anda no percurso passa POR TRÁS dos botões, textos, cartões, setas e das
+    // outras esferas (até as marcadas depois); fica na frente só do fundo, painéis e áreas. data-perc-tras="0" = na frente.
+    itens.forEach(it => { if (it.el.dataset.percTras === '0' || it.el.dataset.camada) return;
+      if (zPorCamada) { it.el.style.zIndex = '7'; it.z0 = '7'; return; }
+      const obst = [...palco.children].find(o => o !== it.el && o.classList.contains('el') && !o.dataset.perc && (+o.dataset.z || 5) >= 4);
+      if (obst && it.el.parentElement === palco && (obst.compareDocumentPosition(it.el) & 4)) palco.insertBefore(it.el, obst); });
+    // ÓRBITA: o lado de trás do círculo passa por trás da esfera do centro, o lado da frente passa na frente dela
+    const zDe = id => { const e = document.getElementById(id); return e ? (parseInt(e.style.zIndex) || 2 * (+e.dataset.z || 6)) : 12; };
+    const frente = (c, x, y) => { const o = c.P.orb; if (!o) return false; const a = o.ang * Math.PI / 180, dx = x - o.cx, dy = (y - o.cy) * ASP;
+      const yr = -dx * Math.sin(a) + dy * Math.cos(a); return o.atras === 'baixo' ? yr < 0 : yr > 0; };
+    // TROCA DE ÓRBITA: depois de N voltas, no ponto em que os dois caminhos mais se aproximam, ela passa para o outro
+    const JN = {};
+    const junc = (a, b) => { const k = a.P.id_ + '>' + b.P.id_; if (JN[k]) return JN[k]; let m = 1e9, ia = 0, ib = 0;
+      const sa = Math.max(1, Math.floor(a.xs.length / 500)), sb = Math.max(1, Math.floor(b.xs.length / 500));
+      for (let i = 0; i < a.xs.length; i += sa) for (let j = 0; j < b.xs.length; j += sb) { const d = Math.hypot(a.xs[i] - b.xs[j], (a.ys[i] - b.ys[j]) * ASP); if (d < m) { m = d; ia = i; ib = j; } }
+      return (JN[k] = {uB: b.s[ib], tau: tempoDeU(a, a.s[ia])}); };
+    // TROCA DE COR: perto de (ou passando na frente de) outra esfera, ela pega a cor dela, rápido e suave
+    const alvosCor = [...palco.querySelectorAll('.el[data-esf][data-cor]')].filter(e => !e.dataset.perc).map(e => { const q = esfDe(e);
+      return q ? {x: q[0], y: q[1], r: q[2], c: hsl(hx(e.dataset.cor))} : null; }).filter(Boolean);
+    // LINHA DE LUZ no percurso (cores, brilhos, espessura, rastro que some com o tempo)
+    const comLuz = Object.values(C).some(c => c.P.luz || c.P.linha);
+    let cvT = null, cvF = null, gT = null, gF = null, part = [], cvL = null, gL = null, cvO = null, gO = null;
+    // linha que já existia na imagem ("usar a de baixo"): camada só com a linha, mostrada por onde a bolinha passa
+    const LIMG = {}; Object.values(C).forEach(c => { if (c.P.linha) { const im = new Image(); im.src = c.P.linha.src; LIMG[c.P.id_] = im; } });
+    if (comLuz) {
+      const mk = () => { const cv = document.createElement('canvas'); cv.className = 'luz-perc'; cv.setAttribute('aria-hidden', 'true');
+        Object.assign(cv.style, {position: 'absolute', left: '0', top: '0', pointerEvents: 'none', mixBlendMode: 'screen'}); return cv; };
+      cvT = mk(); const pri = itens.find(it => it.el.parentElement === palco);
+      if (zPorCamada) cvT.style.zIndex = '7';
+      palco.insertBefore(cvT, pri ? pri.el : null);
+      if (Object.keys(LIMG).length) { cvL = mk(); cvL.style.mixBlendMode = 'normal'; if (zPorCamada) cvL.style.zIndex = '7'; palco.insertBefore(cvL, cvT);
+        cvO = document.createElement('canvas'); }
+      if (temOrb) { cvF = mk(); cvF.style.zIndex = String(Math.max(...Object.values(C).filter(c => c.P.orb).map(c => zDe(c.P.orb.id))) + 1); palco.appendChild(cvF); }
+      const aj = () => { const dp = Math.min(2, devicePixelRatio || 1); [cvT, cvF, cvL, cvO].forEach(cv => { if (!cv) return; cv.width = palco.clientWidth * dp; cv.height = palco.clientHeight * dp;
+        cv.style.width = palco.clientWidth + 'px'; cv.style.height = palco.clientHeight + 'px'; }); };
+      addEventListener('resize', aj); aj(); gT = cvT.getContext('2d'); gF = cvF ? cvF.getContext('2d') : null;
+      gL = cvL ? cvL.getContext('2d') : null; gO = cvO ? cvO.getContext('2d') : null;
+    }
+    const PAL = ['#ff5ad1', '#9a6bff', '#3fd0ff', '#5dffb0', '#ffd36b'];
+    const corLuz = (L, it, u, idade) => { const est = L.estilo || 'fina';
+      if (est === 'multicor') { const pl = (L.cores && L.cores.length ? L.cores : PAL).map(hx), x = mod(u + (idade || 0) * 0.35, 1) * pl.length, i = Math.floor(x), t = x - i, a = pl[i], b = pl[(i + 1) % pl.length];
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t].map(Math.round); }
+      if (L.cor && L.cor !== 'esfera') return hx(L.cor);
+      if (it) return rgbDe(it.h, Math.max(0.55, it.sa), Math.max(0.55, Math.min(0.7, it.cor0[2] + 0.15)));
+      return [190, 225, 255]; };
+    const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')';
+    function desenharLuz(seg, bw, bh){
+      const dp = cvT.width / Math.max(1, bw), es = bw / 1672;
+      [gT, gF].forEach(g => { if (g) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height); g.setTransform(dp, 0, 0, dp, 0, 0);
+        g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round'; } });
+      // a linha da frente NÃO cruza o rosto da esfera do centro (fica atrás dela ali); só a esfera passa na frente
+      const noDisco = (c, x, y) => { const o = c.P.orb; return o && !o.cruza && Math.hypot(x - o.cx, (y - o.cy) * ASP) < o.r * 1.04; };
+      const ctxDe = (c, x, y) => (gF && frente(c, x, y) && !noDisco(c, x, y)) ? gF : gT;
+      if (gL) { gL.setTransform(1, 0, 0, 1, 0, 0); gL.clearRect(0, 0, cvL.width, cvL.height);
+        Object.values(C).forEach(c => { const Li = c.P.linha, im = LIMG[c.P.id_]; if (!Li || !im || !im.complete || !im.naturalWidth) return;
+          const its = itens.filter(q => q.c === c); if (!its.length) return;
+          gO.globalCompositeOperation = 'source-over'; gO.setTransform(1, 0, 0, 1, 0, 0); gO.clearRect(0, 0, cvO.width, cvO.height); gO.setTransform(dp, 0, 0, dp, 0, 0);
+          gO.lineCap = 'round'; gO.lineJoin = 'round'; const lw = Math.max(4, Li.larg * es * 4), dur = Math.max(0.2, Li.tempo || 1.6);
+          its.forEach(it => { const h = it.hist; for (let i = 1; i < h.length; i++) { const a = h[i - 1], b = h[i], idade = (seg - b[2]) / dur; if (idade >= 1) continue;
+              gO.strokeStyle = 'rgba(255,255,255,' + (Math.pow(1 - idade, 1.2) * Math.min(a[3], b[3])).toFixed(3) + ')'; gO.lineWidth = lw;
+              gO.beginPath(); gO.moveTo(a[0] * bw, a[1] * bh); gO.lineTo(b[0] * bw, b[1] * bh); gO.stroke(); } });
+          gO.globalCompositeOperation = 'source-in'; gO.setTransform(1, 0, 0, 1, 0, 0); gO.drawImage(im, 0, 0, cvO.width, cvO.height);
+          gL.drawImage(cvO, 0, 0); }); }
+      // 1) o caminho inteiro, fino e brilhando de leve (com um brilho que corre pela linha)
+      Object.values(C).forEach(c => { const L = c.P.luz; if (!L) return; const vis = (L.caminho == null ? 5 : +L.caminho) / 10; if (vis <= 0) return;
+        const it = itens.find(q => q.c === c), w = Math.max(0.6, (+L.espessura || 3) * 0.35) * es * 1.6, n = c.xs.length, P_ = 6;
+        for (let i = 0; i < n - 1; i += P_) { const j = Math.min(n - 1, i + P_), u = c.s[i], x = c.xs[i], y = c.ys[i];
+          const g = ctxDe(c, (x + c.xs[j]) / 2, (y + c.ys[j]) / 2), cor = corLuz(L, it, u, 0);
+          const brilho = vis * (0.55 + 0.45 * Math.sin(6.283 * (u * 2 - seg * 0.12)));
+          g.beginPath(); g.moveTo(x * bw, y * bh); for (let k = i + 1; k <= j; k++) g.lineTo(c.xs[k] * bw, c.ys[k] * bh);
+          g.strokeStyle = rgba(cor, 0.22 * brilho); g.lineWidth = w * 4.5; g.stroke();
+          g.strokeStyle = rgba(cor, 0.95 * brilho); g.lineWidth = w; g.stroke();
+          g.strokeStyle = rgba([255, 255, 255], 0.35 * brilho); g.lineWidth = w * 0.4; g.stroke(); } });
+      // 2) o rastro de cada esfera: some com o tempo (mais grosso perto dela)
+      itens.forEach(it => { const L = it.c.P.luz; if (!L) return; const h = it.hist; if (h.length < 2) return;
+        const est = L.estilo || 'fina', dur = Math.max(0.15, +L.rastro || 1.4), w0 = Math.max(0.5, +L.espessura || 3) * es * (est === 'grossa' ? 2.6 : 1.1);
+        for (let i = 1; i < h.length; i++) { const a = h[i - 1], b = h[i], idade = (seg - b[2]) / dur; if (idade >= 1) continue;
+          const f = Math.pow(1 - idade, 1.6) * Math.min(a[3], b[3]), cor = corLuz(L, it, b[4], idade), g = (gF && b[5]) ? gF : gT;
+          g.beginPath(); g.moveTo(a[0] * bw, a[1] * bh); g.lineTo(b[0] * bw, b[1] * bh);
+          if (est === 'grossa' || est === 'multicor') { g.strokeStyle = rgba(cor, 0.12 * f); g.lineWidth = w0 * 3.2 * (1 - idade * 0.6); g.stroke(); }
+          g.strokeStyle = rgba(cor, 0.75 * f); g.lineWidth = w0 * (1 - idade * 0.75); g.stroke();
+          if (est !== 'brilhos') { g.strokeStyle = rgba([255, 255, 255], 0.35 * f * f); g.lineWidth = w0 * 0.35 * (1 - idade); g.stroke(); } } });
+      // 3) partículas de luz que piscam e somem
+      part = part.filter(p => seg - p.t < p.v);
+      part.forEach(p => { const a = (seg - p.t) / p.v, x = (p.x + p.vx * (seg - p.t)) * bw, y = (p.y + p.vy * (seg - p.t)) * bh;
+        const pis = (1 - a) * (0.45 + 0.55 * Math.abs(Math.sin((seg - p.t) * p.f + p.ph))), g = p.fr && gF ? gF : gT, r = p.s * es * 1.6;
+        const gr = g.createRadialGradient(x, y, 0, x, y, r * 3); gr.addColorStop(0, rgba([255, 255, 255], pis)); gr.addColorStop(0.25, rgba(p.c, pis * 0.8)); gr.addColorStop(1, rgba(p.c, 0));
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 3, 0, 6.283); g.fill(); });
+    }
+    // espera a entrada 3D da página terminar: a esfera fica parada onde está na imagem e só então começa a andar
+    const temEntrada = !!document.querySelector('.entrada3d.anim-css');
+    const atraso = temEntrada ? Math.max(0, ...itens.map(it => parseFloat(getComputedStyle(it.el).getPropertyValue('--ent')) || 0)) + 1.1 : 0;
+    const t0 = performance.now(); let segAnt = 0;
+    (function passo(t){
+      const bw = palco.clientWidth, bh = palco.clientHeight, seg = Math.max(0, (t - t0) / 1000 - atraso), dt = Math.max(0, Math.min(0.1, seg - segAnt)); segAnt = seg;
+      itens.forEach(it => { let tau = mod(seg - it.base + it.off, it.c.total);
+        const D = it.c.P.depois, nc = D && C[D.id];
+        if (nc && seg > 0) { const J = junc(it.c, nc);
+          if (it.prev != null && (it.prev <= tau ? (J.tau > it.prev && J.tau <= tau) : (J.tau > it.prev || J.tau <= tau))) {
+            if (++it.cont >= (D.voltas || 1)) { const pA = posU(it.c, uDeTempo(it.c, tau)[0]), pB = posU(nc, J.uB);
+              it.c = nc; it.off = tempoDeU(nc, J.uB); it.base = seg; it.tsl = seg; it.cont = 0; it.dx = pA[0] - pB[0]; it.dy = pA[1] - pB[1];
+              tau = mod(it.off, nc.total); } } }
+        it.prev = tau;
+        const [u, pd] = uDeTempo(it.c, tau), p = posU(it.c, u);
+        const k = Math.max(0, 1 - (seg - it.tsl) / 0.9), e = k * k * (3 - 2 * k), X = p[0] + it.dx * e, Y = p[1] + it.dy * e;
+        it.mov.style.translate = ((X - it.c0[0]) * bw) + 'px ' + ((Y - it.c0[1]) * bh) + 'px';
+        const op = opac(it.c, tau); it.mov.style.opacity = op < 0.999 ? String(op) : '';
+        if (temBaixo || temOrb) { let z = pd && pd[3] && pd.md === 'baixo' ? String(2 * pd.nv - 1) : (it.z0 || '');
+          const o = it.c.P.orb; if (o && frente(it.c, X, Y)) z = String(zDe(o.id) + 1);
+          if (it.el.style.zIndex !== z) it.el.style.zIndex = z; }
+        const modo = it.c.P.cor_troca;
+        if (modo || it.alvo) { let t_ = null, m = 1e9;
+          if (modo) alvosCor.forEach(q => { const d = Math.hypot(X - q.x, (Y - q.y) * ASP); if (d < q.r * 1.3 + it.r && d < m) { m = d; t_ = q.c; } });
+          if (t_ && modo === 'pega') it.alvo = t_;
+          const alvo = t_ || (modo === 'pega' ? it.alvo : null) || it.cor0, kk = 1 - Math.exp(-dt / 0.22);
+          it.h += (mod(alvo[0] - it.h + 540, 360) - 180) * kk; it.sa += (alvo[1] - it.sa) * kk;
+          // no meio da troca ela fica mais clara (passa pelo branco) em vez de atravessar o verde/roxo do círculo de cores
+          const falta = Math.abs(mod(alvo[0] - it.h + 540, 360) - 180), desb = 1 - 0.75 * Math.min(1, falta / 100);
+          const rot = mod(it.h - it.cor0[0] + 540, 360) - 180, s0 = it.cor0[1];
+          const fl = (Math.abs(rot) < 0.8 && Math.abs(it.sa - s0) < 0.02) ? '' : (s0 < 0.18 ? 'sepia(1) saturate(' + (2 + 3 * it.sa).toFixed(2) + ') hue-rotate(' + (it.h - 38).toFixed(1) + 'deg)'
+            : 'hue-rotate(' + rot.toFixed(1) + 'deg) saturate(' + (Math.max(0.5, Math.min(3, it.sa / Math.max(0.05, s0))) * desb).toFixed(2) + ')' + (desb < 0.98 ? ' brightness(' + (1 + 0.35 * (1 - desb)).toFixed(2) + ')' : ''));
+          if (it.mov.style.filter !== fl) it.mov.style.filter = fl; }
+        const L = it.c.P.luz, LN = it.c.P.linha;
+        if ((L || LN) && cvT) { const fr = !!(gF && frente(it.c, X, Y)), h = it.hist, dur = Math.max(0.15, L ? +L.rastro || 1.4 : 0, LN ? LN.tempo || 1.6 : 0);
+          h.push([X, Y, seg, seg > 0 ? op : 0, u, fr]); while (h.length > 2 && seg - h[0][2] > dur) h.shift();
+          const nb = L ? (+L.brilhos || (L.estilo === 'brilhos' ? 6 : 0)) * 7 * dt * (seg > 0 ? op : 0) : 0;
+          for (let n = Math.floor(nb + Math.random()); n > 0 && part.length < 900; n--) { const an = Math.random() * 6.283, rr = Math.random() * it.r * 0.9;
+            part.push({x: X + Math.cos(an) * rr, y: Y + Math.sin(an) * rr / ASP, vx: (Math.random() - 0.5) * 0.004, vy: (Math.random() - 0.5) * 0.004 / ASP, t: seg,
+                       v: 0.5 + Math.random() * 1.1, s: 0.6 + Math.random() * 1.6, f: 8 + Math.random() * 14, ph: Math.random() * 6.283, c: corLuz(L, it, u, Math.random()), fr}); } } });
+      if (cvT) desenharLuz(seg, bw, bh);
+      requestAnimationFrame(passo);
+    })(t0);
+  }
+  // relâmpagos dentro das nuvens: clarões curtos + às vezes um raio fino, só onde a máscara de nuvem deixa
+  const rc = document.getElementById('raios');
+  if (rc && MOTOR !== 'nenhuma') {
+    const cx = rc.getContext('2d'), rc2 = document.getElementById('raios2'), cx2 = rc2 ? rc2.getContext('2d') : cx;
+    const ajustar = () => { const b = palco.getBoundingClientRect(); rc.width = b.width * Math.min(2, devicePixelRatio); rc.height = b.height * Math.min(2, devicePixelRatio);
+      if (rc2) { rc2.width = rc.width; rc2.height = rc.height; } };
+    addEventListener('resize', ajustar); ajustar();
+    const mascara = new Image(); mascara.src = 'assets/nuvens.png';
+    let alvos = [];
+    // (10/11, Douglas) RAIOS DETALHADOS: o automático é a base; cada nuvem marcada pode ter o seu jeito
+    // (só brilho / só raio / os dois / automático / desligado), comprimento, espessura, galhos, piscadas, duração,
+    // intervalo, cores, direção, ordem. Ritmo geral: cada nuvem no seu tempo | em sequência (ordem) | todas juntas | aleatório.
+    const RC = window.RAIOS || {}, GL = Object.assign({modo: 'auto', ritmo: 'aleatorio', intervalo_min: 1.8, intervalo_max: 6, comprimento: 5, espessura: 5,
+      piscadas: 2, duracao: 150, cor_brilho: '#a08cff', cor_raio: '#ffffff', direcao: 'baixo', tamanho_brilho: 5, paleta: 'personalizada'}, RC.geral || {});
+    // (10/11, Douglas) COR DOS RAIOS: branco | violeta | preto (núcleo escuro com brilho violeta) | personalizada (as duas cores)
+    // | mistura (cada raio sorteia uma cor da lista) | auto (nuvem clara = branco, nuvem escura = violeta)
+    const PALETAS = {branco: ['#ffffff', '#c9d4ff', 0], violeta: ['#f1dcff', '#9a46ff', 0], preto: ['#07000e', '#8a3dff', 1],
+      rosa: ['#fff0fa', '#ff5fc8', 0], azul: ['#eef6ff', '#4f9dff', 0], dourado: ['#fff8e0', '#ffb43c', 0], vermelho: ['#fff0ee', '#ff3b3b', 0], verde: ['#effff2', '#3dff8a', 0]};
+    const lumImg = new Image(); lumImg.src = 'assets/fundo.jpg'; let LUM = null;
+    lumImg.onload = () => { const c = document.createElement('canvas'); c.width = 96; c.height = Math.max(1, Math.round(96 * lumImg.height / lumImg.width));
+      const g = c.getContext('2d'); g.drawImage(lumImg, 0, 0, c.width, c.height); LUM = {w: c.width, h: c.height, d: g.getImageData(0, 0, c.width, c.height).data}; };
+    const lumEm = (x, y) => { if (!LUM) return .5; let s = 0, n = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        const X = Math.min(LUM.w - 1, Math.max(0, Math.round(x * LUM.w) + dx)), Y = Math.min(LUM.h - 1, Math.max(0, Math.round(y * LUM.h) + dy)), i = (Y * LUM.w + X) * 4;
+        s += (.3 * LUM.d[i] + .59 * LUM.d[i + 1] + .11 * LUM.d[i + 2]) / 255; n++; } return s / n; };
+    function corDoRaio(c, p){ let pal = c.paleta || 'personalizada';
+      if (pal === 'mistura') { const l = String(c.cores_mistura || 'branco,violeta').split(/[,; ]+/).filter(Boolean); pal = l[Math.floor(Math.random() * l.length)] || 'branco'; }
+      if (pal === 'auto') pal = lumEm(p[0], p[1]) < num(c.limite_escura, .42) ? (c.cor_escura || 'violeta') : (c.cor_clara || 'branco');
+      if (PALETAS[pal]) return {cr: hexRgb(PALETAS[pal][0]), cb: hexRgb(PALETAS[pal][1]), escuro: !!PALETAS[pal][2]};
+      if (/^#?[0-9a-f]{6}$/i.test(pal)) { const r = hexRgb(pal); return {cr: r.map(v => Math.round(v + (255 - v) * .75)), cb: r, escuro: false}; }
+      return {cr: hexRgb(c.cor_raio), cb: hexRgb(c.cor_brilho), escuro: !!c.raio_escuro}; }
+    const hexRgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return [170, 150, 255]; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    const num = (v, d) => { const x = parseFloat(v); return isFinite(x) ? x : d; };
+    let FONTES = [];
+    mascara.onload = () => { const c = document.createElement('canvas'); c.width = 120; c.height = Math.round(120 * mascara.height / mascara.width);
+      const g = c.getContext('2d'); g.drawImage(mascara, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data;
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y*c.width + x)*4 + 3] > 140) alvos.push([x / c.width, y / c.height]);
+      const dentro = (p, b) => p[0] >= b[0] && p[0] <= b[0] + b[2] && p[1] >= b[1] && p[1] <= b[1] + b[3];
+      const nv = (RC.nuvens || []).filter(n => n && n.caixa);
+      nv.forEach((n, k) => { const cfg = Object.assign({}, GL, n); if (!n.modo || n.modo === 'geral') cfg.modo = GL.modo;
+        let pts = alvos.filter(p => dentro(p, n.caixa)); if (!pts.length) pts = [[n.caixa[0] + n.caixa[2] / 2, n.caixa[1] + n.caixa[3] / 2]];
+        FONTES.push({id: n.id, cfg, pts, ordem: num(n.ordem, k + 1)}); });
+      const resto = alvos.filter(p => !nv.some(n => dentro(p, n.caixa)));
+      if (resto.length && !RC.so_marcadas) FONTES.push({id: 'resto', cfg: Object.assign({}, GL), pts: resto, ordem: 999});
+      FONTES = FONTES.filter(f => f.cfg.modo !== 'desligado').sort((a, b) => a.ordem - b.ordem);
+      window.RAIOS_FONTES = FONTES.map(f => f.id + ':' + f.cfg.modo);
+      iniciarRitmo(); };
+    // (10/11, Douglas: "nuvem branca que dá uma piscada é simplista; quero o esbranquiçado mais sutil e um RAIO na nuvem")
+    // 1) a nuvem acende POR DENTRO com a própria textura (o fundo somado, fraco), não com uma mancha branca lisa;
+    // 2) raio de verdade: tronco em zigue-zague (deslocamento do ponto médio) + galhos que afinam, núcleo branco fino
+    //    e brilho na cor da nuvem; pisca 2–3 vezes (estrobo) e some; sai da nuvem e vai descendo.
+    const fundoImg = new Image(); fundoImg.src = 'assets/fundo.jpg';
+    const tmp = document.createElement('canvas'), tg = tmp.getContext('2d');
+    const clarões = [];
+    function zigue(x0, y0, x1, y1, desv, nivel, saida){
+      if (nivel === 0) { saida.push([x1, y1]); return; }
+      const mx = (x0 + x1) / 2 + (Math.random() - .5) * desv, my = (y0 + y1) / 2 + (Math.random() - .5) * desv;
+      zigue(x0, y0, mx, my, desv / 2, nivel - 1, saida); zigue(mx, my, x1, y1, desv / 2, nivel - 1, saida); }
+    function raio(x, y, comp, c){
+      c = c || {}; const dir = c.direcao || 'baixo';
+      const a = (dir === 'cima' ? -Math.PI / 2 : dir === 'lados' ? (Math.random() < .5 ? 0 : Math.PI) : dir === 'qualquer' ? Math.random() * 2 * Math.PI : Math.PI / 2) + (Math.random() - .5) * 1.6;
+      const x1 = x + Math.cos(a) * comp, y1 = y + Math.sin(a) * comp * 1.6;
+      const tronco = [[x, y]]; zigue(x, y, x1, y1, comp * .35, 6, tronco);
+      const galhos = [];
+      const gq = (c.galhos === undefined || c.galhos === '' || c.galhos === null) ? null : Math.max(0, Math.round(num(c.galhos, 3)));
+      const ng = gq === null ? 2 + Math.floor(Math.random() * 4) : gq;
+      for (let i = 0; i < ng; i++) { const k = 8 + Math.floor(Math.random() * (tronco.length - 16)); const p = tronco[Math.max(1, k)];
+        const ag = a + (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .7), cg = comp * (.18 + Math.random() * .3);
+        const g = [[p[0], p[1]]]; zigue(p[0], p[1], p[0] + Math.cos(ag) * cg, p[1] + Math.sin(ag) * cg * 1.6, cg * .4, 4, g); galhos.push(g); }
+      return {tronco, galhos}; }
+    function disparar(F){ const c = F.cfg, p = F.pts[Math.floor(Math.random() * F.pts.length)];
+      const modo = c.modo === 'auto' ? (Math.random() < .7 ? 'os_dois' : 'brilho') : c.modo;
+      const comp = (.05 + Math.random() * .07) * num(c.comprimento, 5) / 5;
+      const rr = modo === 'brilho' ? null : raio(p[0], p[1], comp, c);
+      const n = Math.max(1, Math.round(num(c.piscadas, 2)) + (Math.random() < .5 ? 1 : 0)), dur = num(c.duracao, 150), CR = corDoRaio(c, p);
+      window.RAIOS_CORES = (window.RAIOS_CORES || []).concat([F.id + ':' + CR.cr.join('.') + (CR.escuro ? ':escuro' : '')]).slice(-40);
+      for (let i = 0; i < n; i++) clarões.push({x: p[0], y: p[1], ini: performance.now() + i * (dur * .45 + Math.random() * 70), dur: dur * (.65 + Math.random() * .6),
+        tam: (.07 + Math.random() * .08) * num(c.tamanho_brilho, 5) / 5, raio: rr, forca: i === 0 ? 1 : .55 + Math.random() * .3,
+        brilho: modo !== 'raio', esp: num(c.espessura, 5) / 5, cb: CR.cb, cr: CR.cr, escuro: CR.escuro});
+      window.RAIOS_CONTA = (window.RAIOS_CONTA || 0) + 1; }
+    const espera = c => 1000 * (num(c.intervalo_min, 1.8) + Math.random() * Math.max(0, num(c.intervalo_max, 6) - num(c.intervalo_min, 1.8)));
+    function iniciarRitmo(){ if (!FONTES.length) return; const r = GL.ritmo || 'aleatorio';
+      if (r === 'independente') FONTES.forEach(F => { const vez = () => { disparar(F); setTimeout(vez, espera(F.cfg)); }; setTimeout(vez, 1000 * num(F.cfg.atraso, 0) + espera(F.cfg) * Math.random()); });
+      else if (r === 'sequencia') { let k = 0; const vez = () => { const F = FONTES[k++ % FONTES.length]; disparar(F); setTimeout(vez, espera(GL)); }; setTimeout(vez, 800); }
+      else if (r === 'juntas') { const vez = () => { FONTES.forEach(F => setTimeout(() => disparar(F), 1000 * num(F.cfg.atraso, 0))); setTimeout(vez, espera(GL)); }; setTimeout(vez, 800); }
+      else { const vez = () => { const tot = FONTES.reduce((a, F) => a + Math.max(.01, num(F.cfg.peso, 1)), 0); let x = Math.random() * tot, F = FONTES[0];
+          for (const f of FONTES) { x -= Math.max(.01, num(f.cfg.peso, 1)); if (x <= 0) { F = f; break; } } disparar(F); setTimeout(vez, espera(GL)); }; setTimeout(vez, 1200); } }
+    function linha(pts, larg, cor, brilho, corBrilho, g){ const G = g || cx; G.save(); G.lineJoin = 'round'; G.lineCap = 'round'; G.strokeStyle = cor; G.lineWidth = larg;
+      G.shadowColor = corBrilho; G.shadowBlur = brilho; G.beginPath();
+      pts.forEach((q, k) => k ? G.lineTo(q[0]*rc.width, q[1]*rc.height) : G.moveTo(q[0]*rc.width, q[1]*rc.height)); G.stroke(); G.restore(); }
+    (function loop(t){
+      cx.clearRect(0, 0, rc.width, rc.height); if (cx2 !== cx) cx2.clearRect(0, 0, rc.width, rc.height);
+      for (let i = clarões.length - 1; i >= 0; i--) { const f = clarões[i], e = (t - f.ini) / f.dur;
+        if (e < 0) continue; if (e > 1) { clarões.splice(i, 1); continue; }
+        const a = Math.pow(Math.sin(e * Math.PI), .6) * f.forca, X = f.x * rc.width, Y = f.y * rc.height, R = f.tam * rc.width;
+        // nuvem acesa por dentro: a própria nuvem (fundo) somada, recortada por um degradê suave — sutil
+        if (f.brilho !== false && fundoImg.complete && fundoImg.naturalWidth) {
+          tmp.width = Math.ceil(2*R); tmp.height = Math.ceil(2*R); tg.clearRect(0, 0, tmp.width, tmp.height);
+          const sx = fundoImg.naturalWidth / rc.width, sy = fundoImg.naturalHeight / rc.height;
+          tg.globalCompositeOperation = 'source-over'; tg.drawImage(fundoImg, (X - R) * sx, (Y - R) * sy, 2*R*sx, 2*R*sy, 0, 0, tmp.width, tmp.height);
+          tg.globalCompositeOperation = 'destination-in'; const gm = tg.createRadialGradient(R, R, 0, R, R, R);
+          gm.addColorStop(0, 'rgba(0,0,0,1)'); gm.addColorStop(.5, 'rgba(0,0,0,.5)'); gm.addColorStop(1, 'rgba(0,0,0,0)'); tg.fillStyle = gm; tg.fillRect(0, 0, tmp.width, tmp.height);
+          cx.save(); cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = .55 * a; cx.drawImage(tmp, X - R, Y - R); cx.globalAlpha = .22 * a; cx.drawImage(tmp, X - R, Y - R); cx.restore();
+        }
+        const cb = f.cb || [170, 150, 255], cr = f.cr || [255, 255, 255], B = (k) => `rgba(${cb[0]},${cb[1]},${cb[2]},${k})`, Rr = (k) => `rgba(${cr[0]},${cr[1]},${cr[2]},${k})`;
+        if (f.brilho !== false) { const gl = cx.createRadialGradient(X, Y, 0, X, Y, R * .8); gl.addColorStop(0, `rgba(210,215,255,${.16*a})`); gl.addColorStop(1, B(0));
+          cx.fillStyle = gl; cx.fillRect(X - R, Y - R, 2*R, 2*R); }
+        if (f.raio && f.escuro) { const w0 = Math.max(.8, rc.width * .0011) * (f.esp || 1);
+          // raio preto: brilho colorido somado (canvas de luz) + núcleo escuro por cima (canvas normal)
+          f.raio.galhos.forEach(g => linha(g, w0 * 2.6, B(.4*a), 12, B(.9)));
+          linha(f.raio.tronco, w0 * 3.8, B(.55*a), 18, B(1));
+          f.raio.galhos.forEach(g => linha(g, w0 * .9, Rr(.85*a), 3, B(.6*a), cx2));
+          linha(f.raio.tronco, w0 * 1.5, Rr(a), 5, B(.8*a), cx2); }
+        else if (f.raio) { const w0 = Math.max(.8, rc.width * .0011) * (f.esp || 1);
+          f.raio.galhos.forEach(g => { linha(g, w0 * 2.2, B(.35*a), 10, B(.9)); linha(g, w0 * .6, Rr(.8*a), 4, B(1)); });
+          linha(f.raio.tronco, w0 * 3.2, B(.45*a), 16, B(1));
+          linha(f.raio.tronco, w0, Rr(a), 6, B(1)); } }
+      requestAnimationFrame(loop);
+    })(0);
+  }
+  // Three.js: campo de partículas 3D com as cores da imagem
+  const cv = document.getElementById('fundo3d');
+  if (cv && window.THREE) {
+    const r = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:true});
+    const cena = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(60, 1, .1, 100); cam.position.z = 12;
+    const N = 1400, pos = new Float32Array(N*3), col = new Float32Array(N*3);
+    for (let i=0;i<N;i++){ pos[i*3]=(Math.random()-.5)*30; pos[i*3+1]=(Math.random()-.5)*18; pos[i*3+2]=(Math.random()-.5)*20;
+      const c = new THREE.Color(CORES[i % CORES.length] || '#88aaff'); col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('color', new THREE.BufferAttribute(col,3));
+    const tc = document.createElement('canvas'); tc.width = tc.height = 64; const cx = tc.getContext('2d');
+    const gr = cx.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.3,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+    cx.fillStyle = gr; cx.fillRect(0,0,64,64);
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({size:.16, map:new THREE.CanvasTexture(tc), vertexColors:true, transparent:true, opacity:.9, blending:THREE.AdditiveBlending, depthWrite:false}));
+    cena.add(pts); let mx=0,my=0;
+    palco.addEventListener('pointermove', ev => { const b = palco.getBoundingClientRect(); mx=(ev.clientX-b.left)/b.width-.5; my=(ev.clientY-b.top)/b.height-.5; });
+    const ajustar = () => { const b = palco.getBoundingClientRect(); r.setSize(b.width, b.height, false); r.setPixelRatio(Math.min(2, devicePixelRatio)); cam.aspect = b.width/b.height; cam.updateProjectionMatrix(); };
+    addEventListener('resize', ajustar); ajustar();
+    (function loop(t){ pts.rotation.y = t*.00004 + mx*.4; pts.rotation.x = my*.25; r.render(cena, cam); requestAnimationFrame(loop); })(0);
+  }
+})();
+</script>
+<script src="assets/esfera3d.js"></script>
+</body>
+</html>

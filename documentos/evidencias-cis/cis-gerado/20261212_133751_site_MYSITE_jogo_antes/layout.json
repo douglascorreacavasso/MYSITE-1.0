@@ -1,0 +1,16 @@
+{
+ "regioes": [
+  {
+   "rotulo": "cabecalho",
+   "caixa": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "escala_celular": 1.0,
+   "elementos": 25
+  }
+ ],
+ "tecnica": "divisão recursiva DCGen sobre a camada de elementos + rótulos espaciais do ScreenCoder"
+}

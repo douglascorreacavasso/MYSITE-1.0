@@ -1,0 +1,316 @@
+{
+  "ferramenta": "CIS importar_site.medir_e_fotografar + elementos_medidos",
+  "paginas": [
+    {
+      "pagina": "alquimia.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 46,
+      "tipos": {
+        "area": 1,
+        "botao": 45
+      }
+    },
+    {
+      "pagina": "automatos.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 13,
+      "tipos": {
+        "area": 1,
+        "botao": 12
+      }
+    },
+    {
+      "pagina": "bestiario.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 9,
+      "tipos": {
+        "area": 1,
+        "botao": 7,
+        "imagem": 1
+      }
+    },
+    {
+      "pagina": "biblioteca.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 14,
+      "tipos": {
+        "area": 1,
+        "botao": 13
+      }
+    },
+    {
+      "pagina": "catacumbas.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 12,
+      "tipos": {
+        "area": 1,
+        "botao": 11
+      }
+    },
+    {
+      "pagina": "GALERIA DE FOTOS.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 19,
+      "tipos": {
+        "area": 1,
+        "botao": 18
+      }
+    },
+    {
+      "pagina": "galeria-classica.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 17,
+      "tipos": {
+        "area": 1,
+        "botao": 16
+      }
+    },
+    {
+      "pagina": "galeria-prismas.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 19,
+      "tipos": {
+        "area": 1,
+        "botao": 18
+      }
+    },
+    {
+      "pagina": "grimorio.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 9,
+      "tipos": {
+        "area": 1,
+        "botao": 7,
+        "imagem": 1
+      }
+    },
+    {
+      "pagina": "herbario.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 11,
+      "tipos": {
+        "area": 1,
+        "botao": 8,
+        "imagem": 2
+      }
+    },
+    {
+      "pagina": "jardim.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 14,
+      "tipos": {
+        "area": 1,
+        "botao": 13
+      }
+    },
+    {
+      "pagina": "jogo.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 8,
+      "tipos": {
+        "area": 1,
+        "botao": 6,
+        "texto": 1
+      }
+    },
+    {
+      "pagina": "legado-v21/alquimia.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/automatos.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/bestiario.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/biblioteca.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/catacumbas.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/grimorio.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/herbario.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/jardim.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/relogio.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "legado-v21/teatro.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 818,
+      "itens_medidos": 6,
+      "tipos": {
+        "area": 1,
+        "botao": 5
+      }
+    },
+    {
+      "pagina": "LOJA DE PRODUTOS.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 856,
+      "itens_medidos": 19,
+      "tipos": {
+        "area": 1,
+        "botao": 17,
+        "texto": 1
+      }
+    },
+    {
+      "pagina": "loja-legado.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 7,
+      "tipos": {
+        "area": 1,
+        "botao": 3,
+        "imagem": 3
+      }
+    },
+    {
+      "pagina": "PHP/login.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 21,
+      "tipos": {
+        "botao": 12,
+        "campo": 5,
+        "painel": 2,
+        "texto": 2
+      }
+    },
+    {
+      "pagina": "relogio.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 33,
+      "tipos": {
+        "area": 1,
+        "botao": 32
+      }
+    },
+    {
+      "pagina": "teatro.html",
+      "ok": true,
+      "largura": 1416,
+      "altura": 808,
+      "itens_medidos": 10,
+      "tipos": {
+        "area": 1,
+        "botao": 9
+      }
+    }
+  ],
+  "resumo": {
+    "total": 27,
+    "ok": 27,
+    "erros": 0,
+    "itens_medidos": 341
+  }
+}

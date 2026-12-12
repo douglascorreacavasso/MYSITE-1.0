@@ -1,0 +1,1299 @@
+{
+ "analise": {
+  "versao": 1,
+  "largura": 1440,
+  "altura": 808,
+  "largura_analise": 1440,
+  "altura_analise": 808,
+  "fundo_escuro": true,
+  "cor_borda": [
+   10,
+   7,
+   13
+  ],
+  "paleta": [
+   [
+    9,
+    6,
+    12
+   ],
+   [
+    27,
+    19,
+    27
+   ],
+   [
+    48,
+    35,
+    42
+   ],
+   [
+    90,
+    76,
+    75
+   ],
+   [
+    72,
+    59,
+    60
+   ],
+   [
+    115,
+    99,
+    88
+   ]
+  ],
+  "cores_vivas": [],
+  "elementos": [
+   {
+    "tipo": "painel",
+    "caixa": [
+     0.33542,
+     0.2797,
+     0.32917,
+     0.44183
+    ],
+    "raio_borda": 0.00168,
+    "score": 1.0,
+    "cor": [
+     136,
+     96,
+     68
+    ],
+    "cor_fundo": [
+     30,
+     20,
+     31
+    ],
+    "id": "e3"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.36545,
+     0.45527,
+     0.26909,
+     0.01863
+    ],
+    "texto": "vocé sobrevive, mais elas aprendem a prever para onde",
+    "conf": 94.4,
+    "texto_h": 0.00864,
+    "cor": [
+     193,
+     174,
+     159
+    ],
+    "id": "e4"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.36955,
+     0.42529,
+     0.09909,
+     0.01944
+    ],
+    "texto": "As pedras observam",
+    "conf": 93.1,
+    "texto_h": 0.00864,
+    "cor": [
+     193,
+     174,
+     159
+    ],
+    "id": "e5"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.37818,
+     0.56382,
+     0.16182,
+     0.01944
+    ],
+    "texto": "Desvie dos espinhos das pedras",
+    "conf": 92.9,
+    "texto_h": 0.00864,
+    "cor": [
+     200,
+     181,
+     164
+    ],
+    "id": "e6"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.45045,
+     0.5306,
+     0.02682,
+     0.02754
+    ],
+    "texto": "mover",
+    "conf": 93.1,
+    "texto_h": 0.01545,
+    "cor": [
+     187,
+     169,
+     154
+    ],
+    "id": "e7"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.45091,
+     0.53951,
+     0.03636,
+     0.01053
+    ],
+    "texto": "mover",
+    "conf": 93.3,
+    "texto_h": 0.00591,
+    "cor": [
+     200,
+     181,
+     164
+    ],
+    "id": "e8"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.47136,
+     0.42529,
+     0.15864,
+     0.01944
+    ],
+    "texto": "seus passos. Quanto mais tempo",
+    "conf": 94.7,
+    "texto_h": 0.00864,
+    "cor": [
+     193,
+     174,
+     159
+    ],
+    "id": "e9"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.47864,
+     0.48524,
+     0.04182,
+     0.01539
+    ],
+    "texto": "vocé vai.",
+    "conf": 93.0,
+    "texto_h": 0.00864,
+    "cor": [
+     193,
+     175,
+     159
+    ],
+    "id": "e10"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.47955,
+     0.56868,
+     0.00545,
+     0.01053
+    ],
+    "texto": "e",
+    "conf": 93.3,
+    "texto_h": 0.00591,
+    "cor": [
+     200,
+     181,
+     164
+    ],
+    "id": "e11"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.49909,
+     0.53951,
+     0.01,
+     0.01053
+    ],
+    "texto": "ou",
+    "conf": 93.3,
+    "texto_h": 0.00591,
+    "cor": [
+     196,
+     178,
+     161
+    ],
+    "id": "e12"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.51455,
+     0.53141,
+     0.06273,
+     0.02511
+    ],
+    "texto": "espaço saltar",
+    "conf": 92.4,
+    "texto_h": 0.01409,
+    "cor": [
+     193,
+     174,
+     159
+    ],
+    "id": "e13"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.54273,
+     0.56868,
+     0.01545,
+     0.01053
+    ],
+    "texto": "em",
+    "conf": 93.3,
+    "texto_h": 0.00591,
+    "cor": [
+     200,
+     181,
+     164
+    ],
+    "id": "e14"
+   },
+   {
+    "tipo": "texto",
+    "caixa": [
+     0.56045,
+     0.56382,
+     0.06091,
+     0.01944
+    ],
+    "texto": "perseguição.",
+    "conf": 91.4,
+    "texto_h": 0.01091,
+    "cor": [
+     193,
+     174,
+     159
+    ],
+    "id": "e15"
+   },
+   {
+    "id": "u2",
+    "tipo": "botao_icone",
+    "caixa": [
+     0.36319,
+     0.3354,
+     0.02917,
+     0.05198
+    ],
+    "texto": "",
+    "origem_ui": true,
+    "revisao": "ícone de uma fileira de 4 ícones iguais (redes sociais/atalhos)"
+   },
+   {
+    "id": "u3",
+    "tipo": "botao_icone",
+    "caixa": [
+     0.41181,
+     0.3354,
+     0.02639,
+     0.05198
+    ],
+    "texto": "",
+    "origem_ui": true,
+    "revisao": "ícone de uma fileira de 4 ícones iguais (redes sociais/atalhos)"
+   },
+   {
+    "id": "u4",
+    "tipo": "botao_icone",
+    "caixa": [
+     0.47361,
+     0.3354,
+     0.02639,
+     0.06683
+    ],
+    "texto": "",
+    "origem_ui": true,
+    "revisao": "ícone de uma fileira de 4 ícones iguais (redes sociais/atalhos)"
+   },
+   {
+    "id": "u5",
+    "tipo": "botao_icone",
+    "caixa": [
+     0.53542,
+     0.3354,
+     0.02917,
+     0.05198
+    ],
+    "texto": "",
+    "origem_ui": true,
+    "revisao": "ícone de uma fileira de 4 ícones iguais (redes sociais/atalhos)"
+   },
+   {
+    "id": "u6",
+    "tipo": "botao_icone",
+    "caixa": [
+     0.44028,
+     0.3354,
+     0.03056,
+     0.05198
+    ],
+    "texto": "",
+    "origem_ui": true,
+    "revisao": "ícone de uma fileira de 3 ícones iguais (redes sociais/atalhos)"
+   },
+   {
+    "id": "u7",
+    "tipo": "botao_icone",
+    "caixa": [
+     0.50139,
+     0.3354,
+     0.03125,
+     0.05198
+    ],
+    "texto": "",
+    "origem_ui": true,
+    "revisao": "ícone de uma fileira de 3 ícones iguais (redes sociais/atalhos)"
+   },
+   {
+    "id": "u8",
+    "tipo": "botao_icone",
+    "caixa": [
+     0.56944,
+     0.3354,
+     0.02917,
+     0.05198
+    ],
+    "texto": "",
+    "origem_ui": true,
+    "revisao": "ícone de uma fileira de 3 ícones iguais (redes sociais/atalhos)"
+   },
+   {
+    "caixa": [
+     0.96186,
+     0.09282,
+     0.02401,
+     0.04579
+    ],
+    "manual": true,
+    "editado": true,
+    "do_site": true,
+    "estilo_site": {
+     "cor": "rgb(246, 219, 176)",
+     "fundo": "rgb(51, 33, 45)",
+     "fonte": "Georgia",
+     "tam": 16,
+     "raio": "50%"
+    },
+    "tipo": "botao",
+    "texto": "♪",
+    "link": "",
+    "id": "s1",
+    "forma_medida": {
+     "raio_rel": 0.04,
+     "confianca": 0.0
+    }
+   },
+   {
+    "caixa": [
+     0.01412,
+     0.94926,
+     0.00975,
+     0.02599
+    ],
+    "manual": true,
+    "editado": true,
+    "do_site": true,
+    "estilo_site": {
+     "cor": "rgb(231, 203, 165)",
+     "fundo": "rgba(0, 0, 0, 0)",
+     "fonte": "Georgia",
+     "tam": 16,
+     "raio": "0px"
+    },
+    "tipo": "botao",
+    "texto": "↩",
+    "link": "http://127.0.0.1:64120/index.html",
+    "id": "s2",
+    "forma_medida": {
+     "raio_rel": 0.5,
+     "confianca": 0.0
+    }
+   },
+   {
+    "caixa": [
+     0.35734,
+     0.3224,
+     0.28531,
+     0.07673
+    ],
+    "manual": true,
+    "editado": true,
+    "do_site": true,
+    "estilo_site": {
+     "cor": "rgb(235, 211, 169)",
+     "fundo": "rgba(0, 0, 0, 0)",
+     "fonte": "Georgia",
+     "tam": 55,
+     "raio": "0px"
+    },
+    "tipo": "texto",
+    "texto": "O CAÇADOR",
+    "nivel": "h1",
+    "id": "s3"
+   },
+   {
+    "caixa": [
+     0.46037,
+     0.60705,
+     0.07924,
+     0.05074
+    ],
+    "manual": true,
+    "editado": true,
+    "do_site": true,
+    "estilo_site": {
+     "cor": "rgb(246, 219, 176)",
+     "fundo": "rgb(51, 33, 45)",
+     "fonte": "Georgia",
+     "tam": 16,
+     "raio": "0px"
+    },
+    "tipo": "botao",
+    "texto": "Despertar",
+    "link": "",
+    "id": "s4",
+    "forma_medida": {
+     "raio_rel": 0.06,
+     "confianca": 1.0
+    }
+   },
+   {
+    "caixa": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "manual": true,
+    "editado": true,
+    "do_site": true,
+    "estilo_site": {
+     "cor": "rgb(255, 255, 255)",
+     "fundo": "rgba(0, 0, 0, 0)",
+     "fonte": "system-ui",
+     "tam": 14,
+     "raio": "0px"
+    },
+    "tipo": "area",
+    "texto": "menu",
+    "id": "s5"
+   },
+   {
+    "caixa": [
+     0.46893,
+     0.89356,
+     0.06215,
+     0.09901
+    ],
+    "manual": true,
+    "editado": true,
+    "do_site": true,
+    "estilo_site": {
+     "cor": "rgb(246, 219, 176)",
+     "fundo": "rgba(0, 0, 0, 0)",
+     "fonte": "system-ui",
+     "tam": 14,
+     "raio": "0px"
+    },
+    "tipo": "botao",
+    "texto": "",
+    "link": "",
+    "id": "s6",
+    "forma_medida": {
+     "raio_rel": 0.04,
+     "confianca": 0.0
+    }
+   }
+  ],
+  "avisos": [
+   "Identificação de interface: 8 item(ns) clicável(is) acrescentado(s) (aprendido do código dos sites reais).",
+   "Site importado: 6 itens medidos de verdade (botões com link, campos, títulos, imagens) a partir de index.html."
+  ],
+  "catalogo": {
+   "versao": "catalogo_v2_01dez",
+   "itens": [
+    {
+     "classe": "cartao",
+     "caixa": [
+      0.3354,
+      0.2797,
+      0.3292,
+      0.4418
+     ],
+     "origem": "cis:painel",
+     "ref": "e3",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k1",
+     "vira": "cartão",
+     "nome": "cartão",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.3654,
+      0.4553,
+      0.2691,
+      0.0186
+     ],
+     "origem": "cis:texto",
+     "ref": "e4",
+     "texto": "vocé sobrevive, mais elas aprendem a pre",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k2",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.3695,
+      0.4253,
+      0.0991,
+      0.0194
+     ],
+     "origem": "cis:texto",
+     "ref": "e5",
+     "texto": "As pedras observam",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k3",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.3782,
+      0.5638,
+      0.1618,
+      0.0194
+     ],
+     "origem": "cis:texto",
+     "ref": "e6",
+     "texto": "Desvie dos espinhos das pedras",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k4",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.4505,
+      0.5306,
+      0.0268,
+      0.0275
+     ],
+     "origem": "cis:texto",
+     "ref": "e7",
+     "texto": "mover",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k5",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.4509,
+      0.5395,
+      0.0364,
+      0.0105
+     ],
+     "origem": "cis:texto",
+     "ref": "e8",
+     "texto": "mover",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k6",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.4714,
+      0.4253,
+      0.1586,
+      0.0194
+     ],
+     "origem": "cis:texto",
+     "ref": "e9",
+     "texto": "seus passos. Quanto mais tempo",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k7",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.4786,
+      0.4852,
+      0.0418,
+      0.0154
+     ],
+     "origem": "cis:texto",
+     "ref": "e10",
+     "texto": "vocé vai.",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k8",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.4795,
+      0.5687,
+      0.0054,
+      0.0105
+     ],
+     "origem": "cis:texto",
+     "ref": "e11",
+     "texto": "e",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k9",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.4991,
+      0.5395,
+      0.01,
+      0.0105
+     ],
+     "origem": "cis:texto",
+     "ref": "e12",
+     "texto": "ou",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k10",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.5145,
+      0.5314,
+      0.0627,
+      0.0251
+     ],
+     "origem": "cis:texto",
+     "ref": "e13",
+     "texto": "espaço saltar",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k11",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.5427,
+      0.5687,
+      0.0155,
+      0.0105
+     ],
+     "origem": "cis:texto",
+     "ref": "e14",
+     "texto": "em",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k12",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.5605,
+      0.5638,
+      0.0609,
+      0.0194
+     ],
+     "origem": "cis:texto",
+     "ref": "e15",
+     "texto": "perseguição.",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k13",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "icone",
+     "caixa": [
+      0.3632,
+      0.3354,
+      0.0292,
+      0.052
+     ],
+     "origem": "cis:botao_icone",
+     "ref": "u2",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k14",
+     "vira": "ícone recortado",
+     "nome": "ícone",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "icone",
+     "caixa": [
+      0.4118,
+      0.3354,
+      0.0264,
+      0.052
+     ],
+     "origem": "cis:botao_icone",
+     "ref": "u3",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k15",
+     "vira": "ícone recortado",
+     "nome": "ícone",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "icone",
+     "caixa": [
+      0.4736,
+      0.3354,
+      0.0264,
+      0.0668
+     ],
+     "origem": "cis:botao_icone",
+     "ref": "u4",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k16",
+     "vira": "ícone recortado",
+     "nome": "ícone",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "icone",
+     "caixa": [
+      0.5354,
+      0.3354,
+      0.0292,
+      0.052
+     ],
+     "origem": "cis:botao_icone",
+     "ref": "u5",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k17",
+     "vira": "ícone recortado",
+     "nome": "ícone",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "icone",
+     "caixa": [
+      0.4403,
+      0.3354,
+      0.0306,
+      0.052
+     ],
+     "origem": "cis:botao_icone",
+     "ref": "u6",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k18",
+     "vira": "ícone recortado",
+     "nome": "ícone",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "icone",
+     "caixa": [
+      0.5014,
+      0.3354,
+      0.0312,
+      0.052
+     ],
+     "origem": "cis:botao_icone",
+     "ref": "u7",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k19",
+     "vira": "ícone recortado",
+     "nome": "ícone",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "icone",
+     "caixa": [
+      0.5694,
+      0.3354,
+      0.0292,
+      0.052
+     ],
+     "origem": "cis:botao_icone",
+     "ref": "u8",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k20",
+     "vira": "ícone recortado",
+     "nome": "ícone",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "botao",
+     "caixa": [
+      0.9619,
+      0.0928,
+      0.024,
+      0.0458
+     ],
+     "origem": "cis:botao",
+     "ref": "s1",
+     "texto": "♪",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k21",
+     "vira": "botão",
+     "nome": "botão",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "botao",
+     "caixa": [
+      0.0141,
+      0.9493,
+      0.0097,
+      0.026
+     ],
+     "origem": "cis:botao",
+     "ref": "s2",
+     "texto": "↩",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k22",
+     "vira": "botão",
+     "nome": "botão",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "texto",
+     "caixa": [
+      0.3573,
+      0.3224,
+      0.2853,
+      0.0767
+     ],
+     "origem": "cis:texto",
+     "ref": "s3",
+     "texto": "O CAÇADOR",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k23",
+     "vira": "texto editável",
+     "nome": "texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "botao",
+     "caixa": [
+      0.4604,
+      0.607,
+      0.0792,
+      0.0507
+     ],
+     "origem": "cis:botao",
+     "ref": "s4",
+     "texto": "Despertar",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k24",
+     "vira": "botão",
+     "nome": "botão",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "lista",
+     "caixa": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "origem": "cis:area",
+     "ref": "s5",
+     "texto": "menu",
+     "conf": 1.0,
+     "clicavel": false,
+     "id": "k25",
+     "vira": "lista de itens repetidos",
+     "nome": "lista",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "botao",
+     "caixa": [
+      0.4689,
+      0.8936,
+      0.0621,
+      0.099
+     ],
+     "origem": "cis:botao",
+     "ref": "s6",
+     "texto": "",
+     "conf": 1.0,
+     "clicavel": true,
+     "id": "k26",
+     "vira": "botão",
+     "nome": "botão",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "fundo",
+     "caixa": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "conf": 1.0,
+     "origem": "varredura:fundo",
+     "cor": [
+      10,
+      7,
+      13
+     ],
+     "id": "k27",
+     "vira": "cor/imagem de fundo da página",
+     "nome": "plano de fundo",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "bloco",
+     "caixa": [
+      0.3654,
+      0.4253,
+      0.2691,
+      0.0753
+     ],
+     "conf": 0.7,
+     "origem": "varredura:bloco",
+     "n_linhas": 3,
+     "id": "k28",
+     "vira": "parágrafo editável",
+     "nome": "bloco de texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "bloco",
+     "caixa": [
+      0.3782,
+      0.5306,
+      0.1618,
+      0.0526
+     ],
+     "conf": 0.7,
+     "origem": "varredura:bloco",
+     "n_linhas": 2,
+     "id": "k29",
+     "vira": "parágrafo editável",
+     "nome": "bloco de texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "bloco",
+     "caixa": [
+      0.4509,
+      0.5395,
+      0.0582,
+      0.0105
+     ],
+     "conf": 0.7,
+     "origem": "varredura:bloco",
+     "n_linhas": 2,
+     "id": "k30",
+     "vira": "parágrafo editável",
+     "nome": "bloco de texto",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": false
+    },
+    {
+     "classe": "lista",
+     "caixa": [
+      0.3632,
+      0.3354,
+      0.2354,
+      0.0668
+     ],
+     "conf": 0.6,
+     "origem": "varredura:lista",
+     "subtipo": "linha",
+     "n_itens": 7,
+     "id": "k31",
+     "vira": "lista de itens repetidos",
+     "nome": "lista",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    },
+    {
+     "classe": "botao",
+     "caixa": [
+      0.47,
+      0.6205,
+      0.06,
+      0.029
+     ],
+     "conf": 0.76,
+     "origem": "aprendido:clique",
+     "id": "k32",
+     "vira": "botão",
+     "nome": "botão",
+     "catalogo": "catalogo_v2_01dez",
+     "influi": true
+    }
+   ],
+   "padrao": {
+    "contagem": {
+     "cartao": 1,
+     "texto": 13,
+     "icone": 7,
+     "botao": 5,
+     "lista": 2,
+     "fundo": 1,
+     "bloco": 3
+    },
+    "menu_no_topo": false,
+    "heroi_com_imagem_de_fundo": false,
+    "grade_de_imagens": false,
+    "formulario": false,
+    "listas": 2,
+    "faixas": 0,
+    "resumo": "página simples"
+   },
+   "ligado_no_site": {
+    "classes": [
+     "botao",
+     "icone",
+     "lista"
+    ],
+    "postos": 0
+   }
+  },
+  "contagem": {
+   "info": 2,
+   "painel": 1,
+   "texto": 12,
+   "botao": 1,
+   "botao_icone": 7
+  },
+  "segundos": 11.3,
+  "site_importado": true,
+  "site_dinamico": {
+   "recursos": [
+    {
+     "nome": "backdrop-filter (vidro fosco)",
+     "tipo": "css",
+     "chrome": "76",
+     "firefox": "103",
+     "safari": "9 com -webkit- / 18",
+     "corrigido": "prefixo -webkit- acrescentado"
+    },
+    {
+     "nome": "inset (atalho de posição)",
+     "tipo": "css",
+     "chrome": "87",
+     "firefox": "66",
+     "safari": "14.1",
+     "corrigido": "expandido em top/right/bottom/left"
+    },
+    {
+     "nome": "unidades dvh/svh (altura real do celular)",
+     "tipo": "css",
+     "chrome": "108",
+     "firefox": "101",
+     "safari": "15.4",
+     "corrigido": "fallback em vh/vw antes"
+    },
+    {
+     "nome": "aspect-ratio",
+     "tipo": "css",
+     "chrome": "88",
+     "firefox": "89",
+     "safari": "15",
+     "corrigido": null
+    },
+    {
+     "nome": "conic-gradient()",
+     "tipo": "css",
+     "chrome": "69",
+     "firefox": "83",
+     "safari": "12.1",
+     "corrigido": null
+    }
+   ],
+   "dinamico": []
+  },
+  "tipo_site": {
+   "tipo": "site_comple",
+   "pontos": {
+    "site_comple": 3.1,
+    "site_compras": 3.1,
+    "cadastro_emao": 3.01,
+    "cadastro_e_mail": 3.01,
+    "cadastro_e_mail_z": 3.01,
+    "cadastro_e_mail_e": 3.01,
+    "cadastro_e_mail_e_desmos": 3.01,
+    "cadastro_e_mail_e_desmostrati": 3.01,
+    "cadastro_e_mail_e_desmostrativo_de_livro": 3.01,
+    "landing": 1.5,
+    "simples": 1.4,
+    "loja": 0.0,
+    "viagens": 0.0,
+    "restaurante": 0.0,
+    "institucional": 0.0,
+    "portfolio": 0.0,
+    "blog": 0.0,
+    "servico": 0.0,
+    "painel": 0.0,
+    "jogo": 0.0,
+    "arte": 0.0,
+    "imobiliaria": 0.0,
+    "educacao": 0.0,
+    "saude": 0.0,
+    "evento": 0.0,
+    "ong": 0.0,
+    "linkbio": 0.0,
+    "plataforma_video": 0.0,
+    "mensageiro": 0.0
+   },
+   "certeza": 0.0,
+   "certeza_baixa": true,
+   "nome": "site comple",
+   "tirados": [],
+   "clicaveis_novos": [],
+   "aplicados": [],
+   "conferencia": [],
+   "regra": "",
+   "receita": [],
+   "versao": "tipos_site 1.0 (27/11/2026)"
+  },
+  "realce_info": {
+   "medidas": {
+    "nitidez": 0.661,
+    "contraste": 0.2,
+    "cor": 0.571,
+    "ruido": 0.0,
+    "brilho": 0.049,
+    "resolucao": 0.36
+   },
+   "auto": {
+    "nitidez": 0.0,
+    "contraste": 3.0,
+    "cor": 0.0,
+    "vizinhos": 0
+   },
+   "autocorrecao_pct": 0.0,
+   "usado": {
+    "modo": "auto",
+    "autocorrecao": true,
+    "nitidez": 0.0,
+    "contraste": 3.0,
+    "cor": 0.0
+   }
+  }
+ },
+ "opcoes": {
+  "modo": "misto",
+  "base": "css",
+  "animacao": "css",
+  "entrada3d": true,
+  "fundo3d": false,
+  "extrair_fundo": true,
+  "texto_selecionavel": true,
+  "relampagos": false,
+  "titulo": "MYSITE — O Caçador",
+  "calibrar": false,
+  "avaliar": false,
+  "variantes": false,
+  "rebarba": false,
+  "_tem_nuvens": false
+ }
+}
