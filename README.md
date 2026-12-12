@@ -1,3 +1,7 @@
+# MYSITE V4.2 — segredos entre ambientes
+
+[Relatório da rodada](documentos/testes-v42/RELATORIO.md). Quatro relíquias ocultas com descobertas entre páginas; mantida a navegação livre e o progresso anterior.
+
 # MYSITE V4.1 — descobertas de alquimia
 
 [Relatório da rodada](documentos/testes-v41/RELATORIO.md). Seis fórmulas fictícias secretas, caderno de descobertas e proteção contra travamentos no retorno dos frascos. Mantidos os demais ambientes.
