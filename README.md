@@ -1,3 +1,7 @@
+# MYSITE V4.0 — alquimia, jardim e autômatos
+
+[Relatório da rodada](documentos/testes-v40/RELATORIO.md). Mantidas as páginas anteriores; a prévia portátil atualizada está no pacote local.
+
 # MYSITE V3.9 — catacumbas e folheamento
 
 [Relatório da rodada](documentos/testes-v39/RELATORIO.md). Mantidas as páginas e recursos anteriores. A prévia portátil atualizada está no pacote local.
