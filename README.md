@@ -1,3 +1,7 @@
+# MYSITE V5.0 — Ascensão do Caçador
+
+Novo modo principal de escalada procedural infinita, poder de disparo desbloqueável, inimigos com vida e chefe com três barras. O modo clássico de sobrevivência continua disponível na tela inicial do jogo. Vitória registrada na Biblioteca e ajuste de identidade dos espécimes do Jardim. [Histórico e validação](documentos/HISTORICO.md).
+
 # MYSITE V4.9 — Teatro dos impossíveis
 
 Três composições de recortes, seis variantes de criaturas e procissão ambiental. [Histórico e validação](documentos/HISTORICO.md). Demais ambientes preservados.
