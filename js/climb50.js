@@ -1,44 +1,44 @@
 /* MYSITE V5.1 — ascensão infinita, guardiões sucessivos e poderes. */
 function createClimb50(random=Math.random){
  const W=720,H=900,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+random()*(b-a),over=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
- const s={W,H,time:0,camera:0,altitude:0,level:0,score:0,kills:0,power:0,unlocked:false,status:'playing',platforms:[],enemies:[],shots:[],threats:[],bonuses:[],boss:null,events:[],nextSpawn:4,nextId:0,lastPlatform:0,empty:0,shotWait:0,jumpHeld:false,jumpBuffer:0,defeated:0,nextBoss:420,bossRest:0,serial:0};
+ const s={W,H,time:0,camera:0,altitude:0,level:0,score:0,kills:0,power:0,unlocked:false,status:'playing',platforms:[],enemies:[],shots:[],threats:[],bonuses:[],boss:null,events:[],nextSpawn:4,nextId:0,lastPlatform:0,empty:0,shotWait:0,jumpHeld:false,jumpBuffer:0,defeated:0,nextBoss:420,bossRest:0,serial:0,realm:0,lifeGap:0,coyote:0};
  const p=s.p={x:346,y:772,w:28,h:38,vx:0,vy:0,hp:5,maxHp:5,facing:1,ground:false,inv:0};
  const emit=(name)=>{s.events.push(name);if(s.events.length>40)s.events.shift()};
  function generate(){
   while(s.platforms[s.platforms.length-1].y>s.camera-200){
-   const prev=s.platforms[s.platforms.length-1],i=++s.nextId,w=140+(i%3)*18;
+   const prev=s.platforms[s.platforms.length-1],i=++s.nextId,w=152+(i%3)*18;
    const x=clamp(prev.x+prev.w/2-w/2+rnd(-122,122),22,W-w-22);
-   const b={id:i,x,y:prev.y-rnd(83,108),w,h:20,style48:i%4,spike:false,baseX:x,motion:i>4&&i%5===0?'slide':i>4&&i%7===0?'sway':'still',amplitude:i%5===0?18:12};s.platforms.push(b);
-   if(i>2&&(random()<.29||s.empty>=4)){s.empty=0;s.bonuses.push({x:x+w/2-10,y:b.y-25,w:20,h:22,kind:random()<.44?'life':'power',platform:i});}else s.empty++;
+   const b={id:i,x,y:prev.y-rnd(78,105),w,h:20,style48:i%4,spike:false,baseX:x,motion:i>4&&i%5===0?'slide':i>4&&i%7===0?'sway':'still',amplitude:i%5===0?18:12};s.platforms.push(b);
+   if(i>2&&(random()<.35||s.empty>=3||s.lifeGap>=8)){s.empty=0;const kind=s.lifeGap>=8||random()<.48?'life':'power';s.bonuses.push({x:x+w/2-10,y:b.y-25,w:20,h:22,kind,platform:i});s.lifeGap=kind==='life'?0:s.lifeGap+1;}else{s.empty++;s.lifeGap++;}
   }
  }
  s.platforms.push({id:0,x:0,y:810,w:W,h:35,style48:-1,spike:false});generate();
  function tier51(){return s.power>=10?3:s.power>=5?2:1}
  function difficulty(){return 1+Math.floor(s.altitude/550)+s.defeated*9+(s.boss?.phase||0)*3}
- function damagePlayer(){if(p.inv>0||s.status!=='playing')return;p.hp=Math.max(0,p.hp-1);p.inv=1.65;emit('hurt');if(!p.hp){s.status='lost';emit('lost')}}
+ function damagePlayer(){if(p.inv>0||s.status!=='playing')return;p.hp=Math.max(0,p.hp-1);p.inv=1.85;emit('hurt');if(!p.hp){s.status='lost';emit('lost')}}
  function collect(b){if(b.kind==='life'){p.hp=Math.min(p.maxHp,p.hp+1);emit('life')}else{const old=tier51();s.power=Math.min(30,s.power+1);emit('power');if(tier51()>old)emit('evolve')}s.score+=50;}
  const archetypes51=[['A Máscara do Véu',172,126,0],['O Relógio Sem Rosto',148,158,1],['A Flor de Ossos',198,142,2],['O Corvo de Trapos',212,112,3],['A Marionete Vazia',138,184,4],['A Catedral Ambulante',185,165,5],['A Viúva de Vitral',204,148,6],['O Leviatã de Névoa',240,112,7],['O Cálice Invertido',155,177,8],['A Serpente do Eclipse',218,135,9]];
- function createBoss(){const n=s.defeated,entry=archetypes51[n%archetypes51.length],generation=Math.floor(n/archetypes51.length)+1,hp=160+Math.min(240,n*22),morph=Math.imul(n+1,2654435761)>>>0,form={crest:morph%5,limbs:3+(morph>>>4)%5,eyeCount:1+(morph>>>9)%4,palette:(morph>>>15)%5,sigil:(morph>>>21)%7},titles=['do Abismo','da Lua Partida','das Cinzas','do Silêncio','do Espelho Negro','da Noite Sem Fim','do Osso Frio'],w=entry[1]+(generation>1?(form.limbs-5)*7:0),h=entry[2]+(generation>1?form.crest*5:0);s.boss={x:W/2-w/2,y:s.camera+95,w,h,name:entry[0]+(generation>1?' '+titles[(generation+form.sigil)%titles.length]+' · '+generation:''),kind:entry[3],phase:0,hp,maxHp:hp,attack:3,flash:0,age:0,pattern:0,variant:n,form,ritual:(Math.floor(n/archetypes51.length)+form.sigil)%10};emit('boss')}
- function hurtBoss(d){const b=s.boss;if(!b||s.status!=='playing'||b.flash>0)return;b.hp=Math.max(0,b.hp-d);b.flash=.12;emit('bossHit');if(!b.hp){if(b.phase===2){s.defeated++;s.score+=5000;s.boss=null;s.threats=[];s.nextBoss=s.altitude+240;s.bossRest=5;p.hp=Math.min(p.maxHp,p.hp+1);const oldTier=tier51();s.power=Math.min(30,s.power+1);p.inv=Math.max(p.inv,2);emit('victory');if(tier51()>oldTier)emit('evolve')}else{b.phase++;b.hp=b.maxHp;b.attack=1.7;b.flash=.85;b.pattern=0;s.score+=1000;emit('phase')}}}
- function shoot(up){if(!s.unlocked||s.shotWait>0||s.status!=='playing')return false;const tier=tier51();s.shotWait=[.28,.26,.23][tier-1];const vertical=up&&!p.ground,angle=vertical?-Math.PI/2:p.facing<0?Math.PI:0;for(const spread of tier===1?[0]:tier===2?[0,.16*p.facing]:[0,-.19,.19]){const a=angle+spread,side=spread!==0,sz=side?10:12+(tier-1)*3;s.shots.push({x:p.x+p.w/2-sz/2,y:p.y+p.h/2-sz/2,w:sz,h:sz,vx:Math.cos(a)*(vertical?830:760),vy:Math.sin(a)*(vertical?830:760),ttl:1.6,damage:Math.max(1,Math.round((8+s.power*2)*(side?.38:1))),tier,side});}emit('shot');return true}
+ function createBoss(){const n=s.defeated,entry=archetypes51[n%archetypes51.length],generation=Math.floor(n/archetypes51.length)+1,hp=128+Math.min(272,n*20),morph=Math.imul(n+1,2654435761)>>>0,form={crest:morph%5,limbs:3+(morph>>>4)%5,eyeCount:1+(morph>>>9)%4,palette:(morph>>>15)%5,sigil:(morph>>>21)%7},titles=['do Abismo','da Lua Partida','das Cinzas','do Silêncio','do Espelho Negro','da Noite Sem Fim','do Osso Frio'],w=entry[1]+(generation>1?(form.limbs-5)*7:0),h=entry[2]+(generation>1?form.crest*5:0);s.boss={x:W/2-w/2,y:s.camera+95,w,h,name:entry[0]+(generation>1?' '+titles[(generation+form.sigil)%titles.length]+' · '+generation:''),kind:entry[3],phase:0,hp,maxHp:hp,attack:3,flash:0,age:0,pattern:0,variant:n,form,ritual:(Math.floor(n/archetypes51.length)+form.sigil)%10};emit('boss')}
+ function hurtBoss(d){const b=s.boss;if(!b||s.status!=='playing'||b.flash>0)return;b.hp=Math.max(0,b.hp-d);b.flash=.12;emit('bossHit');if(!b.hp){if(b.phase===2){s.defeated++;s.score+=5000;s.boss=null;s.threats=[];s.nextBoss=s.altitude+240;s.bossRest=6;s.nextSpawn=Math.max(s.nextSpawn,3);p.hp=Math.min(p.maxHp,p.hp+1);const oldTier=tier51();s.power=Math.min(30,s.power+1);p.inv=Math.max(p.inv,2);emit('victory');if(tier51()>oldTier)emit('evolve')}else{b.phase++;b.hp=b.maxHp;b.attack=2.1;b.flash=.85;b.pattern=0;s.threats=[];p.inv=Math.max(p.inv,.85);s.score+=1000;emit('phase')}}}
+ function shoot(up,explicitUp=false){if(!s.unlocked||s.shotWait>0||s.status!=='playing')return false;const tier=tier51();s.shotWait=[.28,.26,.23][tier-1];const vertical=up&&(!p.ground||explicitUp),b=s.boss,baseAngle=vertical?-Math.PI/2:p.facing<0?Math.PI:0;let angle=baseAngle;if(vertical&&b){const a=Math.atan2(b.y+b.h/2-p.y-p.h/2,b.x+b.w/2-p.x-p.w/2);const diff=Math.atan2(Math.sin(a-baseAngle),Math.cos(a-baseAngle));angle+=clamp(diff,-.19,.19);}for(const spread of tier===1?[0]:tier===2?[0,.16*p.facing]:[0,-.19,.19]){const a=angle+spread,side=spread!==0,sz=side?10:12+(tier-1)*3;s.shots.push({x:p.x+p.w/2-sz/2,y:p.y+p.h/2-sz/2,w:sz,h:sz,vx:Math.cos(a)*(vertical?830:760),vy:Math.sin(a)*(vertical?830:760),ttl:1.6,damage:Math.max(1,Math.round((8+s.power*2)*(side?.38:1))),tier,side});}emit('shot');return true}
  function spawnEnemy(){const k=Math.floor(random()*3),side=random()<.5?-1:1,maxHp=14+Math.min(30,difficulty()*3)+k*4; s.enemies.push({x:side<0?-48:W+5,y:clamp(p.y+rnd(-185,75),s.camera+250,s.camera+H-60),w:44+k*5,h:38,kind:k,variant49:Math.floor(random()*2),side,age:0,hp:maxHp,maxHp,delay:.85,dir:side<0?1:-1});}
  function step(dt,input={}){
   if(s.status!=='playing')return;dt=clamp(dt,0,1/30);s.time+=dt;s.events.length=0;p.inv=Math.max(0,p.inv-dt);s.shotWait=Math.max(0,s.shotWait-dt);
   for(const b of s.platforms){if(!b.motion||b.motion==='still')continue;const old=b.x;b.x=clamp(b.baseX+Math.sin(s.time*(b.motion==='slide'?1.15:.68)+b.id)*b.amplitude,14,W-b.w-14);const dx=b.x-old;if(p.ground&&s.lastPlatform===b.id)p.x=clamp(p.x+dx,0,W-p.w);for(const item of s.bonuses)if(item.platform===b.id)item.x+=dx;}
   const dir=Number(!!input.right)-Number(!!input.left);if(dir)p.facing=dir;p.vx=dir*300;
-  s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);if(input.jump&&!s.jumpHeld)s.jumpBuffer=.12;if(s.jumpBuffer>0&&p.ground){p.vy=-715;p.ground=false;s.jumpBuffer=0;emit('jump')}s.jumpHeld=!!input.jump;
-  if(input.fire)shoot(!!input.up||!!input.jump);
+  s.coyote=p.ground?.085:Math.max(0,s.coyote-dt);s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);if(input.jump&&!s.jumpHeld)s.jumpBuffer=.12;if(s.jumpBuffer>0&&(p.ground||s.coyote>0)){p.vy=-715;p.ground=false;s.coyote=0;s.jumpBuffer=0;emit('jump')}s.jumpHeld=!!input.jump;
+  if(input.fire)shoot(!!input.up||!!input.jump,!!input.aimUp);
   const oldY=p.y;p.x=clamp(p.x+p.vx*dt,0,W-p.w);p.vy+=1450*dt;p.y+=p.vy*dt;p.ground=false;
   if(p.vy>=0){let landing=null;for(const b of s.platforms){if(oldY+p.h<=b.y+.5&&p.y+p.h>=b.y&&p.x+p.w>b.x&&p.x<b.x+b.w&&(!landing||b.y<landing.y))landing=b}if(landing){p.y=landing.y-p.h;p.vy=0;p.ground=true;s.lastPlatform=landing.id}}
-  s.altitude=Math.max(s.altitude,772-p.y);s.level=difficulty();s.camera=Math.min(s.camera,p.y-H*.62);generate();
+  s.altitude=Math.max(s.altitude,772-p.y);const realm=Math.floor(s.altitude/850);if(realm!==s.realm){s.realm=realm;emit('realm')}s.level=difficulty();s.camera=Math.min(s.camera,p.y-H*.62);generate();
   s.platforms=s.platforms.filter(b=>b.y<s.camera+H+550||b.id===s.lastPlatform);
   if(p.y>s.camera+H+100){damagePlayer();if(s.status!=='playing')return;const b=s.platforms.filter(b=>b.y>=s.camera+H*.48&&b.y<s.camera+H*.86).sort((a,b)=>b.y-a.y)[0]||s.platforms.find(b=>b.id===s.lastPlatform);if(b){p.x=clamp(b.x+b.w/2-p.w/2,0,W-p.w);p.y=b.y-p.h;p.vy=0;p.ground=true;s.lastPlatform=b.id;}}
   if(!s.unlocked&&s.altitude>=260){s.unlocked=true;s.power=Math.max(1,s.power);emit('unlock')}
   s.bossRest=Math.max(0,s.bossRest-dt);if(!s.boss&&s.altitude>=s.nextBoss&&s.bossRest<=0)createBoss();
   if(s.boss){const b=s.boss;b.age+=dt;b.flash=Math.max(0,b.flash-dt);const motion=b.kind%5,clock=b.age*(.55+b.phase*.17),range=Math.min(195,100+b.phase*45),wave=motion===1?Math.sin(clock)*.75+Math.sin(clock*2)*.25:motion===2?Math.sin(clock*.72):motion===3?Math.sin(clock)*Math.cos(clock*.32):motion===4?Math.sin(clock*1.35):Math.sin(clock);b.x=clamp(W/2-b.w/2+wave*range,18,W-b.w-18);b.y=s.camera+90+Math.sin(b.age*(motion===2?.65:1.3))*(motion===3?34:14);
-   b.attack-=dt;if(b.attack<=0){b.attack=[3.8,2.9,2.15][b.phase];const pattern=b.pattern++;const add=(x,y,vx,vy,kind,delay)=>s.threats.push({x,y,w:18,h:18,vx,vy,kind,ttl:5,delay});
+   b.attack-=dt;if(b.attack<=0){b.attack=[4.1,3.15,2.45][b.phase];const pattern=b.pattern++;const add=(x,y,vx,vy,kind,delay)=>s.threats.push({x,y,w:18,h:18,vx,vy,kind,ttl:5,delay});
    const cx=b.x+b.w/2-9,cy=b.y+b.h-5,px=p.x+p.w/2,py=p.y+p.h/2;
-   const mode=pattern===0?b.kind:(pattern%4===3?b.ritual:b.kind),speed=155+b.phase*35,aim=Math.atan2(py-cy,px-cx);
+   const mode=pattern===0?b.kind:(pattern%4===3?b.ritual:b.kind),speed=145+b.phase*32,aim=Math.atan2(py-cy,px-cx);
    if(mode===0){const n=2+b.phase;for(let i=0;i<n;i++){const angle=aim+(i-(n-1)/2)*.28;add(cx,cy,Math.cos(angle)*speed,Math.sin(angle)*speed,'eye',.85)}emit('warning')}
    else if(mode===1){const n=4+b.phase;for(let i=0;i<n;i++){const angle=Math.PI*(.10+.80*i/(n-1));add(cx,cy,Math.cos(angle)*speed,Math.sin(angle)*speed,'gear',.95+i*.06)}emit('warning')}
    else if(mode===2){const center=clamp(px,90,W-90);for(let i=-1-b.phase;i<=1+b.phase;i++)add(clamp(center+i*55,12,W-24),s.camera+24,0,180+b.phase*30,'rain',1.05);emit('rain')}
@@ -51,8 +51,8 @@ function createClimb50(random=Math.random){
    else{const n=4+b.phase;for(let i=0;i<n;i++){const x=clamp(px+(i-(n-1)/2)*90,15,W-33);add(x,s.camera+22,Math.sin(i*2.2)*55,190+b.phase*25,'eclipse',1.15+i*.16)}emit('rain')}
    }}
 
-  s.nextSpawn-=dt;if(s.nextSpawn<=0){if(s.enemies.length<10)spawnEnemy();s.nextSpawn=Math.max(.85,3.6/(1+(difficulty()-1)*.19))+rnd(.15,.65)}
-  for(const b of s.enemies){b.age+=dt;if(b.age<b.delay)continue;const speed=Math.min(230,105+difficulty()*9),dx=p.x-b.x,dy=p.y-b.y;if(b.kind===1){b.x+=b.dir*speed*.86*dt;}else{const d=Math.max(1,Math.hypot(dx,dy));b.x+=dx/d*speed*dt;b.y+=(dy/d*speed+(b.kind===2?Math.sin(b.age*7)*55:0))*dt;}if(over(p,b))damagePlayer();}
+  s.nextSpawn-=dt;if(s.nextSpawn<=0){const limit=s.boss?Math.min(5,2+Math.floor(s.defeated/3)):Math.min(10,4+Math.floor(s.defeated/2));if(s.enemies.length<limit&&s.bossRest<=0)spawnEnemy();s.nextSpawn=(s.boss?Math.max(2.2,4.4-s.defeated*.09):Math.max(1.15,3.8/(1+(difficulty()-1)*.12)))+rnd(.15,.65)}
+  for(const b of s.enemies){b.age+=dt;if(b.age<b.delay)continue;const speed=Math.min(230,92+difficulty()*7),dx=p.x-b.x,dy=p.y-b.y;if(b.kind===1){b.x+=b.dir*speed*.86*dt;}else{const d=Math.max(1,Math.hypot(dx,dy));b.x+=dx/d*speed*dt;b.y+=(dy/d*speed+(b.kind===2?Math.sin(b.age*7)*55:0))*dt;}if(over(p,b))damagePlayer();}
   for(const q of s.threats){q.ttl-=dt;if(q.delay>0){q.delay-=dt;continue}q.x+=q.vx*dt;q.y+=q.vy*dt;if(over(p,q)){damagePlayer();q.ttl=0}}
   if(s.status!=='playing')return;
   for(const q of s.shots){q.ttl-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.ttl<=0)continue;const b=s.enemies.find(b=>b.hp>0&&b.age>=b.delay&&over(q,b));if(b){b.hp-=q.damage;q.ttl=0;if(b.hp<=0){s.kills++;s.score+=100;emit('kill');if(random()<.08)s.bonuses.push({x:clamp(b.x,0,W-20),y:b.y,w:20,h:22,kind:random()<.5?'life':'power',ttl:9});}continue}if(s.boss&&over(q,s.boss)){hurtBoss(q.damage);q.ttl=0}}

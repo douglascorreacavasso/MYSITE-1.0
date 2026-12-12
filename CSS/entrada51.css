@@ -5,3 +5,5 @@
 /* V5.4 — slow radial illumination, behind the entry controls. */
 #entry51:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#b68dc61c,transparent 54%);opacity:.7}
 @media(prefers-reduced-motion:no-preference){.awakening51 #entry51:before{animation:entry-light54 .62s ease-out both}@keyframes entry-light54{0%{opacity:.2}45%{opacity:1}100%{opacity:.2}}}
+
+#start51:active{background:linear-gradient(135deg,#785579,#24152f);box-shadow:0 0 26px #cba2dd66}

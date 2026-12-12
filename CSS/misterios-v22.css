@@ -171,3 +171,8 @@ body[data-room=grimorio] #scene,body[data-room=alquimia] #scene{--room-light54:#
 body[data-room] #scene:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 14%,var(--room-light54),transparent 66%),linear-gradient(0deg,#08050b66,transparent 42%);opacity:.8}
 @media(prefers-reduced-motion:no-preference) and (pointer:fine){body[data-room] #scene:after{animation:room-light54 12s ease-in-out infinite alternate}@keyframes room-light54{from{opacity:.45}to{opacity:.95}}}
 @media(pointer:coarse){body[data-room] .dust i{box-shadow:0 0 4px #f9a36b}body[data-room] .back{filter:blur(12px) brightness(.53)}}
+
+/* V5.5: background-only room apparitions, no hit targets or modal. */
+.ambient-echo55{position:absolute;z-index:-1;left:var(--echo-x);top:30%;font:normal clamp(18px,4vmin,40px) Georgia;color:#d8b99a;opacity:0;pointer-events:none;animation:echo55 4s ease-in-out both;text-shadow:0 0 12px currentColor}
+@keyframes echo55{0%,100%{opacity:0;transform:translateY(10px)}45%{opacity:.36;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.ambient-echo55{display:none}}
