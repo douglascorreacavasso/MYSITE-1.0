@@ -1,3 +1,7 @@
+# MYSITE V4.9 — Teatro dos impossíveis
+
+Três composições de recortes, seis variantes de criaturas e procissão ambiental. [Histórico e validação](documentos/HISTORICO.md). Demais ambientes preservados.
+
 # MYSITE V4.8 — recortes e relíquias errantes
 
 [Relatório da rodada](documentos/testes-v48/RELATORIO.md). Novos acabamentos do jogo e da estufa, com relíquia temporária. Demais ambientes preservados.
