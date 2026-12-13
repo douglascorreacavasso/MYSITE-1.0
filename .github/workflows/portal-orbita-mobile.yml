@@ -1,0 +1,31 @@
+name: MySite - portal triangular desktop e mobile
+on:
+  push:
+    branches: [master]
+    paths:
+      - js/portal.js
+      - CSS/portal.css
+      - CSS/entrada51.css
+      - tests/test_portal_orbita_mobile.py
+      - .github/workflows/portal-orbita-mobile.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: node --check js/portal.js
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/test_portal_orbita_mobile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prints-reais-portal-mobile-desktop
+          path: capturas-portal/
