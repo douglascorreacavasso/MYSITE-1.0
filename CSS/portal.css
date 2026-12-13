@@ -10,35 +10,17 @@
 
 .portal-link .portal-label{white-space:pre-line;max-width:10vmin;font-size:clamp(8px,1.25vmin,11px);padding:2px 3px}@media(max-width:600px){.portal-link .portal-label{font-size:clamp(6.5px,1.95vmin,9px);max-width:12vmin;padding:1px 2px}}
 
-/* Legacy page-group controls (hidden in the unified orbit). */
-.portal-link[hidden],.portal-pages51[hidden]{display:none!important}.portal-pages51{position:absolute;z-index:4;left:50%;top:calc(50% + 45vmin);transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;pointer-events:auto;color:#f2d7ae;text-shadow:0 2px 4px #000}.portal-pages51 button{width:44px;height:44px;border:0;background:linear-gradient(135deg,#ae875e,#5c3d76);padding:0;cursor:pointer}.portal-pages51 .prev51{clip-path:polygon(10% 50%,90% 6%,90% 94%)}.portal-pages51 .next51{clip-path:polygon(90% 50%,10% 6%,10% 94%)}.portal-pages51 button:focus-visible{background:#e9cc9d}.portal-pages51 span{font-size:13px;min-width:44px;text-align:center}@media(max-width:600px),(max-height:480px){.portal-link .portal-label{font-size:clamp(9px,2.5vmin,13px);max-width:20vmin;line-height:1.05}body.climb50 #magic-portal:not(.open) #eye-toggle{top:calc(100% - 115px)}#magic-portal.open #eye-toggle{width:24vmin;height:22vmin}}@media(max-height:480px) and (orientation:landscape){.portal-pages51{left:calc(50% + 47vmin);top:50%;transform:translateY(-50%);flex-direction:column}}
-
-/* V5.19: full dual orbit on every screen; no pagination or card grid. */
-#magic-portal.orbit-compact518.open #eye-toggle{
- left:50%;top:50%;
- width:min(180px,calc(var(--orbit-scale518, 100vmin)*.22));
- height:min(165px,calc(var(--orbit-scale518, 100vmin)*.202));
- min-width:48px;min-height:44px;
-}
-#magic-portal.orbit-compact518.open #portal-links:not([hidden]){position:absolute;inset:0;display:block;overflow:visible;pointer-events:none}
-#magic-portal.orbit-compact518 .portal-link{position:absolute;inset:0;border:0;border-radius:0;background:none;padding:0;display:block;touch-action:manipulation}
-#magic-portal.orbit-compact518 .portal-plane{inset:0;background-size:cover;background-position:center;clip-path:none;opacity:1}
-#magic-portal.orbit-compact518 .portal-label{position:absolute;transform:translate(-50%,-50%);max-width:calc(var(--orbit-scale518,100vmin)*.12);font-size:clamp(6px,1.95vmin,12px);line-height:1.05;overflow-wrap:normal;white-space:pre-line;padding:1px 2px;text-align:center}
-#magic-portal.orbit-compact518 #portal-outline{display:block}
-#magic-portal.orbit-compact518 .portal-link:active .portal-plane{filter:brightness(1.3)}
-#magic-portal.orbit-compact518 .portal-link:focus-visible .portal-label{outline:2px solid #ffe1a2}
-#magic-portal.orbit-compact518 .portal-pages51{left:50%;top:auto;bottom:max(10px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);flex-direction:row;gap:12px}
-#magic-portal.orbit-compact518 .portal-pages51 button{min-width:44px;min-height:44px;touch-action:manipulation}
-#magic-portal.orbit-compact518 .portal-pages51 button:focus-visible{background:#f4d9aa}
-@media(min-aspect-ratio:5/4){
- #magic-portal.orbit-compact518 .portal-pages51{left:auto;right:max(8px,env(safe-area-inset-right,0px));top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:6px}
-}
-@media(min-width:1600px) and (min-height:800px){#magic-portal:not(.orbit-compact518) .portal-label{font-size:clamp(12px,1.4vmin,17px);max-width:13vmin}}
-@media(any-pointer:coarse){#magic-portal .portal-link{-webkit-tap-highlight-color:transparent}#magic-portal:not(.open) #eye-toggle{min-width:48px;min-height:48px}}
+/* V5.20 — same proportional orbit and presentation for every device. */
+#magic-portal.open #eye-toggle{left:50%;top:50%;width:calc(var(--orbit-scale518,100vmin)*.2);height:calc(var(--orbit-scale518,100vmin)*.18333333)}
+#magic-portal.open #portal-links:not([hidden]){position:absolute;inset:0;display:block;overflow:visible;pointer-events:none}
+#magic-portal .portal-link[hidden],#magic-portal .portal-pages51{display:none!important}
+#magic-portal .portal-link{position:absolute;inset:0;border:0;border-radius:0;background:none;padding:0;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#magic-portal .portal-plane{inset:0;background-size:cover;background-position:center;clip-path:none;opacity:1}
+#magic-portal .portal-label{position:absolute;transform:translate(-50%,-50%);max-width:calc(var(--orbit-scale518,100vmin)*.12);font-size:calc(var(--orbit-scale518,100vmin)*.01333333);line-height:1.08;overflow-wrap:normal;white-space:pre-line;padding:.2em .3em;text-align:center}
+#magic-portal #portal-outline{display:block}
+#magic-portal #portal-outline polygon{stroke-width:1.3}
+#magic-portal .portal-link:active .portal-plane{filter:brightness(1.3)}
+#magic-portal .portal-link:focus-visible .portal-label{outline:2px solid #ffe1a2}
+body.climb50 #magic-portal:not(.open) #eye-toggle{top:calc(100% - 115px)}
 html.cis-motion-off #magic-portal .portal-link{animation:none!important}
 @media(prefers-reduced-motion:reduce){#magic-portal .portal-veil{transition:none}}
-
-/* Keep the full set of windows visible and the captions proportionate. */
-#magic-portal .portal-pages51{display:none!important}
-#magic-portal.orbit-compact518 .portal-label{box-shadow:0 1px 4px #0008;letter-spacing:-.15px}
-#magic-portal.orbit-compact518 #portal-outline polygon{stroke-width:1.2}
