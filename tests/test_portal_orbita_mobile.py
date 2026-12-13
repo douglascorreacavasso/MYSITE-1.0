@@ -53,6 +53,7 @@ def main():
     server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f"http://127.0.0.1:{server.server_port}/"
+    url=os.environ.get("PORTAL_BASE_URL",url).rstrip("/")+"/"
     try:
         with sync_playwright() as pw:
             engine=os.environ.get("PORTAL_ENGINE","chromium")
@@ -71,8 +72,9 @@ def main():
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.route("**/*",lambda r:r.continue_() if r.request.url.startswith((url,"data:","blob:")) else r.abort())
-                page.goto(url+"portal-v520.html",wait_until="domcontentloaded")
+                page.goto(url+"portal-v520.html",wait_until="domcontentloaded",timeout=30000)
                 assert page.locator('meta[name="mysite-version"]').get_attribute("content")=="5.20"
+                assert page.locator('script[src="js/portal-v520.js"]').count()==1
                 page.evaluate("""()=>{localStorage.setItem('mysite-portal-sound51','off');localStorage.setItem('mysite-haptic51','off')}""")
                 page.locator("#start51").click()
                 page.wait_for_selector("#magic-portal.open")
