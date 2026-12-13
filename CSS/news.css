@@ -37,3 +37,20 @@ main{max-width:none;width:100%;padding:0 0 110px;margin:0}#cloud{position:relati
 
 /* 2.4 — legibilidade sem transformar a nuvem em cabeçalho ou grade. */
 .news-card h2{text-shadow:0 1px 2px #0009}.news-card:hover{animation-play-state:running}.paused .news-card:hover{animation-play-state:paused} #reader article{padding-bottom:2rem} @media(prefers-reduced-motion:reduce){.news-card:hover{animation-play-state:paused}}
+
+
+/* V5.14: controls remain discoverable on touch and keyboard. */
+.news-settings514{position:fixed;z-index:8998;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));width:max-content;max-width:calc(100% - 16px);font:14px/1.4 system-ui}
+.news-settings514 summary{list-style:none;cursor:pointer;margin-left:auto;width:max-content;max-width:100%;display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #a08bb8;border-radius:9px;background:#171226ed;color:#f5eafa;box-shadow:0 3px 12px #0007;touch-action:manipulation}
+.news-settings514 summary::-webkit-details-marker{display:none}
+.news-settings514 .quiet-controls,.news-settings514 .quiet-controls:focus-within,.news-settings514 .quiet-controls:not(:focus-within){position:static;width:min(340px,calc(100vw - 16px));height:auto;overflow:auto;clip-path:none;white-space:normal;padding:12px;margin-top:6px;background:#141224f5;border:1px solid #a08bb8;border-radius:10px;max-height:65dvh;box-shadow:0 6px 24px #0009}
+.news-settings514:not([open]) .quiet-controls{display:none}
+.news-settings514 .filters{display:flex;flex-wrap:wrap;gap:6px}
+.news-settings514 button{min-height:44px;white-space:normal;touch-action:manipulation}
+body.mystic-wind .news-settings514,body.reader-lock .news-settings514{visibility:hidden}
+body.paused .news-band{height:auto!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:10px}
+body.paused .news-band .news-card{position:relative;transform:none!important;width:100%;min-height:100px;max-width:none}
+body.paused .news-band .news-card h2{font-size:clamp(16px,2.4vw,21px);display:block;overflow:visible}
+#reader .reading-toolbar{padding-top:max(12px,env(safe-area-inset-top,0px));flex-wrap:wrap}
+#reader .reading-toolbar button{min-height:44px;touch-action:manipulation}
+#reader article{overflow-wrap:anywhere;padding-bottom:max(30px,env(safe-area-inset-bottom,0px))}
