@@ -1,0 +1,83 @@
+name: Homologacao MySite V5.21
+on:
+  push:
+    branches: [homologacao-v521]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: homologacao-v521
+  cancel-in-progress: true
+jobs:
+  acervo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 server.py --self-test
+      - run: python3 tests/test_acervo_v521.py
+      - name: Coleta real sem publicar dados de teste
+        run: |
+          python3 server.py --collect-once
+          python3 - <<'PY'
+          import json,collections,server
+          d=json.load(open('data/news-live.json'))
+          counts=collections.Counter(a['source'] for a in d['items'])
+          assert len(counts)>=3 and all(server.eligible(a) for a in d['items'])
+          assert sum(x['full']>0 for x in d['sources'])>=3, 'coleta atual sem diversidade suficiente'
+          print('ACERVO_REAL',len(d['items']),dict(counts),'tentativas',d['attempted'],'rejeitados',d['rejected'])
+          print('FONTES_ATIVAS',[(x['source'],x['full']) for x in d['sources']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acervo-real-v521
+          path: data/news-live.json
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: node --check js/portal.js && node --check js/portal-v520.js && node --check js/cis-enhancements.js && node --check sw.js
+      - run: node tests/test_climb_v516.cjs
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python tests/test_portal_orbita_mobile.py
+        env:
+          PORTAL_ENGINE: ${{ matrix.engine }}
+      - run: python tests/test_ambientes_v521.py
+        if: matrix.engine == 'chromium'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portal-v521-${{ matrix.engine }}
+          path: capturas-portal/
+  incorporar-acervo:
+    needs: [acervo, portal]
+    if: github.ref == 'refs/heads/homologacao-v521'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: homologacao-v521
+      - name: Verificar revisão homologada
+        run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: acervo-real-v521
+          path: data
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/news-live.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'V5.21: integra acervo integral validado na homologação'
+          git push origin HEAD:homologacao-v521

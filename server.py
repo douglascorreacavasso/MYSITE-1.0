@@ -135,6 +135,7 @@ def fetch_full(a,source):
    raw=f.read(3_000_001)
    if len(raw)>3_000_000:return a
    result=(full_agencia if ab else full_gov)(raw.decode(f.headers.get_content_charset() or 'utf-8',errors='strict'),source,a['url'])
+  if result and source.get('slug_articles') and not a.get('date') and not re.fullmatch(r'\d{4}-\d{2}-\d{2}',result.get('articleDate','')) and not re.search(r'/20\d{2}/',a['url']):return a
   if result and complete_body(result['fullText'],a.get('summary','')):
    a.update(result)
    if not a.get('date') and re.fullmatch(r'\d{4}-\d{2}-\d{2}',result.get('articleDate','')):a['date']=result['articleDate']
@@ -163,7 +164,9 @@ class Listing(HTMLParser):
   if t!='a' or not self.href:return
   url=canonical(self.href);title=' '.join(''.join(self.parts).split());self.href=''
   prefix=self.source['full_prefix']
-  if url.startswith(prefix) and re.search(r'/20\d{2}/',url) and len(title)>=25 and len(title)<=400 and not url.endswith(('.pdf','.jpg','.png','.zip')) and '@@' not in url:
+  slug=urllib.parse.urlsplit(url).path.rstrip('/').split('/')[-1]
+  article_path=bool(re.search(r'/20\d{2}/',url)) or bool(self.source.get('slug_articles') and len(slug)>=24 and slug.count('-')>=3)
+  if url.startswith(prefix) and article_path and len(title)>=25 and len(title)<=400 and not url.endswith(('.pdf','.jpg','.png','.zip')) and '@@' not in url:
    self.results.append(dict(category=self.source['category'],source=self.source['source'],date='',title=title,summary='',url=url))
 
 def request_bytes(url,accept,limit=3_000_000):
@@ -176,11 +179,11 @@ def request_bytes(url,accept,limit=3_000_000):
 def discover(s):
  candidates=[]
  try:candidates=parse(request_bytes(s['feed'],'application/rss+xml, application/atom+xml, application/xml, text/xml',2_000_000),s)
- except Exception:pass
+ except Exception as exc:print('RSS',s['source'],type(exc).__name__,str(exc)[:160],flush=True)
  if s.get('list') and len(candidates)<16:
   try:
    p=Listing(s);p.feed(request_bytes(s['list'],'text/html').decode('utf-8',errors='strict'));candidates+=p.results
-  except Exception:pass
+  except Exception as exc:print('LISTA',s['source'],type(exc).__name__,str(exc)[:160],flush=True)
  return list({a['url']:a for a in reversed(candidates)}.values())[::-1][:40]
 
 def collect(s,previous=None):
@@ -203,11 +206,23 @@ def merge_news(items):
   by_url[item['url']]=item;titles.add(key)
  # Balance categories and retain a bounded collection.
  groups={}
- for item in by_url.values():groups.setdefault(item['category'],[]).append(item)
+ for item in by_url.values():
+  groups.setdefault(item['category'],{}).setdefault(item['source'],[]).append(item)
  result=[]
- while any(groups.values()) and len(result)<240:
-  for group in groups.values():
-   if group and len(result)<240:result.append(group.pop(0))
+ # Round-robin categories AND publishers: one prolific publisher cannot
+ # crowd every other source out of the bounded collection.
+ cursors={category:0 for category in groups}
+ while len(result)<240:
+  progressed=False
+  for category,publishers in groups.items():
+   names=list(publishers)
+   for _ in names:
+    i=cursors[category]%len(names);cursors[category]+=1
+    group=publishers[names[i]]
+    if group:
+     result.append(group.pop(0));progressed=True;break
+   if len(result)>=240:break
+  if not progressed:break
  return result
 
 def load_collection():

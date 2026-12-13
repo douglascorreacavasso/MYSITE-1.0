@@ -11,7 +11,7 @@
 .portal-link .portal-label{white-space:pre-line;max-width:10vmin;font-size:clamp(8px,1.25vmin,11px);padding:2px 3px}@media(max-width:600px){.portal-link .portal-label{font-size:clamp(6.5px,1.95vmin,9px);max-width:12vmin;padding:1px 2px}}
 
 /* V5.20 — same proportional orbit and presentation for every device. */
-#magic-portal.open #eye-toggle{left:50%;top:50%;width:calc(var(--orbit-scale518,100vmin)*.2);height:calc(var(--orbit-scale518,100vmin)*.18333333)}
+#magic-portal.open #eye-toggle{left:50%;top:50%;width:calc(var(--orbit-scale518,100vmin)*.2);height:calc(var(--orbit-scale518,100vmin)*.18333333);transition:top .75s cubic-bezier(.22,.75,.2,1)}
 #magic-portal.open #portal-links:not([hidden]){position:absolute;inset:0;display:block;overflow:visible;pointer-events:none}
 #magic-portal .portal-link[hidden],#magic-portal .portal-pages51{display:none!important}
 #magic-portal .portal-link{position:absolute;inset:0;border:0;border-radius:0;background:none;padding:0;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

@@ -96,7 +96,13 @@ def main():
                 assert len({q["href"] for q in s2["links"]})==17
                 if name=="celular-390":
                     page.set_viewport_size({"width":844,"height":390})
-                    page.wait_for_timeout(300)
+                    page.wait_for_function("""() => {
+                      const nav=document.querySelector('#magic-portal'),svg=document.querySelector('#portal-outline');
+                      const v=svg.viewBox.baseVal;
+                      return nav.clientWidth>nav.clientHeight &&
+                        v.width===nav.clientWidth && v.height===nav.clientHeight &&
+                        [...svg.querySelectorAll('polygon')].every(e=>[...e.points].every(p=>p.x>=-1&&p.y>=-1&&p.x<=v.width+1&&p.y<=v.height+1));
+                    }""",timeout=5000)
                     check(snapshot(page),True,17)
                     page.screenshot(path=str(OUT/"celular-rotacao.png"))
                 if name=="movimento-reduzido":
