@@ -176,3 +176,18 @@ body[data-room] #scene:after{content:'';position:absolute;inset:0;z-index:-1;poi
 .ambient-echo55{position:absolute;z-index:-1;left:var(--echo-x);top:30%;font:normal clamp(18px,4vmin,40px) Georgia;color:#d8b99a;opacity:0;pointer-events:none;animation:echo55 4s ease-in-out both;text-shadow:0 0 12px currentColor}
 @keyframes echo55{0%,100%{opacity:0;transform:translateY(10px)}45%{opacity:.36;transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.ambient-echo55{display:none}}
+
+
+/* V5.14: touch and reading improvements across all ten mystery rooms. */
+body[data-room] :is(.leaf,.ledger-panel41,.archive47){scrollbar-width:thin;overscroll-behavior:contain}
+body[data-room] .leaf>*{flex-shrink:0}
+body[data-room] .leaf p{overflow-wrap:anywhere}
+@media(any-pointer:coarse),(max-width:900px){
+ body[data-room] .controls .tool{min-width:44px;min-height:44px}
+ body[data-room] .leaf{overflow:auto;touch-action:pan-y;justify-content:flex-start}
+ body[data-room] .leaf h2{font-size:clamp(16px,2.6vw,25px)}
+ body[data-room] .leaf p{font-size:clamp(14px,2.2vw,18px);line-height:1.45}
+ body[data-room] :is(.ledger-panel41,.archive47){max-height:calc(100dvh - 24px);max-width:calc(100vw - 24px);overflow:auto}
+}
+@media(max-width:360px){body[data-room] .leaf{padding:8px}body[data-room] .booknav{gap:4px}}
+@media(max-height:480px) and (orientation:landscape){body[data-room] .note{max-width:60vw;bottom:62px;font-size:12px}body[data-room] .leaf p{margin:4px 0}}
