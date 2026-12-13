@@ -17,7 +17,7 @@ def snapshot(page):
       const nav=document.querySelector('#magic-portal'), eye=document.querySelector('#eye-toggle');
       const r=eye.getBoundingClientRect(), p=nav.getBoundingClientRect();
       return {w:p.width,h:p.height,x:r.x+r.width/2,y:r.y+r.height/2,
-        compact:nav.classList.contains('orbit-compact518'),
+        version:nav.dataset.portalVersion,compact:nav.classList.contains('orbit-compact518'),eyeW:r.width,eyeH:r.height,font:parseFloat(getComputedStyle(nav.querySelector('.portal-label')).fontSize),planeW:parseFloat(nav.querySelector('.portal-plane').style.width),planeH:parseFloat(nav.querySelector('.portal-plane').style.height),
         layout:getComputedStyle(document.querySelector('#portal-links')).display,
         pagination:getComputedStyle(document.querySelector('.portal-pages51')).display,
         aberto:!eye.querySelector('.css-eye').classList.contains('is-closed'),
@@ -30,7 +30,11 @@ def snapshot(page):
 
 
 def check(s, compact, expected):
-    assert s["compact"]==compact,s
+    assert s["version"]=="5.20" and not s["compact"],s
+    m=min(s["w"],s["h"])
+    assert abs(s["eyeW"]/m-.2)<.005 and abs(s["eyeH"]/m-.18333333)<.005,s
+    assert abs(s["font"]/m-.01333333)<.001,s
+    assert abs(s["planeW"]/m-2.16)<.005 and abs(s["planeH"]/m-1.35)<.005,s
     assert s["layout"]=="block" and s["outline"]!="none" and s["pagination"]=="none",s
     assert s["aberto"],s
     assert abs(s["x"]-s["w"]/2)<2 and abs(s["y"]-s["h"]/2)<2,s
@@ -51,13 +55,15 @@ def main():
     url=f"http://127.0.0.1:{server.server_port}/"
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(args=["--no-sandbox"])
+            engine=os.environ.get("PORTAL_ENGINE","chromium")
+            browser=getattr(pw,engine).launch(args=["--no-sandbox"] if engine=="chromium" else [])
             for name,w,h,touch,reduce in [
                 ("desktop",1440,900,False,False),
                 ("celular-320",320,568,True,False),
                 ("celular-390",390,844,True,False),
                 ("celular-paisagem",844,390,True,False),
                 ("tablet",768,1024,True,False),
+                ("retrato-829",829,925,True,False),
                 ("movimento-reduzido",390,844,True,True),
             ]:
                 context=browser.new_context(viewport={"width":w,"height":h},is_mobile=touch,has_touch=touch,device_scale_factor=1,service_workers="block",reduced_motion="reduce" if reduce else "no-preference")
@@ -65,7 +71,8 @@ def main():
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.route("**/*",lambda r:r.continue_() if r.request.url.startswith((url,"data:","blob:")) else r.abort())
-                page.goto(url,wait_until="domcontentloaded")
+                page.goto(url+"portal-v520.html",wait_until="domcontentloaded")
+                assert page.locator('meta[name="mysite-version"]').get_attribute("content")=="5.20"
                 page.evaluate("""()=>{localStorage.setItem('mysite-portal-sound51','off');localStorage.setItem('mysite-haptic51','off')}""")
                 page.locator("#start51").click()
                 page.wait_for_selector("#magic-portal.open")
