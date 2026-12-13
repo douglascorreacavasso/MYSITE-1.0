@@ -40,8 +40,11 @@ def main():
     p.close()
    for route in ('textos.html','galeria-classica.html','LOJA%20DE%20PRODUTOS.html'):
     p=ctx.new_page();p.goto(base+route,wait_until='domcontentloaded')
-    p.wait_for_selector('#cis-access',state='attached')
-    assert p.locator('[data-cis-action=contrast]').get_attribute('aria-pressed') is None,route
+    if route=='textos.html':
+     assert p.locator('script[src*="cis-enhancements.js"]').count()==0,route
+    else:
+     p.wait_for_selector('#cis-access',state='attached')
+     assert p.locator('[data-cis-action=contrast]').get_attribute('aria-pressed') is None,route
     print('PAGINA_PRESERVADA',route,flush=True);p.close()
    browser.close()
  finally:server.shutdown()
