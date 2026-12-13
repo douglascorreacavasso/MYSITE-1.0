@@ -20,3 +20,14 @@ body.mystic-wind .piece svg{animation:paper-wind .7s ease-in-out infinite altern
 
 #gallery-categories54{position:fixed;right:max(62px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:21;max-width:calc(50vw - 62px);min-height:44px;color:#f5e1c1;background:#21152f;border:1px solid #9473aa;border-radius:6px;font:12px system-ui;padding:5px}
 @media(max-width:360px){#gallery-categories54{right:8px;bottom:62px;max-width:45vw}}
+
+
+/* V5.14: readable image viewer and touch targets at tablet sizes. */
+#viewer .toolbar,#viewer .viewer-nav{flex-wrap:wrap}
+#viewer .photo-frame{min-width:0;overflow:hidden}
+#viewer .viewer-nav #caption{min-width:0;overflow-wrap:anywhere;text-align:center}
+@media(any-pointer:coarse),(max-width:900px){
+ #viewer .toolbar :is(button,a),#viewer .viewer-nav button{min-width:44px;min-height:44px;touch-action:manipulation}
+ #gallery-categories54{min-height:44px;font-size:14px;max-width:calc(50vw - 66px)}
+}
+@media(max-width:360px){#gallery-categories54{max-width:45vw}}
