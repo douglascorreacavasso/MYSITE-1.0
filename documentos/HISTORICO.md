@@ -1,3 +1,10 @@
+## V5.20 — Portal unificado e prevenção de versão antiga no celular
+
+- Reprovação do usuário em aparelho real após V5.19. A captura emulada anterior não prova a entrega da versão no endereço público. A causa exata da divergência no aparelho ainda não foi observada; cache antigo ou publicação desatualizada são hipóteses.
+- Elimina as diferenças restantes de renderização entre tela compacta e desktop: mesma geometria das duas órbitas, 17 destinos simultâneos, mesma velocidade, proporções de olho e rótulos, prévias com mesma coordenada e iframe desktop escalonado. Mantém preferência explícita de movimento reduzido e navegação por teclado. Sem grade ou paginação.
+- Entrada pública nova `portal-v520.html` e recursos físicos `js/portal-v520.js` e `CSS/portal-v520.css`, também usados pelo index. Caminhos inéditos evitam a correspondência com as listas de cache anteriores (não apenas parâmetro de URL). Service worker V5.20 tenta atualizar a rede e distingue recursos essenciais de opcionais durante instalação.
+- Regressão verifica proporções normalizadas e inclui viewport 829 × 925, além de desktop, celulares, paisagem e tablet. CI em Chromium, WebKit e execução independente contra endereço público: https://github.com/douglascorreacavasso/MYSITE-1.0/actions/runs/49106142084. Situação no registro: execução iniciada; publicação efetiva e aprovação em dispositivo físico não confirmadas.
+
 ## V5.19 — Portal integral do desktop também no celular
 
 - Correção do requisito visual: a V5.18 ainda dividia as páginas em grupos de seis, contrariando a composição solicitada. V5.19 remove a paginação visível e mantém simultaneamente os 17 triângulos do menu em duas órbitas concêntricas contrarrotativas, com os mesmos raios relativos e velocidades da versão desktop. Olho aberto centralizado, proporções adaptadas à menor dimensão da tela. Prévia por imagem no celular evita múltiplos iframes simultâneos; a navegação continua por toque. Preferência de movimento reduzido e navegação por teclado conservam a composição estática. Nenhuma página ou função do jogo foi retirada.
