@@ -41,11 +41,17 @@ function architecture510(seed,region){
  const family=(region+((seed>>>8)%8))%8,genes=Array.from({length:9},()=>next());
  return {region,family,name:types[family],genes,signature:family+':'+genes.map(v=>Math.floor(v*100)).join('.')};
 }
+function climate515(a){
+ const G=a.genes,types=['Cinzas suspensas','Névoa de cripta','Chuva de vitral','Brisa espectral','Pó de engrenagens','Orvalho sombrio','Folhas mortas','Ecos luminosos'];
+ const kind=(a.family+Math.floor(G[8]*3))%8;
+ return {kind,name:types[kind],density:20+Math.floor(G[1]*25),angle:(G[2]-.5)*1.4,speed:24+G[3]*76,phase:G[4]*6.283};
+}
 function createClimb50(random=Math.random,heritage=null){
  const W=960,H=960,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+random()*(b-a),over=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
  const forge=createGuardianForge56(Math.floor(random()*4294967296),heritage);let previousGenome=null;const architectureSeed=Math.floor(random()*4294967296)>>>0;let airborne=0,moving=0;const START_Y=832,BASE_Y=870,kinds57=['still','slide','spin','hop','vanish','zigzag','trap','spring','ice','fire','thorn'],caps57=[11,7,5,4,5,7,6,4,4];const platformPool=(Array.isArray(heritage?.platformPool)?heritage.platformPool.slice(-96):[]).filter(g=>Array.isArray(g)&&(g.length===5||g.length===8||g.length===9)&&g.every((v,i)=>Number.isInteger(v)&&v>=0&&v<caps57[i])).map(g=>[...g,...Array(9-g.length).fill(0)]);let rowY=BASE_Y,row=0,anchorX=W/2;const enemyCaps59=[3,6,8,7,5,6,5,5,4,4];const enemyPool=(Array.isArray(heritage?.enemyPool)?heritage.enemyPool.slice(-96):[]).filter(v=>v&&Array.isArray(v.g)&&v.g.length===enemyCaps59.length&&v.g.every((n,i)=>Number.isInteger(n)&&n>=0&&n<enemyCaps59[i])).map(v=>({g:v.g.slice(),q:clamp(Number.isFinite(v.q)?v.q:0,0,1)}));
  const comboArchive=(Array.isArray(heritage?.comboArchive)?heritage.comboArchive.slice(-96):[]).filter(v=>v&&typeof v.key==='string'&&/^\d:[0-4]:[0-3]$/.test(v.key)&&Number.isInteger(v.n)&&v.n>0&&v.n<=10000&&Number.isInteger(v.h)&&v.h>=0&&v.h<=v.n).map(v=>({...v}));
- const s={W,H,time:0,enemySerial:0,nextMinionVolley:0,hybridVolleys:0,coordinatedSteps:0,camera:0,highCamera:0,altitude:0,level:0,score:0,kills:0,power:0,unlocked:false,status:'playing',platforms:[],enemies:[],shots:[],threats:[],bonuses:[],boss:null,events:[],nextSpawn:4,nextId:0,lastPlatform:0,empty:0,shotWait:0,jumpHeld:false,jumpBuffer:0,defeated:0,nextBoss:420,bossRest:0,serial:0,realm:0,architecture:architecture510(architectureSeed,0),lifeGap:0,coyote:0};
+ const s={W,H,time:0,enemySerial:0,nextMinionVolley:0,hybridVolleys:0,coordinatedSteps:0,camera:0,highCamera:0,altitude:0,level:0,score:0,kills:0,power:0,unlocked:false,status:'playing',platforms:[],enemies:[],shots:[],threats:[],bonuses:[],boss:null,events:[],nextSpawn:4,nextId:0,lastPlatform:0,empty:0,shotWait:0,jumpHeld:false,jumpBuffer:0,defeated:0,nextBoss:420,bossRest:0,serial:0,realm:0,architecture:architecture510(architectureSeed,0),climate:null,reactions:0,structuresUsed:0,lifeGap:0,coyote:0};
+ s.climate=climate515(s.architecture);
  const p=s.p={x:466,y:START_Y,w:28,h:38,vx:0,vy:0,hp:5,maxHp:5,facing:1,ground:false,inv:0,frozen:0};
  const emit=(name)=>{s.events.push(name);if(s.events.length>40)s.events.shift()};
  function makePlatform57(center,y,safe,anchor=false){
@@ -61,7 +67,7 @@ function createClimb50(random=Math.random,heritage=null){
   const wanted=clamp(anchorX+rnd(-160,160),96,W-96),anchorIndex=centers.reduce((best,c,i)=>Math.abs(c-wanted)<Math.abs(centers[best]-wanted)?i:best,0);
   const nextSafe=centers.map((c,i)=>i).filter(i=>i!==anchorIndex).sort((a,b)=>Math.abs(centers[a]-centers[anchorIndex])-Math.abs(centers[b]-centers[anchorIndex]))[0];
   for(let i=0;i<count;i++){const anchor=i===anchorIndex,safe=anchor||i===nextSafe||row<3&&i%2===0;
-   const platform=makePlatform57(centers[i],rowY+rnd(-18,18),safe,anchor);platform.band=row;s.platforms.push(platform);
+   const platform=makePlatform57(centers[i],rowY+rnd(-18,18),safe,anchor);platform.band=row;platform.structure=!safe&&row>5&&platform.genes[7]>0&&platform.genes[2]>0?['','bell','lift','relic'][platform.genes[7]]:'';platform.reactionUntil=0;platform.reactionStart=0;platform.structureReady=0;s.platforms.push(platform);
    if(anchor){anchorX=platform.x+platform.w/2;s.lifeGap++;if(row>3&&(random()<.15||s.lifeGap>=18)){const kind=s.lifeGap>=18||random()<.16?'life':'power';if(kind==='life')s.lifeGap=0;s.bonuses.push({x:platform.x+platform.w/2-10,y:platform.y-25,w:20,h:22,kind,platform:platform.id})}}
   }
  }}
@@ -77,6 +83,8 @@ function createClimb50(random=Math.random,heritage=null){
   if(effect==='vanish'){b.warning=b.warning||cycle>.49&&cycle<.68;b.solid=cycle<.68}
   if(effect==='trap'&&b.trapAt!==null){const age=s.time-b.trapAt;b.warning=b.warning||age<.28;b.solid=age<.28;if(age>3.3)b.trapAt=null}
   if(effect==='fire'){b.warning=b.warning||cycle>.36&&cycle<.58;b.hot=cycle>=.58&&cycle<.84}
+  if(!b.safe&&b.structure==='lift'){const u=(1+Math.sin(t*.78))/2;b.y-=u*42;}
+  if(!b.safe&&b.reactionUntil>s.time){const age=s.time-b.reactionStart;b.warning=b.warning||age<.80;if(age>=.80){b.hot=true;b.reactive=true;}else b.reactive=false;}else b.reactive=false;
   b.x=clamp(b.x,8,W-b.w-8);
  }
  function support59(b,left,right){if(b.solid===false)return false;const mid=b.x+b.w/2,gap=b.gap||0;return gap?(right>b.x&&left<mid-gap/2)||(right>mid+gap/2&&left<b.x+b.w):right>b.x&&left<b.x+b.w;}
@@ -84,7 +92,8 @@ function createClimb50(random=Math.random,heritage=null){
  if(effect==='spring'&&fresh){p.vy=-1110;p.ground=false;emit('spring')}
  if(effect==='trap'&&b.trapAt===null){b.trapAt=s.time;emit('trap')}
  if(effect==='ice'&&fresh){p.frozen=1.1;emit('ice')}
- if(b.hot||effect==='thorn'){const hp=p.hp;damagePlayer();if(p.hp<hp)emit(b.hot?'platformFire':'platformThorn')}
+ if(fresh&&b.structure&&s.time>=(b.structureReady||0)){b.structureReady=s.time+8;s.structuresUsed++;if(b.structure==='bell'){s.score+=35;emit('bell515')}else if(b.structure==='relic'){s.score+=75;emit('relic515')}else emit('lift515')}
+ if(b.hot||effect==='thorn'){const hp=p.hp;damagePlayer();if(p.hp<hp)emit(b.reactive?'reactionHit515':b.hot?'platformFire':'platformThorn')}
  }
  function tier51(){return s.power>=10?3:s.power>=5?2:1}
  function difficulty(){return 1+Math.floor(s.altitude/400)+s.defeated*9+(s.boss?.phase||0)*3}
@@ -140,16 +149,21 @@ function createClimb50(random=Math.random,heritage=null){
   }
   if(added){s.hybridVolleys++;emit('hybrid512')}else{entry.n--;if(entry.n===0){const at=comboArchive.indexOf(entry);if(at>=0)comboArchive.splice(at,1)}}
  }
+ function react515(q){
+  if(q.reacted||(!q.combo&&!q.learn)||!s.boss||s.boss.phase<1||s.time<(s.nextReaction||0))return;
+  const b=s.platforms.find(b=>!b.safe&&b.solid!==false&&b.structure&&b.reactionUntil<=s.time&&q.x+q.w>b.x&&q.x<b.x+b.w&&q.y+q.h>b.y&&q.y<b.y+b.h);
+  if(!b)return;q.reacted=true;b.reactionStart=s.time;b.reactionUntil=s.time+2.15;s.nextReaction=s.time+.65;s.reactions++;emit('reaction515');
+ }
  function step(dt,input={}){
   if(s.status!=='playing')return;dt=clamp(dt,0,1/30);s.time+=dt;s.events.length=0;airborne+=(Number(!p.ground)-airborne)*dt*.7;moving+=(Math.abs(p.vx)/390-moving)*dt*.7;p.inv=Math.max(0,p.inv-dt);s.shotWait=Math.max(0,s.shotWait-dt);
   p.frozen=Math.max(0,p.frozen-dt);const priorGround=p.ground,priorId=s.lastPlatform;
-  for(const b of s.platforms){const ox=b.x,oy=b.y,ow=b.w,wasWarning=b.warning;platformState57(b);if(!b.safe&&b.warning&&!wasWarning&&Math.abs(b.x+b.w/2-p.x-p.w/2)<130&&Math.abs(b.y-p.y-p.h)<100&&s.time>(s.platformSoundAt||0)){s.platformSoundAt=s.time+.65;emit('platformWarn')}if(priorGround&&priorId===b.id){if(b.solid){p.x=clamp(p.x+b.x-ox+(b.w-ow)/2,0,W-p.w);p.y+=b.y-oy;if(!support59(b,p.x,p.x+p.w)){p.ground=false;s.coyote=0}}else{p.ground=false;s.coyote=0}}for(const item of s.bonuses)if(item.platform===b.id){item.x+=b.x-ox+(b.w-ow)/2;item.y+=b.y-oy}}
+  for(const b of s.platforms){const ox=b.x,oy=b.y,ow=b.w,wasWarning=b.warning;b.prevY=oy;b.prevX=ox;b.prevW=ow;b.prevSolid=b.solid;platformState57(b);if(!b.safe&&b.warning&&!wasWarning&&Math.abs(b.x+b.w/2-p.x-p.w/2)<130&&Math.abs(b.y-p.y-p.h)<100&&s.time>(s.platformSoundAt||0)){s.platformSoundAt=s.time+.65;emit('platformWarn')}if(priorGround&&priorId===b.id){if(b.solid){p.x=clamp(p.x+b.x-ox+(b.w-ow)/2,0,W-p.w);p.y+=b.y-oy;if(!support59(b,p.x,p.x+p.w)){p.ground=false;s.coyote=0}}else{p.ground=false;s.coyote=0}}for(const item of s.bonuses)if(item.platform===b.id){item.x+=b.x-ox+(b.w-ow)/2;item.y+=b.y-oy}}
   const dir=Number(!!input.right)-Number(!!input.left);if(dir)p.facing=dir;p.vx=dir*(p.frozen>0?175:390);
   s.coyote=p.ground?.085:Math.max(0,s.coyote-dt);s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);if(input.jump&&!s.jumpHeld)s.jumpBuffer=.12;if(s.jumpBuffer>0&&(p.ground||s.coyote>0)){p.vy=-850;p.ground=false;s.coyote=0;s.jumpBuffer=0;emit('jump')}s.jumpHeld=!!input.jump;
   if(input.fire)shoot(!!input.up||!!input.jump,!!input.aimUp,!!input.down);
   const oldY=p.y,groundBefore=p.ground;p.x=clamp(p.x+p.vx*dt,0,W-p.w);p.vy+=1350*dt;p.y+=p.vy*dt;p.ground=false;
-  if(p.vy>=0){let landing=null;for(const b of s.platforms){if(support59(b,p.x,p.x+p.w)&&oldY+p.h<=b.y+.7&&p.y+p.h>=b.y&&(!landing||b.y<landing.y))landing=b}if(landing){p.ground=groundBefore;land57(landing);}}
-  s.altitude=Math.max(s.altitude,START_Y-p.y);const realm=Math.floor(s.altitude/850);if(realm!==s.realm){s.realm=realm;s.architecture=architecture510(architectureSeed,realm);emit('realm')}s.level=difficulty();s.highCamera=Math.min(s.highCamera,p.y-H*.62);s.camera=clamp(p.y-H*.62,s.highCamera,Math.min(0,s.highCamera+360));generate();
+  if(p.vy>=0){let landing=null,best=Infinity;for(const b of s.platforms){if(!support59(b,p.x,p.x+p.w))continue;const previous=groundBefore&&priorId===b.id?b.y:(b.prevY??b.y),before=oldY+p.h-previous,after=p.y+p.h-b.y;if(before<=.7&&after>=0&&after-before>0){const hit=clamp(-before/(after-before),0,1);if(hit<best){best=hit;landing=b}}}if(landing){p.ground=groundBefore;land57(landing);}}
+  s.altitude=Math.max(s.altitude,START_Y-p.y);const realm=Math.floor(s.altitude/850);if(realm!==s.realm){s.realm=realm;s.architecture=architecture510(architectureSeed,realm);s.climate=climate515(s.architecture);emit('realm')}s.level=difficulty();s.highCamera=Math.min(s.highCamera,p.y-H*.62);s.camera=clamp(p.y-H*.62,s.highCamera,Math.min(0,s.highCamera+360));generate();
   s.platforms=s.platforms.filter(b=>b.y<s.highCamera+H+580||b.id===s.lastPlatform);
   if(p.y>s.highCamera+H+330){p.inv=0;damagePlayer();if(s.status!=='playing')return;const b=s.platforms.filter(b=>b.safe&&b.solid!==false&&b.y>=s.highCamera+H*.48&&b.y<s.highCamera+H*.86).sort((a,b)=>b.y-a.y)[0]||s.platforms.find(b=>b.id===s.lastPlatform&&b.solid!==false);if(b){p.x=clamp(b.x+b.w/2-p.w/2,0,W-p.w);p.y=b.y-p.h;p.vy=0;p.ground=true;s.lastPlatform=b.id;}}
   if(!s.unlocked&&s.altitude>=260){s.unlocked=true;s.power=Math.max(1,s.power);emit('unlock')}
@@ -173,7 +187,7 @@ function createClimb50(random=Math.random,heritage=null){
 
   s.nextSpawn-=dt;if(s.nextSpawn<=0){const limit=s.boss?Math.min(8,3+Math.floor(s.defeated/3)):Math.min(13,5+Math.floor(s.defeated/2));if(s.enemies.length<limit&&s.bossRest<=0)spawnEnemy();s.nextSpawn=(s.boss?Math.max(1.65,3.55-s.defeated*.10):Math.max(.90,2.9/(1+(difficulty()-1)*.14)))+rnd(.15,.65)}
   for(const b of s.enemies){b.age+=dt;if(b.age<b.delay)continue;moveEnemy59(b,dt)}
-  for(const q of s.threats){q.ttl-=dt;if(q.ttl<=0)continue;if(q.delay>0){q.delay-=dt;continue}q.vx=clamp(q.vx+(q.curve||0)*dt,-290,290);q.x+=q.vx*dt;q.y+=q.vy*dt;if(over(p,q)){const hp=p.hp;damagePlayer();if(p.hp<hp){forge.reward(q.learn,q.genomeId);if(q.enemyEntry)q.enemyEntry.q=Math.min(1,q.enemyEntry.q*.9+.1);if(q.combo&&!q.combo.hit){q.combo.hit=true;q.combo.entry.h=Math.min(q.combo.entry.n,q.combo.entry.h+1);}}q.ttl=0}}
+  for(const q of s.threats){q.ttl-=dt;if(q.ttl<=0)continue;if(q.delay>0){q.delay-=dt;continue}q.vx=clamp(q.vx+(q.curve||0)*dt,-290,290);q.x+=q.vx*dt;q.y+=q.vy*dt;react515(q);if(over(p,q)){const hp=p.hp;damagePlayer();if(p.hp<hp){forge.reward(q.learn,q.genomeId);if(q.enemyEntry)q.enemyEntry.q=Math.min(1,q.enemyEntry.q*.9+.1);if(q.combo&&!q.combo.hit){q.combo.hit=true;q.combo.entry.h=Math.min(q.combo.entry.n,q.combo.entry.h+1);}}q.ttl=0}}
   if(s.status!=='playing')return;
   for(const q of s.shots){q.ttl-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.ttl<=0)continue;const b=s.enemies.find(b=>b.hp>0&&b.age>=b.delay&&over(q,b));if(b){b.hp-=q.damage;q.ttl=0;if(b.hp<=0){s.kills++;s.score+=100;emit('kill');if(random()<.065)s.bonuses.push({x:clamp(b.x,0,W-20),y:b.y,w:20,h:22,kind:random()<.28?'life':'power',ttl:9});}continue}if(s.boss&&over(q,s.boss)){hurtBoss(q.damage);q.ttl=0}}
   s.enemies=s.enemies.filter(b=>b.hp>0&&b.age<15&&b.x>-100&&b.x<W+100&&b.y>s.camera-250&&b.y<s.camera+H+250);
