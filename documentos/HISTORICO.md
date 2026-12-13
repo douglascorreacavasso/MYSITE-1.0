@@ -1,3 +1,8 @@
+## V5.13 — Despertar do olho e entrada por toque
+
+- Entrada pública sem formulário de login (já existente), botão Iniciar mantido e identificado para acessibilidade. Selo triangular com rotação e convergência, aparição do olho fechado e abertura aos 1,05 s; efeitos sonoros sintetizados em duas fases, pulsos táteis e preferências de som/vibração preservadas. Menu com 17 destinos, grupos de seis no celular e órbita no desktop. Revelação sequencial e transição circular ao selecionar uma página no celular, margens de segurança em paisagem, Escape e restauração ao voltar. Respeita redução de movimento. Cache 5.13. Jogo, textos, demais páginas e arquivos legados preservados.
+- Validação: sintaxe JavaScript compilada; revisão de integração estática. Sem homologação audiovisual ou toque em aparelho físico. Vibração depende do navegador e dispositivo.
+
 ## V5.12 — Ataques híbridos e coordenação dos inimigos
 
 - Chefões combinam o ataque principal existente com cinco gramáticas secundárias herdadas: fogo cruzado, estilhaços ascendentes, leque curvo, chuva com corredor e lanças alternadas. Quatro variantes por combinação, seleção contextual simples influenciada por acertos, arquivo local de até 96 registros (tentativas/acertos, recompensa única por rajada). Novos ataques após abertura de fase, sinalizados com 1,25 s ou mais, limites de projéteis e distância mínima de surgimento. Inimigos próximos dividem flancos, afastam-se entre si e escalonam avisos de disparo; antecipação limitada da direção do jogador. Efeitos gráficos e sonoros específicos. Mantidos ataques anteriores, densidade e rotas, controles e arquitetura. Cache 5.12. Textos e galeria original intocados.
