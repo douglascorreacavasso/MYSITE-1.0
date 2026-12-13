@@ -52,7 +52,7 @@
   const setPanel = open => {
     panel.hidden = !open;
     trigger.setAttribute('aria-expanded', String(open));
-    if (open) panel.querySelector('button').focus({preventScroll: true});
+    if (open) panel.querySelector('button').focus({preventScroll: true});else if(panel.contains(document.activeElement))trigger.focus({preventScroll:true});
   };
   trigger.addEventListener('click', () => setPanel(panel.hidden));
   panel.addEventListener('click', async event => {
@@ -79,7 +79,7 @@
     if (index > 80) return;
     element.dataset.cisDepth = '';
     element.addEventListener('pointermove', event => {
-      if (motionOff || event.pointerType === 'touch') return;
+      if (motionOff || event.pointerType !== 'mouse' || document.hidden) return;
       const box = element.getBoundingClientRect();
       const x = (event.clientX - box.left) / Math.max(1, box.width) - .5;
       const y = (event.clientY - box.top) / Math.max(1, box.height) - .5;
@@ -90,7 +90,7 @@
     element.addEventListener('pointerleave', () => element.classList.remove('cis-hover'), {passive: true});
   });
 
-  const reveal = [...document.querySelectorAll('article, section, .engraving, .whisper, .inscription')].slice(0, 40);
+  const reveal = [...document.querySelectorAll('article, section, .engraving, .whisper, .inscription')].filter(e=>!e.closest('#cis-access,dialog,#intro')).slice(0,40);
   if ('IntersectionObserver' in window && !motionOff) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -109,7 +109,7 @@
     root.style.setProperty('--cis-light-y', `${(y / innerHeight * 100).toFixed(2)}%`);
   };
   addEventListener('pointermove', event => {
-    if (!motionOff && !frame) frame = requestAnimationFrame(() => paint(event.clientX, event.clientY));
+    if (!motionOff && !frame && event.pointerType === 'mouse' && !document.hidden) frame = requestAnimationFrame(() => paint(event.clientX, event.clientY));
   }, {passive: true});
 
   const updateProgress = () => {
