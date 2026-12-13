@@ -42,6 +42,27 @@ def main():
     p=ctx.new_page();p.goto(base+route,wait_until='domcontentloaded')
     if route=='textos.html':
      assert p.locator('script[src*="cis-enhancements.js"]').count()==0,route
+     # Compare every paragraph shown in the actual reader to the verified snapshot.
+     # Local server has no API, so the same frontend must fall back to the JSON.
+     snapshot=json.loads((ROOT/'data/news-live.json').read_text())['items']
+     byurl={x['url']:x for x in snapshot}
+     p.wait_for_selector('.news-card',state='attached',timeout=20000)
+     cards=p.locator('.news-card').evaluate_all('(es)=>es.map(e=>e.dataset.url)')
+     chosen={}
+     for u in cards:
+      if u in byurl:chosen.setdefault(byurl[u]['source'],u)
+     assert len(chosen)>=2,chosen
+     for source,u in list(chosen.items())[:2]:
+      card=p.locator('.news-card').filter(has_text=byurl[u]['title']).first
+      card.evaluate('(e)=>e.click()')
+      p.wait_for_selector('#reader[open] .full-article',state='attached')
+      rendered=p.locator('#reader .full-article p').all_text_contents()
+      expected=[x for x in re.split(r'\n\s*\n',byurl[u]['fullText']) if x.strip()]
+      assert rendered==expected,source
+      assert len(' '.join(rendered).split())>=230
+      p.locator('#close-reader').evaluate('(e)=>e.click()')
+      print('LEITOR_INTEGRAL_APROVADO',source,len(rendered),'paragrafos',flush=True)
+
     else:
      p.wait_for_selector('#cis-access',state='attached')
      assert p.locator('[data-cis-action=contrast]').get_attribute('aria-pressed') is None,route
