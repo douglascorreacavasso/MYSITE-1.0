@@ -42,7 +42,7 @@ jobs:
           path: capturas-portal/
   publicado:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,13 +53,24 @@ jobs:
       - name: Verificar versão pública, sem usar o checkout como site
         run: |
           python - <<'PY'
-          import urllib.request
+          import urllib.request, hashlib, pathlib, time
           base='https://douglascorreacavasso.github.io/MYSITE-1.0/'
-          for p,marker in [('portal-v520.html','mysite-version" content="5.20"'),('js/portal-v520.js',"portalVersion='5.20'"),('CSS/portal-v520.css','V5.20')]:
-              with urllib.request.urlopen(base+p,timeout=20) as r:
-                  body=r.read().decode()
-                  assert marker in body, p
-                  print('PUBLICADO',p,r.status)
+          paths=['index.html','portal-v520.html','js/portal-v520.js','CSS/portal-v520.css','js/cis-enhancements.js','sw.js']
+          expected={p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in paths}
+          for attempt in range(18):
+              pending=[]
+              for p,want in expected.items():
+                  try:
+                      req=urllib.request.Request(base+p+'?releasecheck='+str(time.time_ns()),headers={'Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=15) as r:
+                          got=hashlib.sha256(r.read()).hexdigest()
+                          if got!=want:pending.append((p,'versão diferente'))
+                  except Exception as e:pending.append((p,str(e)))
+              if not pending:break
+              print('PUBLICACAO_PENDENTE',pending,flush=True)
+              if attempt==17:raise RuntimeError('Arquivos publicados ainda não correspondem ao checkout')
+              time.sleep(8)
+          print('PUBLICACAO_CONFIRMADA',expected,flush=True)
           PY
       - run: python tests/test_portal_orbita_mobile.py
         env:
