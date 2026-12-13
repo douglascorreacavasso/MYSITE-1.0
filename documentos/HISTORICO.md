@@ -1,3 +1,10 @@
+## V5.19 — Portal integral do desktop também no celular
+
+- Correção do requisito visual: a V5.18 ainda dividia as páginas em grupos de seis, contrariando a composição solicitada. V5.19 remove a paginação visível e mantém simultaneamente os 17 triângulos do menu em duas órbitas concêntricas contrarrotativas, com os mesmos raios relativos e velocidades da versão desktop. Olho aberto centralizado, proporções adaptadas à menor dimensão da tela. Prévia por imagem no celular evita múltiplos iframes simultâneos; a navegação continua por toque. Preferência de movimento reduzido e navegação por teclado conservam a composição estática. Nenhuma página ou função do jogo foi retirada.
+- Cache PWA 5.19: recursos centrais do portal priorizam a rede, com fallback para cache offline. Dispositivos com service worker anterior ainda precisam receber a atualização; não se declara verificação de aparelho físico.
+- Regressão atual exige 17 triângulos visíveis simultaneamente, seis na órbita interna e onze na externa, proporções equivalentes ao desktop, rotação, troca de orientação e toque, sem controles de paginação. Execução: https://github.com/douglascorreacavasso/MYSITE-1.0/actions/runs/49068071171. Resultado da nova execução a confirmar.
+- Commits: `fe32703d30583cb2380839d72a545c0c0977ef44`, `0803a4558eec002c6e90fd62ec836b5bfb08e23b`, `efb0b59cc586f4d8d7f641c4f886abb1da4e9abc`, `c345184b9bf5798f752b2b165e06576856a57c6c`.
+
 ## V5.18 — Correção do portal triangular no celular
 
 - Causa identificada: a regra `compact52` substituía os polígonos por uma grade retangular e interrompia a animação. A V5.18 retira essa variante e usa geometria triangular em qualquer dispositivo. Desktop conserva as duas órbitas originais com todas as 17 rotas do menu; telas compactas mantêm seis triângulos por grupo, com três grupos, olho central aberto e navegação por toque. O acesso por teclado e a preferência de movimento reduzido preservam a mesma forma, com órbita parada. Dimensões recalculadas ao girar o aparelho; controles de grupo reservam espaço fora da órbita. Não muda o conteúdo das páginas, o jogo ou a trilha V5.17.
