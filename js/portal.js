@@ -9,27 +9,23 @@ function geometry(t,schedule=true){
  const compact=compact51(), frozen=reduced()||keyboard514;
  nav.classList.toggle('orbit-compact518',compact);
  const w=nav.clientWidth||innerWidth,h=nav.clientHeight||innerHeight;
- // Preserve the approved desktop geometry. On short/narrow screens reserve space
- // for the page arrows while keeping the eye centered and the orbit triangular.
- const landscape=w>h*1.25;
- const m=compact?Math.min(w-(landscape?96:16),h-(landscape?12:100)):Math.min(w,h);
+ // Same two rings, same relative radii, same angular speed and all destinations
+ // on every screen. Only the overall scale changes to fit the viewport.
+ const m=Math.min(w,h);
  const scale=Math.max(1,m),cx=w/2,cy=h/2;
  const progress=frozen?1:Math.max(0,Math.min(1,(t-start)/850)),ease=1-(1-progress)**3;
  const angle=(frozen?0:(t-start)*.00021)-Math.PI/2;
- const total=Math.ceil(entries.length/6);
  nav.style.setProperty('--orbit-scale518',scale+'px');
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
- guide.setAttribute('cx',cx);guide.setAttribute('cy',cy);guide.setAttribute('r',scale*(compact?.335:.40)*ease);
- pages51.hidden=!compact;count51.textContent=(page51+1)+' / '+total;
+ guide.setAttribute('cx',cx);guide.setAttribute('cy',cy);guide.setAttribute('r',scale*.40*ease);
+ pages51.hidden=true;
  entries.forEach((q,i)=>{
-  const visible=!compact||Math.floor(i/6)===page51;
-  q.a.hidden=!visible;q.outline.style.display=visible?'':'none';q.a.tabIndex=visible?0:-1;
-  if(!visible){q.pts=[];return}
-  const outer=!compact&&i>=6,count=compact?Math.min(6,entries.length-page51*6):outer?entries.length-6:6;
-  const j=compact?i%6:outer?i-6:i;
-  const a=(compact?(frozen?0:(t-start)*.00014)-Math.PI/2:outer?-angle:angle)+j*2*Math.PI/count+(outer?.28:0);
-  const dx=Math.cos(a),dy=Math.sin(a),rr=scale*(compact?.335:outer?.40:.235)*ease;
-  const size=scale*(compact?.132:outer?Math.min(.085,1.03/count):.073)*ease;
+  q.a.hidden=false;q.outline.style.display='';q.a.tabIndex=0;
+  const outer=i>=6,count=outer?entries.length-6:Math.min(6,entries.length);
+  const j=outer?i-6:i;
+  const a=(outer?-angle:angle)+j*2*Math.PI/count+(outer?.28:0);
+  const dx=Math.cos(a),dy=Math.sin(a),rr=scale*(outer?.40:.235)*ease;
+  const size=scale*(outer?Math.min(.085,1.03/count):.073)*ease;
   const x=cx+rr*dx,y=cy+rr*dy;
   const pts=[[x-dx*size,y-dy*size],[x+dx*size*.66-dy*size*.94,y+dy*size*.66+dx*size*.94],[x+dx*size*.66+dy*size*.94,y+dy*size*.66-dx*size*.94]];
   q.pts=pts;q.a.style.clipPath=poly(pts);q.outline.setAttribute('points',pts.map(p=>p.join(',')).join(' '));
@@ -44,5 +40,5 @@ function geometry(t,schedule=true){
 }
 
 function load(){if(standalone||location.protocol==='file:'||compact51())return;for(const q of entries){if(q.plane.querySelector('iframe')||!['textos.html','LOJA DE PRODUTOS.html','galeria-prismas.html','galeria-classica.html','galeria-original.html'].includes(q.path))continue;const f=document.createElement('iframe');f.title='Prévia de '+q.label.textContent;f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.src=url(q.path)+'?portal-preview=1';f.addEventListener('load',()=>{try{if(f.contentDocument?.body)f.classList.add('ready')}catch{}});q.plane.append(f)}}
-function state(value){if(navigating)return;if(landing51){document.body.classList.toggle('entered51',value);const b=document.getElementById('start51');if(b)b.disabled=value;}cancelAnimationFrame(raf);open=value;nav.classList.toggle('open',value);document.body.classList.toggle('mystic-wind',value);links.hidden=!value;pages51.hidden=!value||!compact51();art.classList.toggle('is-closed',!value);eye.setAttribute('aria-expanded',String(value));eye.setAttribute('aria-label',value?'Fechar menu do olho':'Abrir menu do olho');eye.tabIndex=!value&&landing51?-1:0;if(value){page51=0;start=performance.now();geometry(start);load()}else for(const q of entries)q.plane.querySelector('iframe')?.remove()}
+function state(value){if(navigating)return;if(landing51){document.body.classList.toggle('entered51',value);const b=document.getElementById('start51');if(b)b.disabled=value;}cancelAnimationFrame(raf);open=value;nav.classList.toggle('open',value);document.body.classList.toggle('mystic-wind',value);links.hidden=!value;pages51.hidden=true;art.classList.toggle('is-closed',!value);eye.setAttribute('aria-expanded',String(value));eye.setAttribute('aria-label',value?'Fechar menu do olho':'Abrir menu do olho');eye.tabIndex=!value&&landing51?-1:0;if(value){page51=0;start=performance.now();geometry(start);load()}else for(const q of entries)q.plane.querySelector('iframe')?.remove()}
 nav.classList.toggle('orbit-compact518',compact51());state(false);eye.addEventListener('click',()=>{if(entering)return;pulse51(open?16:[25,45,35]);portalSound51(open?'close':'open');state(!open)});if(landing51){const b=document.getElementById('start51');const finishEntry=()=>{entering=false;entryTimers=[];document.body.classList.remove('awakening51','revealing513');state(true);eye.focus({preventScroll:true})};b?.addEventListener('click',()=>{if(entering||open)return;entering=true;b.disabled=true;nav.classList.toggle('orbit-compact518',compact51());document.body.classList.add('awakening51');pulse51([35,55,55]);portalSound51('seal');if(reduced()){portalSound51('open');finishEntry();return}entryTimers.push(setTimeout(()=>{document.body.classList.add('revealing513');pulse51([30,60,40]);portalSound51('open')},480),setTimeout(()=>{pulse51([25,45,60]);finishEntry()},1050))});for(const [id,key,label] of [['sound51','mysite-portal-sound51','Som'],['haptic51','mysite-haptic51','Vibração']]){const b=document.getElementById(id);if(!b)continue;const update=()=>{const on=pref51(key)!=='off';b.setAttribute('aria-pressed',String(on));b.textContent=label+': '+(on?'ligado':'desligado')};update();b.onclick=()=>{save51(key,pref51(key)==='off'?'on':'off');if(id==='sound51'){if(gain51)gain51.gain.value=pref51(key)==='off'?0:.55;portalSound51('page')}else pulse51(20);update()};}}function bailFocus513(){document.getElementById('start51')?.focus({preventScroll:true})}document.addEventListener('keydown',e=>{if(e.key==='Tab'&&open&&!navigating&&!document.querySelector('dialog[open]')){if(!keyboard514){keyboard514=true;cancelAnimationFrame(raf);geometry(performance.now(),false)}const order=[eye,...entries.filter(q=>!q.a.hidden).map(q=>q.a),...(!pages51.hidden?[...pages51.querySelectorAll('button')]:[])];const i=order.indexOf(document.activeElement);e.preventDefault();order[(i<0?(e.shiftKey?order.length-1:0):(i+(e.shiftKey?-1:1)+order.length)%order.length)]?.focus({preventScroll:true});return}if(e.altKey&&!e.ctrlKey&&e.key.toLowerCase()==='p'&&!entering&&!navigating&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')&&!e.target?.isContentEditable){e.preventDefault();keyboard514=true;if(landing51&&!open){document.getElementById('start51')?.click()}else{state(!open);if(landing51&&!open)bailFocus513();else eye.focus({preventScroll:true})}return}if(e.key==='Escape'&&entering){entryTimers.forEach(clearTimeout);entryTimers=[];entering=false;document.body.classList.remove('awakening51','revealing513');state(false);bailFocus513();return}if(e.key==='Escape'&&open){state(false);(landing51?document.getElementById('start51'):eye)?.focus({preventScroll:true})}});function relayout514(){nav.classList.toggle('orbit-compact518',compact51());if(open){cancelAnimationFrame(raf);geometry(performance.now(),true);if(compact51())for(const q of entries)q.plane.querySelector('iframe')?.remove();}}window.addEventListener('resize',relayout514,{passive:true});for(const m of [reduce514,touch514])m.addEventListener?.('change',relayout514);document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&open&&!navigating)relayout514()});if('MutationObserver'in window)new MutationObserver(relayout514).observe(document.documentElement,{attributes:true,attributeFilter:['class']});window.addEventListener('pageshow',e=>{if(e.persisted){entryTimers.forEach(clearTimeout);entryTimers=[];entering=false;document.body.classList.remove('awakening51','revealing513');navigating=false;document.querySelectorAll('.magic-cover').forEach(c=>c.remove());state(false)}})})();
