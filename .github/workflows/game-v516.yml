@@ -1,0 +1,20 @@
+name: MySite - regressao do jogo V5.16
+on:
+  push:
+    branches: [master]
+    paths:
+      - js/climb50.js
+      - jogo.html
+      - tests/test_climb_v516.cjs
+      - .github/workflows/game-v516.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check js/climb50.js && node --check js/cis-enhancements.js
+      - run: node tests/test_climb_v516.cjs
+      - run: python -c "import json, pathlib; p=pathlib.Path('.'); a=json.loads((p/'documentos/evidencias-cis/auditoria_cis_paginas.json').read_text()); pages=[x['pagina'] for x in a['paginas']]; assert len(set(pages))==27; missing=[x for x in pages if x!='PHP/login.html' and 'cis-enhancements.js' not in (p/x).read_text(encoding='utf-8')]; assert not missing,missing; assert 'cis-enhancements.js' in (p/'index.html').read_text(); print('27 rotas com camada direta ou portal de destino')"
