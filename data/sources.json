@@ -441,5 +441,31 @@
     "full_prefix": "https://www.gov.br/inpe/pt-br/assuntos/noticias/",
     "status": "candidata — licença e corpo integral verificados em cada artigo",
     "list": "https://www.gov.br/inpe/pt-br/assuntos/noticias/"
+  },
+  {
+    "category": "Tecnologia",
+    "source": "Ministério da Gestão e da Inovação em Serviços Públicos",
+    "full_prefix": "https://www.gov.br/gestao/pt-br/assuntos/noticias/",
+    "feed": "https://www.gov.br/gestao/pt-br/assuntos/noticias/RSS",
+    "list": "https://www.gov.br/gestao/pt-br/assuntos/noticias/",
+    "status": "candidata — corpo integral, autoria e licença devem ser validados individualmente"
+  },
+  {
+    "category": "Ciência",
+    "source": "Ministério do Meio Ambiente e Mudança do Clima",
+    "full_prefix": "https://www.gov.br/mma/pt-br/noticias/",
+    "slug_articles": true,
+    "feed": "https://www.gov.br/mma/pt-br/noticias/RSS",
+    "list": "https://www.gov.br/mma/pt-br/noticias/",
+    "status": "candidata — corpo integral, autoria e licença devem ser validados individualmente"
+  },
+  {
+    "category": "Ciência",
+    "source": "Ministério da Educação",
+    "full_prefix": "https://www.gov.br/mec/pt-br/assuntos/noticias/",
+    "slug_articles": true,
+    "feed": "https://www.gov.br/mec/pt-br/assuntos/noticias/RSS",
+    "list": "https://www.gov.br/mec/pt-br/assuntos/noticias/",
+    "status": "candidata — corpo integral, autoria e licença devem ser validados individualmente"
   }
 ]
