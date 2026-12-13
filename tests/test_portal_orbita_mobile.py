@@ -19,6 +19,7 @@ def snapshot(page):
       return {w:p.width,h:p.height,x:r.x+r.width/2,y:r.y+r.height/2,
         compact:nav.classList.contains('orbit-compact518'),
         layout:getComputedStyle(document.querySelector('#portal-links')).display,
+        pagination:getComputedStyle(document.querySelector('.portal-pages51')).display,
         aberto:!eye.querySelector('.css-eye').classList.contains('is-closed'),
         outline:getComputedStyle(document.querySelector('#portal-outline')).display,
         links:[...nav.querySelectorAll('.portal-link:not([hidden])')].map(e=>({
@@ -30,7 +31,7 @@ def snapshot(page):
 
 def check(s, compact, expected):
     assert s["compact"]==compact,s
-    assert s["layout"]=="block" and s["outline"]!="none",s
+    assert s["layout"]=="block" and s["outline"]!="none" and s["pagination"]=="none",s
     assert s["aberto"],s
     assert abs(s["x"]-s["w"]/2)<2 and abs(s["y"]-s["h"]/2)<2,s
     assert len(s["links"])==len(s["polys"])==expected,s
@@ -39,9 +40,9 @@ def check(s, compact, expected):
         assert len(pts)==3,pts
         assert all(-1<=x<=s["w"]+1 and -1<=y<=s["h"]+1 for x,y in pts),pts
         area=abs(sum(pts[i][0]*pts[(i+1)%3][1]-pts[(i+1)%3][0]*pts[i][1] for i in range(3)))/2
-        assert area>500,pts
+        assert area>0.006*min(s['w'],s['h'])**2,pts
         cx=sum(p[0] for p in pts)/3;cy=sum(p[1] for p in pts)/3
-        assert math.hypot(cx-s["x"],cy-s["y"])>30,pts
+        assert math.hypot(cx-s["x"],cy-s["y"])>0.20*min(s['w'],s['h']),pts
 
 
 def main():
@@ -69,34 +70,31 @@ def main():
                 page.locator("#start51").click()
                 page.wait_for_selector("#magic-portal.open")
                 page.wait_for_timeout(1000)
-                s=snapshot(page);check(s,touch,6 if touch else 17)
+                s=snapshot(page);check(s,touch,17)
                 page.screenshot(path=str(OUT/(name+".png")))
                 page.wait_for_timeout(450)
-                s2=snapshot(page);check(s2,touch,6 if touch else 17)
+                s2=snapshot(page);check(s2,touch,17)
                 distance=math.dist(s["polys"][0][0],s2["polys"][0][0])
                 assert distance<.1 if reduce else distance>1,(name,distance)
-                if touch:
-                    # Todas as 17 rotas continuam acessíveis em três grupos.
-                    page.get_by_role("button",name="Próximo grupo").click()
-                    page.wait_for_timeout(180)
-                    b=snapshot(page);check(b,True,6)
-                    page.get_by_role("button",name="Próximo grupo").click()
-                    page.wait_for_timeout(180)
-                    c=snapshot(page);check(c,True,5)
-                    assert len({q["href"] for q in s["links"]+b["links"]+c["links"]})==17
-                    page.get_by_role("button",name="Próximo grupo").click()
-                    page.wait_for_timeout(180)
-                    if name=="celular-390":
-                        page.set_viewport_size({"width":844,"height":390})
-                        page.wait_for_timeout(300)
-                        check(snapshot(page),True,6)
-                        page.screenshot(path=str(OUT/"celular-rotacao.png"))
-                    if name=="movimento-reduzido":
-                        # Toque real no interior do triângulo, não no retângulo do link.
-                        q=snapshot(page);pts=q["polys"][0]
-                        x=sum(a[0] for a in pts)/3;y=sum(a[1] for a in pts)/3
-                        page.touchscreen.tap(x,y)
-                        page.wait_for_url("**/textos.html",timeout=10000)
+                # Same normalized inner/outer radii as the desktop composition.
+                radii=[]
+                for pts in s2["polys"]:
+                    x=sum(p[0] for p in pts)/3
+                    y=sum(p[1] for p in pts)/3
+                    radii.append(math.hypot(x-s2["x"],y-s2["y"])/min(w,h))
+                assert all(abs(r-.235-.073*.1066666667)<.006 for r in radii[:6]),radii
+                assert all(abs(r-.40-.085*.1066666667)<.006 for r in radii[6:]),radii
+                assert len({q["href"] for q in s2["links"]})==17
+                if name=="celular-390":
+                    page.set_viewport_size({"width":844,"height":390})
+                    page.wait_for_timeout(300)
+                    check(snapshot(page),True,17)
+                    page.screenshot(path=str(OUT/"celular-rotacao.png"))
+                if name=="movimento-reduzido":
+                    q=snapshot(page);pts=q["polys"][0]
+                    x=sum(a[0] for a in pts)/3;y=sum(a[1] for a in pts)/3
+                    page.touchscreen.tap(x,y)
+                    page.wait_for_url("**/textos.html",timeout=10000)
                 assert not errors,(name,errors)
                 print("APROVADO",name,"movimento_px",round(distance,2),flush=True)
                 context.close()
