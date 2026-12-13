@@ -192,3 +192,24 @@ body.mystic-wind #cis-access{visibility:hidden} @media(max-width:600px),(max-hei
 #cis-access-panel button{min-height:44px;touch-action:manipulation}
 @media(any-pointer:coarse){.cis-enhanced [data-cis-depth]{will-change:auto}.cis-enhanced body::after{mix-blend-mode:normal;opacity:.45}#cis-access>button{min-width:44px;min-height:44px}}
 html.cis-enhanced.cis-motion-off .cis-reveal{opacity:1;translate:0}
+
+/* V5.16 - selo ambiental, cartografia de luz e moldura de cada sala.
+   Camadas passivas: nenhum clique é interceptado. */
+html[data-cis-realm]{--cis-realm-rgb:215,180,123}
+.cis-realm-art{position:fixed;inset:0;pointer-events:none;z-index:2147481900;background:radial-gradient(ellipse at 50% 105%,rgba(var(--cis-realm-rgb),.18),transparent 45%),radial-gradient(ellipse at 0 0,rgba(var(--cis-realm-rgb),.11),transparent 36%);box-shadow:inset 0 0 90px rgba(8,4,14,.18)}
+.cis-realm-art i{position:absolute;width:clamp(22px,4vw,56px);height:clamp(22px,4vw,56px);border:1px solid rgba(var(--cis-realm-rgb),.7);opacity:.68}
+.cis-realm-art i:nth-child(1){top:8px;left:8px;border-right:0;border-bottom:0}
+.cis-realm-art i:nth-child(2){top:8px;right:8px;border-left:0;border-bottom:0}
+.cis-realm-art i:nth-child(3){bottom:8px;left:8px;border-right:0;border-top:0}
+.cis-realm-art i:nth-child(4){bottom:8px;right:8px;border-left:0;border-top:0}
+.cis-realm-label{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;z-index:2147481901;display:flex;align-items:center;gap:7px;padding:4px 11px;background:rgba(12,8,17,.84);border:1px solid rgba(var(--cis-realm-rgb),.5);border-radius:30px;color:rgb(var(--cis-realm-rgb));font:600 10px/1.3 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+.cis-realm-label span:first-child{font-size:15px;text-shadow:0 0 8px rgba(var(--cis-realm-rgb),.65)}
+.cis-historical .cis-realm-art{background:radial-gradient(ellipse at 50% 110%,rgba(var(--cis-realm-rgb),.17),transparent 55%);box-shadow:inset 0 0 50px #0004}
+#cis-access-panel .cis-lore{border-bottom:1px solid rgba(var(--cis-realm-rgb),.38);margin-bottom:12px;padding-bottom:12px}
+#cis-access-panel .cis-lore strong{color:rgb(var(--cis-realm-rgb));font-size:15px}
+#cis-access-panel .cis-lore p{margin:5px 0 8px}
+#cis-access-panel .cis-lore button{width:100%;color:rgb(var(--cis-realm-rgb))}
+body.climb50 .cis-realm-label{bottom:6px}
+body.mystic-wind .cis-realm-label{visibility:hidden}
+@media(max-width:700px),(max-height:480px){.cis-realm-label{display:none}.cis-realm-art i{width:18px;height:18px;opacity:.4}}
+@media(prefers-reduced-motion:reduce){.cis-realm-art{box-shadow:none}}
