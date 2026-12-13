@@ -74,6 +74,50 @@
     } else if (action === 'close') setPanel(false);
   });
 
+  // V5.16: cartografia temática por ambiente, sem alterar seus motores.
+  const route=decodeURIComponent(location.pathname).toLowerCase(), legacy=route.includes('/legado-v21/');
+  const file=route.split('/').pop()||'index.html';
+  const themes={
+    'alquimia.html':['Alquimia','Retorta lunar','♆','113,216,174','Combine essências e observe a mudança de cor.'],
+    'automatos.html':['Autômatos','Engrenagem viva','⚙','230,179,98','Investigue as peças e os mecanismos móveis.'],
+    'bestiario.html':['Bestiário','Selo da criatura','◈','222,112,131','Folheie as criaturas e examine seus símbolos.'],
+    'biblioteca.html':['Biblioteca','Índice arcano','✧','216,184,137','Explore os volumes e suas inscrições.'],
+    'catacumbas.html':['Catacumbas','Vigília dos ecos','☾','149,168,216','Percorra as passagens e observe os sinais.'],
+    'galeria de fotos.html':['Galeria de fotos','Prisma de memória','◇','194,152,237','Explore a composição e as imagens da coleção.'],
+    'galeria-classica.html':['Galeria geométrica','Poliedro astral','△','131,205,225','Examine as faces, formas e planos da galeria.'],
+    'galeria-prismas.html':['Galeria prismas','Refração espectral','✦','181,138,246','Interaja com as peças e suas mudanças de perspectiva.'],
+    'grimorio.html':['Grimório','Marca das páginas','☽','193,152,235','Abra as folhas e procure as marcas do livro.'],
+    'herbario.html':['Herbário','Raiz luminosa','✿','147,204,151','Examine as espécies, detalhes e folhas.'],
+    'jardim.html':['Jardim','Semente do crepúsculo','❋','164,212,117','Explore os caminhos e os sinais naturais.'],
+    'jogo.html':['O Caçador','Ascensão arcana','↟','222,140,218','Suba, recolha corações e cristais; ondas arcanas aos 70 m.'],
+    'loja de produtos.html':['Loja','Vitrine de relíquias','✷','237,183,111','Examine os produtos e suas informações antes de escolher.'],
+    'loja-legado.html':['Loja histórica','Arquivo de relíquias','◉','207,155,105','Explore a vitrine histórica preservada.'],
+    'relogio.html':['Relógio','Círculo das horas','◷','232,187,120','Observe os ciclos, ponteiros e engrenagens.'],
+    'teatro.html':['Teatro','Máscara do palco','❖','230,129,165','Explore as cenas e seus mecanismos de palco.'],
+    'index.html':['Portal','Limiar do olho','◉','222,178,125','Iniciar desperta o portal; som e vibração são opcionais.']
+  };
+  const theme=themes[file];
+  if(theme){
+    const [name,seal,glyph,rgb,hint]=theme;
+    root.style.setProperty('--cis-realm-rgb',rgb);
+    root.dataset.cisRealm=file.replace(/[^a-z0-9]/g,'-');
+    if(legacy)root.classList.add('cis-historical');
+    const art=document.createElement('div');art.className='cis-realm-art';art.setAttribute('aria-hidden','true');
+    art.innerHTML='<i></i><i></i><i></i><i></i>';document.body.append(art);
+    const label=document.createElement('div');label.className='cis-realm-label';
+    const icon=document.createElement('span');icon.textContent=glyph;icon.setAttribute('aria-hidden','true');
+    const title=document.createElement('span');title.textContent=seal+(legacy?' · Arquivo histórico':'');
+    label.append(icon,title);label.setAttribute('aria-hidden','true');document.body.append(label);
+    const lore=document.createElement('div');lore.className='cis-lore';
+    const caption=document.createElement('strong');caption.textContent=name+(legacy?' — legado':'');
+    const desc=document.createElement('p');desc.textContent=hint;
+    const mark=document.createElement('button');mark.type='button';
+    const key='mysite-explorado:'+ (legacy?'legado:':'')+file;
+    const updateMark=()=>{const active=readPref(key)==='sim';mark.textContent=active?'✦ Selo registrado':'Registrar selo';mark.setAttribute('aria-pressed',String(active));};
+    mark.addEventListener('click',()=>{writePref(key,readPref(key)==='sim'?'nao':'sim');updateMark()});updateMark();
+    lore.append(caption,desc,mark);panel.insertBefore(lore,panel.firstChild);
+  }
+
   const depthSelector = '.artifact,.prism,.frame,.ware,.product,.card,.room-frame,.photo-frame';
   document.querySelectorAll(depthSelector).forEach((element, index) => {
     if (index > 80) return;
