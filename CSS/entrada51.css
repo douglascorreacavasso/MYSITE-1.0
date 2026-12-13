@@ -17,6 +17,6 @@ body[data-entry51].revealing513 #eye-toggle .css-eye .pyramid{filter:drop-shadow
 body[data-entry51].awakening51 #entry51:before{animation:entry-light54 1.05s ease-out both}
 @keyframes seal513{0%{transform:rotateY(0) scale(1);opacity:1}35%{transform:rotateY(180deg) scale(.84);opacity:1}60%{transform:rotateY(360deg) scale(.34);opacity:.7}100%{transform:rotateY(360deg) scale(.1);opacity:0}}
 @keyframes eye-arrival513{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-body[data-entry51].revealing513 #magic-portal.compact52 #eye-toggle{top:calc(env(safe-area-inset-top,0px) + 42px);width:76px;height:70px}
-@media(max-height:480px) and (orientation:landscape){body[data-entry51].revealing513 #magic-portal.compact52 #eye-toggle{top:50%;left:calc(38px + env(safe-area-inset-left,0px));width:64px;height:58px}}
+/* A transição de entrada mantém o olho no centro também em celulares. */
+body[data-entry51].revealing513 #magic-portal.orbit-compact518 #eye-toggle{top:50%;left:50%;width:25vmin;height:23vmin;min-width:48px;min-height:44px}
 @media(prefers-reduced-motion:reduce){body[data-entry51].awakening51 .entry-core51,body[data-entry51].revealing513 #eye-toggle,body[data-entry51].awakening51 #entry51:before{animation:none!important}}
