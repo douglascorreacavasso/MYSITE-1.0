@@ -185,3 +185,10 @@ html.cis-enhanced {
 
 /* V5.1: keep auxiliary controls away from triangular portal targets. */
 body.mystic-wind #cis-access{visibility:hidden} @media(max-width:600px),(max-height:480px){#cis-access>button{min-width:44px;min-height:44px}body[data-room] #cis-access{bottom:64px;right:6px}#cis-access-panel{max-height:70dvh;overflow:auto}}
+
+
+/* V5.14: keep environment controls usable on short and touch displays. */
+#cis-access-panel{max-height:65vh;max-height:65dvh;overflow:auto;overscroll-behavior:contain}
+#cis-access-panel button{min-height:44px;touch-action:manipulation}
+@media(any-pointer:coarse){.cis-enhanced [data-cis-depth]{will-change:auto}.cis-enhanced body::after{mix-blend-mode:normal;opacity:.45}#cis-access>button{min-width:44px;min-height:44px}}
+html.cis-enhanced.cis-motion-off .cis-reveal{opacity:1;translate:0}
