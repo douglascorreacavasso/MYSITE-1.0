@@ -1,3 +1,24 @@
+# Rodada V5.16 — comparativo integral do MySite
+
+A lista de 27 rotas foi recuperada de `auditoria_cis_paginas.json`; inclui dez ambientes históricos em `legado-v21/` e a antiga entrada `PHP/login.html`, que agora redireciona ao portal público. Não são 27 destinos exclusivos do menu. O site ativo continua preservado.
+
+O workflow [MySite - comparativo visual CIS 27 páginas](../../actions/workflows/cis-comparativo.yml) usa três checkouts: original histórico `974fd6cc7cce5c8e75e8dfe28cba7d70e4a1ca77` (pai do commit que adicionou a camada CIS), CIS `f1596178d07c30b48116a07520c92e82554aa709`, e revisão V5.16 `103dd41a5ceabee7e528d6a9492cce81629ab287`. A captura é feita em Chromium 1440 × 900, em servidor local, com recursos externos bloqueados e movimento reduzido. O comparativo usa o medidor DOM nativo, o analisador nativo e o gerador nativo do CIS; o adaptador de captura usa Playwright Python, não o importador de link integral. A réplica gerada não substitui o original e não é declarada funcional em jogos, serviços e interações dinâmicas.
+
+O relatório PDF A3 prevê 27 folhas, cada uma com original, saída automática CIS e revisão criativa real. As réplicas e seus arquivos ficam nos artefatos separados dos três lotes. O PDF é consolidado com manifesto, identificação dos commits e pré-renderização. Se alguma captura não existir, a falta é marcada explicitamente; o workflow não declara 81 prints sem contabilizá-los. Execução: https://github.com/douglascorreacavasso/MYSITE-1.0/actions/runs/49067151414. Situação inicial: execução iniciada, conclusão ainda não confirmada.
+
+## Alterações criativas aplicadas
+
+- Camada compartilhada com identidade por rota: moldura, halo, selo e orientação específica de cada ambiente, galeria, loja e jogo. Selos de visita persistentes, sem bloquear cliques do site. Rotas de legado preservam seus motores e recebem identificação histórica; antiga entrada redirecionada recebe a identidade do portal. Movimento reduzido e viewport estreito continuam respeitados.
+- O Caçador: escalada procedural contínua preservada, camadas arquitetônicas com deslocamento vertical acompanhando a câmera; estratos surreais de olhos e círculos com intensidade crescente. Onda arcana desbloqueada aos 70 m exibidos, com alcance crescente, dano efetivo a inimigos e guardião, limite de um acerto por alvo em cada onda e intervalo separado dos disparos normais. Corações e cristais mais frequentes, mantendo recuperação, aumento de poder e controles existentes. Modo clássico preservado.
+- O usuário vê a mesma página em três estados distintos. A terceira é uma implementação sobre o site funcional, não uma imagem gerada nem uma réplica estática.
+- Limitação: a criatividade nesta rodada usa componentes comuns parametrizados por sala, não 27 motores reescritos individualmente. Teste físico de celular, uso prolongado, áudio e progressão extrema precisam de avaliação complementar.
+
+Commits: `51833054efc289c7da759cfc37cdda79017b975f` (ondas e bônus); `cd04c87c409c90a79d2c92a8ee4d44fb94256b5f` (visual do jogo); `813f0dafa70384e20492c82387e9bf23048e5af4` (cartografia e selos); `baaf40bb6a922644bd890d8e9d3641460dae0990` (CSS); `6148c2f4736e4c78b82a7129cded18f646eea6f5` (portal); `42628335686f1e8c3adec323fb436c85e415857f` (cache); `863d886b2064ae7618f7757897033cc052628406` (comparativo); `103dd41a5ceabee7e528d6a9492cce81629ab287` (workflow). Regressão de jogo e integração de rotas: https://github.com/douglascorreacavasso/MYSITE-1.0/actions/runs/49067235701.
+
+---
+
+## Evidências da primeira execução (registro histórico, 12/12/2026)
+
 # Evidências do teste CIS no MYSITE
 
 Data: 12/12/2026  
