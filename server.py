@@ -203,11 +203,23 @@ def merge_news(items):
   by_url[item['url']]=item;titles.add(key)
  # Balance categories and retain a bounded collection.
  groups={}
- for item in by_url.values():groups.setdefault(item['category'],[]).append(item)
+ for item in by_url.values():
+  groups.setdefault(item['category'],{}).setdefault(item['source'],[]).append(item)
  result=[]
- while any(groups.values()) and len(result)<240:
-  for group in groups.values():
-   if group and len(result)<240:result.append(group.pop(0))
+ # Round-robin categories AND publishers: one prolific publisher cannot
+ # crowd every other source out of the bounded collection.
+ cursors={category:0 for category in groups}
+ while len(result)<240:
+  progressed=False
+  for category,publishers in groups.items():
+   names=list(publishers)
+   for _ in names:
+    i=cursors[category]%len(names);cursors[category]+=1
+    group=publishers[names[i]]
+    if group:
+     result.append(group.pop(0));progressed=True;break
+   if len(result)>=240:break
+  if not progressed:break
  return result
 
 def load_collection():
