@@ -3,6 +3,8 @@
   if (window.__cisEnhancements || new URLSearchParams(location.search).has('portal-preview')) return;
   window.__cisEnhancements = true;
 
+  const path521 = decodeURIComponent(location.pathname).toLowerCase();
+  const protected521 = /(?:^|\/)(?:textos(?:-original)?|galeria[^/]*|loja[^/]*)\.html$/.test(path521);
   const root = document.documentElement;
   const reduceSystem = matchMedia('(prefers-reduced-motion: reduce)');
   const readPref = k => {try{return localStorage.getItem(k)}catch{return null}};
@@ -116,6 +118,24 @@
     const updateMark=()=>{const active=readPref(key)==='sim';mark.textContent=active?'✦ Selo registrado':'Registrar selo';mark.setAttribute('aria-pressed',String(active));};
     mark.addEventListener('click',()=>{writePref(key,readPref(key)==='sim'?'nao':'sim');updateMark()});updateMark();
     lore.append(caption,desc,mark);panel.insertBefore(lore,panel.firstChild);
+  }
+
+  // V5.21: improve the existing environmental controls without replacing room engines.
+  if (!protected521) {
+    const updateControls = () => {
+      panel.querySelector('[data-cis-action="motion"]').setAttribute('aria-pressed', String(motionOff));
+      panel.querySelector('[data-cis-action="contrast"]').setAttribute('aria-pressed', String(contrast));
+      const full = panel.querySelector('[data-cis-action="fullscreen"]');
+      if (!document.fullscreenEnabled) {full.disabled=true;full.title='Tela cheia indisponível neste navegador';}
+      else full.setAttribute('aria-pressed',String(!!document.fullscreenElement));
+    };
+    panel.addEventListener('click',()=>queueMicrotask(updateControls));
+    document.addEventListener('fullscreenchange',updateControls);
+    reduceSystem.addEventListener?.('change', e=>{motionOff=e.matches||readPref('mysite-motion')==='off';applyPrefs();updateControls()});
+    document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!shell.contains(e.target))setPanel(false)}, {passive:true});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;document.querySelectorAll('.cis-hover').forEach(e=>e.classList.remove('cis-hover'));}});
+    window.addEventListener('storage',e=>{if(e.key==='mysite-motion'||e.key==='mysite-contrast'){motionOff=reduceSystem.matches||readPref('mysite-motion')==='off';contrast=readPref('mysite-contrast')==='on';applyPrefs();updateControls()}});
+    updateControls();
   }
 
   const depthSelector = '.artifact,.prism,.frame,.ware,.product,.card,.room-frame,.photo-frame';
