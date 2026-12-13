@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: homologacao-v521
+  cancel-in-progress: true
 jobs:
   acervo:
     runs-on: ubuntu-latest
