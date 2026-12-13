@@ -24,3 +24,5 @@
 body.climb50 #magic-portal:not(.open) #eye-toggle{top:calc(100% - 115px)}
 html.cis-motion-off #magic-portal .portal-link{animation:none!important}
 @media(prefers-reduced-motion:reduce){#magic-portal .portal-veil{transition:none}}
+
+#magic-portal .portal-atlas{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:4;pointer-events:auto;background:#1b1325ed;border:1px solid #c7a16e;border-radius:4px;color:#ffdfaa;padding:8px 10px;font:600 12px system-ui;text-decoration:none}#magic-portal .portal-atlas[hidden]{display:none}#magic-portal .portal-atlas:focus-visible{outline:2px solid white}

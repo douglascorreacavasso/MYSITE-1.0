@@ -20,3 +20,5 @@ body[data-entry51].awakening51 #entry51:before{animation:entry-light54 1.05s eas
 /* A transição de entrada mantém o olho no centro também em celulares. */
 body[data-entry51].revealing513 #magic-portal.orbit-compact518 #eye-toggle{top:50%;left:50%;width:25vmin;height:23vmin;min-width:48px;min-height:44px}
 @media(prefers-reduced-motion:reduce){body[data-entry51].awakening51 .entry-core51,body[data-entry51].revealing513 #eye-toggle,body[data-entry51].awakening51 #entry51:before{animation:none!important}}
+
+.atlas-entry{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2;color:#f7d8a0;background:#1b1325e8;border:1px solid #a67e64;border-radius:4px;padding:10px 14px;font:600 14px system-ui;text-align:center;max-width:90%;text-decoration:none}.atlas-entry:focus-visible{outline:2px solid #fff;outline-offset:3px}.entered51 .atlas-entry,.awakening51 .atlas-entry{visibility:hidden}
