@@ -1,3 +1,9 @@
+## V5.18 — Correção do portal triangular no celular
+
+- Causa identificada: a regra `compact52` substituía os polígonos por uma grade retangular e interrompia a animação. A V5.18 retira essa variante e usa geometria triangular em qualquer dispositivo. Desktop conserva as duas órbitas originais com todas as 17 rotas do menu; telas compactas mantêm seis triângulos por grupo, com três grupos, olho central aberto e navegação por toque. O acesso por teclado e a preferência de movimento reduzido preservam a mesma forma, com órbita parada. Dimensões recalculadas ao girar o aparelho; controles de grupo reservam espaço fora da órbita. Não muda o conteúdo das páginas, o jogo ou a trilha V5.17.
+- Cache PWA atualizado para 5.18. Teste de regressão Chromium cobre desktop, dois celulares em retrato, paisagem, tablet, movimento reduzido, mudança de orientação, acesso às 17 rotas e toque no interior do triângulo; workflow: https://github.com/douglascorreacavasso/MYSITE-1.0/actions/runs/49067659134. Resultado ainda não confirmado; homologação em telefone físico não realizada.
+- Commits: `f35a95a05677f5a7b4815efc2efec28ade32f696`, `e0091da7d928cd9e54524bedd6e2089eec9422cb`, `7229fd868266d911886342ea275984d7d310b80c`, `196bb8835637f1e0fdf09549a258da78a2628848`, `800fb879997eca28cbd348e29b971e73967688fd`.
+
 ## V5.17 — Trilha procedural adaptativa do Caçador
 
 - Base mais recente conferida: V5.16 já possui ondas arcanas e estratos de fundo. Preservada integralmente a lógica `js/climb50.js`. Novo `js/climb-audio517.js` gera música original por região com oito escalas, motivos rítmicos, grave, sinos espectrais e pulsação dependente da fase do guardião e da vida baixa. Camadas sintetizadas por Web Audio, sem faixas externas. Mixer de música/efeitos, compressão dinâmica e limite de 12 vozes musicais; sons existentes passam pelo mixer. Trilha respeita mudo, pausa, aba oculta, fim e reinício; prévia não inicia trilha. Não altera texto, galeria nem física. Cache 5.17.
