@@ -1,0 +1,26 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const ctx = vm.createContext({console});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/climb50.js'),'utf8'),ctx);
+const create=vm.runInContext('createClimb50',ctx);
+let seed=20261213;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const m=create(rng),s=m.s,p=s.p;
+s.unlocked=true;s.power=3;s.altitude=699;s.nextBoss=1e9;
+assert.equal(m.shoot(false),true);assert.equal(s.waves.length,0,'ondas bloqueadas antes dos 70m');
+s.altitude=700;s.shotWait=0;
+assert.equal(m.shoot(false),true);assert.equal(s.waves.length,1);
+assert.ok(s.waves[0].damage>16);assert.ok(s.waveWait>0);
+s.shotWait=0;m.shoot(false);assert.equal(s.waves.length,1,'cooldown separado');
+s.shots=[];s.nextSpawn=0;m.step(1/120,{});
+assert.ok(s.enemies.length>0,'motor cria inimigo real');
+const e=s.enemies[0];e.x=p.x+p.w/2+28;e.y=p.y;e.age=2;e.delay=0;e.hp=e.maxHp=200;e.vx=e.vy=0;e.attackClock=100;
+const old=e.hp;for(let i=0;i<24;i++)m.step(1/120,{});
+assert.equal(s.waveHits,1,'uma onda acerta cada criatura uma vez');
+assert.equal(e.hp,old-(16+3*2));
+p.hp=2;m.collect({kind:'life'});assert.equal(p.hp,3);
+const power=s.power;m.collect({kind:'power'});assert.equal(s.power,power+1);
+for(let i=0;i<5;i++){s.highCamera-=1200;m.generate();}
+assert.ok(s.platforms.length>0);assert.ok(s.platforms.some(b=>b.y < -3000),'geração prossegue em alturas superiores');
+console.log('V5.16: desbloqueio, cooldown, dano único, recuperação, poder e geração de plataformas aprovados.');
