@@ -32,3 +32,12 @@ html.cis-motion-off #magic-portal .portal-link{animation:none!important}
 
 /* mobile13: stable geometry from frame one, inexpensive default previews. */
 #magic-portal .portal-live{position:absolute;top:max(60px,calc(env(safe-area-inset-top) + 60px));right:max(8px,env(safe-area-inset-right));z-index:4;pointer-events:auto;background:#1b1325ed;border:1px solid #c7a16e;border-radius:5px;color:#ffdfaa;padding:9px 10px;min-height:44px;font:600 12px system-ui;cursor:pointer}#magic-portal .portal-live[hidden]{display:none}#magic-portal.open #eye-toggle{transition:none}#magic-portal .portal-link{will-change:auto}#magic-portal #portal-outline polygon{filter:none}
+
+/* mobile14 — reduce concurrent paint layers while retaining a luminous central eye. */
+#magic-portal.orbit-touch .css-eye .radiance i:nth-of-type(n+13),#magic-portal.orbit-touch .css-eye .radiance em,#magic-portal.orbit-touch .css-eye .radiance u:nth-of-type(n+4),#magic-portal.orbit-touch .css-eye .radiance b{display:none;animation:none!important}
+#magic-portal.orbit-touch .css-eye .radiance u{filter:none}
+#magic-portal.orbit-touch .css-eye .radiance i{box-shadow:none}
+#magic-portal.orbit-touch .css-eye:not(.is-closed) .pyramid{filter:drop-shadow(0 0 7px #e7b575)}
+#magic-portal.orbit-touch .css-eye .radiance:before{animation:none}
+#magic-portal.orbit-touch[data-orbit-paused="true"] .css-eye .radiance *,#magic-portal.orbit-touch[data-orbit-paused="true"] .css-eye .iris{animation-play-state:paused!important}
+@media(max-width:600px),(any-pointer:coarse){body[data-entry51].entered51 .entry-triangle51{animation:none}body[data-entry51].entered51 #entry51:before{animation:none}}

@@ -11,5 +11,13 @@ const fs=require('node:fs');const js=fs.readFileSync(require('node:path').join(_
   for(let j=0;j<360;j++){g.geometry(1000+frames*34,false);frames++;for(const q of entries){const l=parseFloat(q.a.style.left),t=parseFloat(q.a.style.top),ww=parseFloat(q.a.style.width),hh=parseFloat(q.a.style.height);ok(ww>0&&hh>0&&ww<w&&hh<h,'bounded');ok(q.pts.every(([x,y])=>x>=0&&x<=w&&y>=0&&y<=h&&x>=l&&x<=l+ww&&y>=t&&y<=t+hh),'bounds');triangles++}}
   const p=g.phase();g.pause(true);g.geometry(1000+frames*34,false);ok(g.phase()===p,'pause continuity');g.pause(false);g.geometry(1034+frames*34,false);ok(g.phase()>=p&&g.phase()-p<.01,'resume continuity');
  }
- return {frames,triangles};
+ // Slow rendering must still advance at the intended rate (within bounded catch-up).
+ const t=1000+frames*34+100;
+ g.geometry(t,false);
+ const slowStart=g.phase();
+ for(let j=1;j<=4;j++)g.geometry(t+j*200,false);
+ ok(Math.abs(g.phase()-slowStart-800*.00012)<1e-8,'slow-frame rate');
+ const p2=g.phase();g.geometry(t+800+5000,false);
+ ok(Math.abs(g.phase()-p2-250*.00012)<1e-8,'bounded catch-up');
+ return {frames,triangles,slowFrameChecks:5};
 };console.log(verify(geom));
