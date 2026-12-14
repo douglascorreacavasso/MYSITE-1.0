@@ -8,6 +8,7 @@ on:
       - 'masmorra.html'
       - 'atlas.html'
       - 'codice.html'
+      - 'santuario.html'
       - 'CSS/atlas.css'
       - 'tests/masmorra-*.test.cjs'
       - 'tests/atlas-*.test.cjs'
