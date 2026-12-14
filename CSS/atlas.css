@@ -16,3 +16,7 @@
 #motion{width:1.2rem;height:1.2rem;min-height:0;accent-color:#e7bd7d;vertical-align:middle}.mission-panel label:has(#motion){display:flex;align-items:center;gap:.45rem;min-height:44px}
 
 .codice-card{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;padding:1.15rem;border:1px solid #88698a;border-radius:.9rem;background:radial-gradient(ellipse at top right,#49314d,#241a30 65%)}.codice-card h3{margin:.4rem 0;font-size:1.45rem}.codice-card p{margin:.3rem 0}.codice-card .codice-count{color:#f1ca8a;font-size:.9rem}.codice-card .primary{margin-top:auto}.codice-card .eyebrow{font-size:.75rem}
+
+/* Expedition mobile: stable touch targets, no accidental zoom on rapid taps. */
+.controls button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}.controls button:active{background:#fff0c9;transform:scale(.96)}
+@media(max-width:600px),(any-pointer:coarse){.controls{grid-template-columns:repeat(3,minmax(48px,64px));gap:8px}.controls button{min-height:56px;font-size:1.35rem}.expedition-actions button{min-height:44px;touch-action:manipulation}.toolbar label{min-width:0}.toolbar select{width:100%}.panel{padding:clamp(.65rem,3vw,1.1rem)}.board{max-height:52dvh;object-fit:contain}.board[data-mode="map"]{max-height:none}.status{overflow-wrap:anywhere}}

@@ -1,0 +1,73 @@
+"""Browser regression: actual canvas, storage and controls, not a fake DOM."""
+import os
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'capturas-masmorra'
+KEY = 'mysite-expedicao-ativa-v1'
+
+def saved(page):
+    return page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))", KEY)
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    server = ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_port}/'
+    try:
+        with sync_playwright() as pw:
+            engine=os.environ.get('PORTAL_ENGINE','chromium')
+            browser=getattr(pw,engine).launch()
+            for name,w,h,touch in [('desktop',1440,900,False),('mobile320',320,568,True),('mobile390',390,844,True),('landscape',844,390,True)]:
+                context=browser.new_context(viewport={'width':w,'height':h},is_mobile=touch,has_touch=touch,device_scale_factor=1,service_workers='block',reduced_motion='reduce')
+                page=context.new_page()
+                errors=[]
+                page.on('pageerror',lambda e:errors.append(str(e)))
+                page.route('**/*',lambda r:r.continue_() if r.request.url.startswith((url,'data:','blob:')) else r.abort())
+                page.goto(url+'masmorra.html?seed=browser-'+name+'&level=1&layout=chambers')
+                page.wait_for_function("(k)=>!!localStorage.getItem(k)",arg=KEY)
+                assert saved(page)['seed']=='browser-'+name
+                assert page.locator('#quality').input_value()==('eco' if touch else 'normal')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                def click(selector):
+                    element=page.locator(selector)
+                    (element.tap if touch else element.click)()
+                for _ in range(4):
+                    d=page.evaluate("""k=>{const r=JSON.parse(localStorage.getItem(k)),b=Arquitetura.generate(r.seed,r.level,Masmorra.generate,r.layout),m=Segredos.apply(b,Segredos.build(b),r.opened);return Perspectiva.hint(m,r.state)}""",KEY)
+                    direction={(0,-1):'up',(0,1):'down',(-1,0):'left',(1,0):'right'}[tuple(d)]
+                    before=saved(page)['state']['steps']
+                    click('[data-dir="'+direction+'"]')
+                    assert saved(page)['state']['steps']==before+1
+                click('#mode-3d')
+                assert page.locator('#board').get_attribute('data-mode')=='3d'
+                assert page.locator('#board').evaluate('(e)=>e.width')==(240 if touch else 480)
+                click('#hint')
+                assert 'Dica:' in page.locator('#stats').inner_text()
+                click('[data-dir="right"]')
+                before=saved(page)
+                page.reload()
+                assert saved(page)['state']==before['state']
+                assert saved(page)['heading']==before['heading']
+                assert page.locator('#board').get_attribute('data-mode')=='3d'
+                page.locator('#board').scroll_into_view_if_needed()
+                page.screenshot(path=str(OUT/(name+'-3d.png')))
+                if name=='mobile390':
+                    page.set_viewport_size({'width':844,'height':390})
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                click('#mode-map')
+                assert page.locator('#board').get_attribute('data-mode')=='map'
+                page.locator('#board').scroll_into_view_if_needed()
+                page.screenshot(path=str(OUT/(name+'-map.png')))
+                assert not errors,(name,errors)
+                print('APROVADO',engine,name,flush=True)
+                context.close()
+            browser.close()
+    finally:
+        server.shutdown()
+
+if __name__=='__main__':
+    main()

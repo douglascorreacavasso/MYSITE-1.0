@@ -1,0 +1,51 @@
+name: MySite - Atlas e masmorra
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'js/masmorra-*.js'
+      - 'js/atlas-*.js'
+      - 'masmorra.html'
+      - 'atlas.html'
+      - 'codice.html'
+      - 'CSS/atlas.css'
+      - 'tests/masmorra-*.test.cjs'
+      - 'tests/test_masmorra_browser.py'
+      - '.github/workflows/atlas-regressao.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  motores:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          for file in tests/masmorra-*.test.cjs tests/atlas-codice.test.cjs; do
+            node "$file" || exit 1
+          done
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python tests/test_masmorra_browser.py
+        env:
+          PORTAL_ENGINE: ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-masmorra-${{ matrix.engine }}
+          path: capturas-masmorra/
