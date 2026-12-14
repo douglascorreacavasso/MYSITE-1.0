@@ -8,3 +8,5 @@
 #room-status{color:#edc68b;font-family:Georgia,serif;min-height:1.5em;margin:.5rem 0}.toolbar select{max-width:100%;width:auto}
 
 #secret-status{color:#e6c58d;font-size:.95rem;margin:.5rem 0}#secret-action:disabled{opacity:.55;cursor:not-allowed}.expedition-actions button:disabled:hover{background:#e7bd7d;color:#191021}
+
+.mission-panel{margin:1rem 0;border:1px solid #765876;border-radius:.5rem;padding:.65rem .85rem}.mission-panel summary{cursor:pointer;color:#ffdfa3;font-weight:600}.mission-list{padding-left:0;list-style:none;margin:.5rem 0}.mission-list li{padding:.2rem 0;color:#dac8d9}.mission-list .mission-complete{color:#a7e6bf}.mission-panel p{font-size:.85rem;margin:.3rem 0}.achievement{border:1px solid #765876;border-radius:.65rem;padding:.8rem;background:#1b1526}.achievement h3{font-size:1.15rem;margin:0}.achievement p{font-size:.9rem;margin:.5rem 0}.achievement.earned{border-color:#d5b26f;background:#362a32}.achievement.earned h3{color:#ffda93}
