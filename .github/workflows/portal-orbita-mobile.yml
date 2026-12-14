@@ -13,6 +13,7 @@ on:
       - CSS/entrada51.css
       - tests/test_portal_orbita_mobile.py
       - tests/portal-orbita-geometria.test.cjs
+      - tests/portal-orbita-clock.test.cjs
       - .github/workflows/portal-orbita-mobile.yml
   workflow_dispatch:
 permissions:
@@ -31,7 +32,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: node --check js/portal.js && node --check js/portal-v520.js && node --check sw.js
-      - run: node tests/portal-orbita-geometria.test.cjs
+      - run: node tests/portal-orbita-geometria.test.cjs && node tests/portal-orbita-clock.test.cjs
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
       - run: python tests/test_portal_orbita_mobile.py

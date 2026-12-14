@@ -30,7 +30,7 @@ def snapshot(page):
 
 
 def check(s, compact, expected):
-    assert s["version"]=="5.20" and s["revision"]=="mobile14" and not s["compact"],s
+    assert s["version"]=="5.20" and s["revision"]=="mobile16" and not s["compact"],s
     m=min(s["w"],s["h"])
     assert abs(s["eyeW"]/m-.2)<.005 and abs(s["eyeH"]/m-.18333333)<.005,s
     assert (7<=s["font"]<=11.1) if compact else abs(s["font"]/m-.01333333)<.001,s
@@ -83,7 +83,7 @@ def main():
                 s=snapshot(page);check(s,touch,17)
                 # Measure movement before screenshot: WebKit capture can throttle animation frames.
                 if not reduce:
-                    page.wait_for_function("""p=>{const a=document.querySelector('#portal-outline polygon').getAttribute('points').split(' ')[0].split(',').map(Number);return Math.hypot(a[0]-p[0],a[1]-p[1])>1}""",arg=s["polys"][0][0],timeout=3000)
+                    page.wait_for_function("""p=>{const a=document.querySelector('#portal-outline polygon').getAttribute('points').split(' ')[0].split(',').map(Number);return Math.hypot(a[0]-p[0],a[1]-p[1])>1}""",arg=s["polys"][0][0],polling=100,timeout=3000)
                 else:
                     page.wait_for_timeout(450)
                 s2=snapshot(page);check(s2,touch,17)
