@@ -6,3 +6,5 @@
 #world-passage{margin-top:1rem;padding:.8rem;border:1px solid #d4a4f1;border-radius:.5rem;background:radial-gradient(ellipse at 80% 50%,#533371,#24172f)}#world-passage[hidden]{display:none}#world-passage strong{display:block;margin-bottom:.5rem}#specter-status{color:#a8dfd7;font-size:.9rem}.directory a[hidden]{display:none!important}.directory-search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}.directory-search input{flex:1;min-width:min(100%,160px)}
 
 #room-status{color:#edc68b;font-family:Georgia,serif;min-height:1.5em;margin:.5rem 0}.toolbar select{max-width:100%;width:auto}
+
+#secret-status{color:#e6c58d;font-size:.95rem;margin:.5rem 0}#secret-action:disabled{opacity:.55;cursor:not-allowed}.expedition-actions button:disabled:hover{background:#e7bd7d;color:#191021}
