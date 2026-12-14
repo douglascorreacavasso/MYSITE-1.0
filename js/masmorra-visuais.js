@@ -29,6 +29,26 @@ const Visuais = (function visualsFactory(){
   }else{ctx.font='bold '+Math.max(4,Math.floor(s))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=o.color;ctx.fillText(o.glyph,0,0)}
   ctx.restore();
  }
- return {frame,flicker,column,sprite};
+ function floorLines(w,h,eco=false){
+ const lines=[],far=eco?6:10;
+ const proj=(side,d)=>[w*(.5+side/(1.32*d)),h*(.5+.5/d)];
+ for(let d=1.5;d<=far;d+=1)lines.push({a:proj(-.66*d,d),b:proj(.66*d,d),depth:d});
+ for(let s=-Math.floor(far*.66)+.5;s<far*.66;s+=1){
+  const near=Math.max(1,Math.abs(s)/.66);
+  if(near<far)lines.push({a:proj(s,near),b:proj(s,far),depth:near});
+ }
+ return lines;
+}
+ function dust(seed,time,w,h,zbuf,count=24){
+ let hash=2166136261;for(const c of String(seed))hash=Math.imul(hash^c.charCodeAt(0),16777619)>>>0;
+ const rnd=()=>((hash=(Math.imul(hash,1664525)+1013904223)>>>0)/4294967296);
+ const dots=[];
+ for(let i=0;i<Math.min(24,Math.max(0,count));i++){
+  const a=rnd(),b=rnd(),d=.8+rnd()*5,c=rnd(),x=w*(.05+.9*((a+time*.000012*(.5+c))%1)),y=h*(.2+.6*((b+1-time*.000009*(.5+c)%1)%1)),column=Math.min(w-1,Math.floor(x));
+  if(d<zbuf[column])dots.push({x,y,depth:d,size:Math.max(.5,Math.min(1.5,1.3/d)),alpha:.1+.25*c});
+ }
+ return dots;
+}
+ return {frame,flicker,column,sprite,floorLines,dust};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Visuais;
