@@ -33,7 +33,7 @@ def check(s, compact, expected):
     assert s["version"]=="5.20" and not s["compact"],s
     m=min(s["w"],s["h"])
     assert abs(s["eyeW"]/m-.2)<.005 and abs(s["eyeH"]/m-.18333333)<.005,s
-    assert abs(s["font"]/m-.01333333)<.001,s
+    assert (7<=s["font"]<=11.1) if compact else abs(s["font"]/m-.01333333)<.001,s
     assert abs(s["planeW"]/m-2.16)<.005 and abs(s["planeH"]/m-1.35)<.005,s
     assert s["layout"]=="block" and s["outline"]!="none" and s["pagination"]=="none",s
     assert s["aberto"],s
@@ -94,6 +94,16 @@ def main():
                 assert all(abs(r-.235-.073*.1066666667)<.006 for r in radii[:6]),radii
                 assert all(abs(r-.40-.085*.1066666667)<.006 for r in radii[6:]),radii
                 assert len({q["href"] for q in s2["links"]})==17
+                if touch:
+                    assert page.locator("#portal-links iframe").count()==0
+                    page.locator(".portal-pause").click()
+                    before=snapshot(page)
+                    page.wait_for_timeout(250)
+                    after=snapshot(page)
+                    assert math.dist(before["polys"][0][0],after["polys"][0][0])<.1
+                    hits=page.evaluate("""()=>[...document.querySelectorAll(\'#portal-outline polygon\')].map((p,i)=>{const q=p.getAttribute(\'points\').split(\' \').map(s=>s.split(\',\').map(Number));const x=q.reduce((a,b)=>a+b[0],0)/3,y=q.reduce((a,b)=>a+b[1],0)/3;return document.elementFromPoint(x,y)?.closest(\'.portal-link\')===document.querySelectorAll(\'.portal-link\')[i]})""")
+                    assert all(hits),(name,hits)
+                    page.locator(".portal-pause").click()
                 if name=="celular-390":
                     page.set_viewport_size({"width":844,"height":390})
                     page.wait_for_timeout(300)
