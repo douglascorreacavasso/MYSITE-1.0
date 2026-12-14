@@ -17,7 +17,7 @@ def snapshot(page):
       const nav=document.querySelector('#magic-portal'), eye=document.querySelector('#eye-toggle');
       const r=eye.getBoundingClientRect(), p=nav.getBoundingClientRect();
       return {w:p.width,h:p.height,x:r.x+r.width/2,y:r.y+r.height/2,
-        version:nav.dataset.portalVersion,compact:nav.classList.contains('orbit-compact518'),eyeW:r.width,eyeH:r.height,font:parseFloat(getComputedStyle(nav.querySelector('.portal-label')).fontSize),planeW:parseFloat(nav.querySelector('.portal-plane').style.width),planeH:parseFloat(nav.querySelector('.portal-plane').style.height),
+        revision:nav.dataset.portalRevision,version:nav.dataset.portalVersion,compact:nav.classList.contains('orbit-compact518'),eyeW:r.width,eyeH:r.height,font:parseFloat(getComputedStyle(nav.querySelector('.portal-label')).fontSize),planeW:parseFloat(nav.querySelector('.portal-plane').style.width),planeH:parseFloat(nav.querySelector('.portal-plane').style.height),
         layout:getComputedStyle(document.querySelector('#portal-links')).display,
         pagination:getComputedStyle(document.querySelector('.portal-pages51')).display,
         aberto:!eye.querySelector('.css-eye').classList.contains('is-closed'),
@@ -30,7 +30,7 @@ def snapshot(page):
 
 
 def check(s, compact, expected):
-    assert s["version"]=="5.20" and not s["compact"],s
+    assert s["version"]=="5.20" and s["revision"]=="mobile13" and not s["compact"],s
     m=min(s["w"],s["h"])
     assert abs(s["eyeW"]/m-.2)<.005 and abs(s["eyeH"]/m-.18333333)<.005,s
     assert (7<=s["font"]<=11.1) if compact else abs(s["font"]/m-.01333333)<.001,s
@@ -74,11 +74,12 @@ def main():
                 page.route("**/*",lambda r:r.continue_() if r.request.url.startswith((url,"data:","blob:")) else r.abort())
                 page.goto(url+"portal-v520.html",wait_until="domcontentloaded",timeout=30000)
                 assert page.locator('meta[name="mysite-version"]').get_attribute("content")=="5.20"
-                assert page.locator('script[src="js/portal-v520.js"]').count()==1
+                assert page.locator('script[src^="js/portal-v520.js"]').count()==1
                 page.evaluate("""()=>{localStorage.setItem('mysite-portal-sound51','off');localStorage.setItem('mysite-haptic51','off')}""")
                 page.locator("#start51").click()
                 page.wait_for_selector("#magic-portal.open")
-                page.wait_for_timeout(1000)
+                s=snapshot(page);check(s,touch,17)
+                page.wait_for_timeout(500)
                 s=snapshot(page);check(s,touch,17)
                 page.screenshot(path=str(OUT/(name+".png")))
                 page.wait_for_timeout(450)
@@ -94,8 +95,8 @@ def main():
                 assert all(abs(r-.235-.073*.1066666667)<.006 for r in radii[:6]),radii
                 assert all(abs(r-.40-.085*.1066666667)<.006 for r in radii[6:]),radii
                 assert len({q["href"] for q in s2["links"]})==17
+                assert page.locator("#portal-links iframe").count()==0
                 if touch:
-                    assert page.locator("#portal-links iframe").count()==0
                     page.locator(".portal-pause").click()
                     before=snapshot(page)
                     page.wait_for_timeout(250)
@@ -109,7 +110,8 @@ def main():
                     page.wait_for_timeout(300)
                     check(snapshot(page),True,17)
                     page.screenshot(path=str(OUT/"celular-rotacao.png"))
-                if name=="movimento-reduzido":
+                if touch:
+                    page.locator(".portal-pause").click()
                     q=snapshot(page);pts=q["polys"][0]
                     x=sum(a[0] for a in pts)/3;y=sum(a[1] for a in pts)/3
                     page.touchscreen.tap(x,y)

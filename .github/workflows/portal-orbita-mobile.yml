@@ -12,6 +12,7 @@ on:
       - CSS/portal.css
       - CSS/entrada51.css
       - tests/test_portal_orbita_mobile.py
+      - tests/portal-orbita-geometria.test.cjs
       - .github/workflows/portal-orbita-mobile.yml
   workflow_dispatch:
 permissions:
@@ -30,6 +31,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: node --check js/portal.js && node --check js/portal-v520.js && node --check sw.js
+      - run: node tests/portal-orbita-geometria.test.cjs
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
       - run: python tests/test_portal_orbita_mobile.py
@@ -42,7 +44,7 @@ jobs:
           path: capturas-portal/
   publicado:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,13 +55,25 @@ jobs:
       - name: Verificar versão pública, sem usar o checkout como site
         run: |
           python - <<'PY'
-          import urllib.request
+          import hashlib, pathlib, time, urllib.request
           base='https://douglascorreacavasso.github.io/MYSITE-1.0/'
-          for p,marker in [('portal-v520.html','mysite-version" content="5.20"'),('js/portal-v520.js',"portalVersion='5.20'"),('CSS/portal-v520.css','V5.20')]:
-              with urllib.request.urlopen(base+p,timeout=20) as r:
-                  body=r.read().decode()
-                  assert marker in body, p
-                  print('PUBLICADO',p,r.status)
+          paths=['index.html','portal-v520.html','js/portal-v520.js','CSS/portal-v520.css']
+          expected={p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in paths}
+          for attempt in range(36):
+              stale=[]
+              for p in paths:
+                  try:
+                      req=urllib.request.Request(base+p+'?verify='+str(time.time_ns()),headers={'Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=15) as r:
+                          if hashlib.sha256(r.read()).hexdigest()!=expected[p]: stale.append(p)
+                  except Exception: stale.append(p)
+              if not stale:
+                  print('PUBLICADO: arquivos iguais ao commit')
+                  break
+              print('Aguardando publicação do commit:',stale,flush=True)
+              time.sleep(5)
+          else:
+              raise SystemExit('Publicação ainda não corresponde ao commit')
           PY
       - run: python tests/test_portal_orbita_mobile.py
         env:
