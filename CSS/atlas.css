@@ -20,3 +20,5 @@
 /* Expedition mobile: stable touch targets, no accidental zoom on rapid taps. */
 .controls button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}.controls button:active{background:#fff0c9;transform:scale(.96)}
 @media(max-width:600px),(any-pointer:coarse){.controls{grid-template-columns:repeat(3,minmax(48px,64px));gap:8px}.controls button{min-height:56px;font-size:1.35rem}.expedition-actions button{min-height:44px;touch-action:manipulation}.toolbar label{min-width:0}.toolbar select{width:100%}.panel{padding:clamp(.65rem,3vw,1.1rem)}.board{max-height:52dvh;object-fit:contain}.board[data-mode="map"]{max-height:none}.status{overflow-wrap:anywhere}}
+
+.route-card progress{width:100%;height:.75rem;accent-color:#e7bd7d}.route-tasks{list-style:none;padding:0;margin:.5rem 0;width:100%}.route-tasks li{padding:.5rem 0;border-bottom:1px solid #765876;overflow-wrap:anywhere}.route-tasks a{display:inline-block;padding:.3rem 0}.route-done{color:#b5edce}.route-earned{border-color:#e7bd7d}.route-reward{color:#ffdfa3;font-weight:650}.route-card{min-width:0}

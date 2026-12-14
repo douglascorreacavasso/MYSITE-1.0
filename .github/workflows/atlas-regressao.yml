@@ -10,6 +10,7 @@ on:
       - 'codice.html'
       - 'CSS/atlas.css'
       - 'tests/masmorra-*.test.cjs'
+      - 'tests/atlas-*.test.cjs'
       - 'tests/test_masmorra_browser.py'
       - '.github/workflows/atlas-regressao.yml'
   workflow_dispatch:
@@ -24,7 +25,7 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          for file in tests/masmorra-*.test.cjs tests/atlas-codice.test.cjs; do
+          for file in tests/masmorra-*.test.cjs tests/atlas-*.test.cjs; do
             node "$file" || exit 1
           done
   navegador:
