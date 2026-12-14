@@ -9,6 +9,7 @@ on:
       - 'atlas.html'
       - 'codice.html'
       - 'santuario.html'
+      - 'abismo.html'
       - 'CSS/atlas.css'
       - 'tests/masmorra-*.test.cjs'
       - 'tests/atlas-*.test.cjs'
