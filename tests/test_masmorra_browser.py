@@ -125,6 +125,18 @@ def main():
                 assert not page.locator('#abyss-board').get_attribute('aria-busy')
                 click('#abyss-map')
                 assert page.locator('#abyss-board').get_attribute('data-mode')=='map'
+                page.evaluate("""()=>{const B=AbismoFactory(Masmorra,Arquitetura),I=HabitantesAbismo,s=JSON.parse(localStorage.getItem(B.key)),ms=B.maps(s.seed),g=I.build(ms[s.floor],s.floor).guardian,d=I.distances(ms[s.floor],g.p,Infinity,ms[s.floor].exit);while(s.floors[s.floor].pos!==g.p){const m=ms[s.floor],p=s.floors[s.floor].pos,delta=Perspectiva.axes.find(([dx,dy])=>{const q=p+dx+dy*m.w;return d[q]>=0&&d[q]===d[p]-1});if(!delta)throw Error('no path');Object.assign(s,B.move(ms,s,...delta))}localStorage.setItem(B.key,JSON.stringify(s))}""")
+                page.reload()
+                assert page.locator('#abyss-encounter').is_visible()
+                click('[data-answer="1"]')
+                assert 'outra resposta' in page.locator('#abyss-status').inner_text()
+                click('[data-answer="0"]')
+                assert '1/3' in page.locator('#abyss-inscriptions').inner_text()
+                page.reload()
+                assert '1/3' in page.locator('#abyss-inscriptions').inner_text()
+                assert page.locator('#abyss-encounter button').count()==0
+                page.locator('#abyss-encounter').scroll_into_view_if_needed()
+                page.screenshot(path=str(OUT/(name+'-guardiao.png')))
                 assert not errors,(name,errors)
                 print('APROVADO',engine,name,flush=True)
                 context.close()
