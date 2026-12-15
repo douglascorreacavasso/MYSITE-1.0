@@ -137,6 +137,18 @@ def main():
                 assert page.locator('#abyss-encounter button').count()==0
                 page.locator('#abyss-encounter').scroll_into_view_if_needed()
                 page.screenshot(path=str(OUT/(name+'-guardiao.png')))
+                before=page.evaluate("JSON.parse(localStorage.getItem('mysite-abismo-v1'))")
+                direction=page.evaluate("""()=>{const s=JSON.parse(localStorage.getItem('mysite-abismo-v1')),m=AbismoFactory(Masmorra,Arquitetura).maps(s.seed)[s.floor],p=s.floors[s.floor];return ['up','right','down','left'][Perspectiva.axes.findIndex(d=>Masmorra.move(m,p,...d)!==p)]}""")
+                click('[data-dir="'+direction+'"]')
+                after=page.evaluate("JSON.parse(localStorage.getItem('mysite-abismo-v1'))")
+                assert after['wander'][1]['turn']==before['wander'][1]['turn']+1
+                page.reload()
+                assert page.evaluate("JSON.parse(localStorage.getItem('mysite-abismo-v1'))")['wander']==after['wander']
+                page.goto(url+'codice.html#abismo-conquistas')
+                assert page.locator('[data-title="descent"]').inner_text().endswith('Conquistado')
+                assert page.locator('#abyss-title-list article').count()==6
+                page.locator('#abyss-title-list').scroll_into_view_if_needed()
+                page.screenshot(path=str(OUT/(name+'-conquistas.png')))
                 assert not errors,(name,errors)
                 print('APROVADO',engine,name,flush=True)
                 context.close()

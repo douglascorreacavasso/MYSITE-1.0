@@ -5,6 +5,8 @@ function refresh(){let storage;try{storage=window.localStorage}catch{}
  document.getElementById('codice-summary').textContent=s.total+' descobertas registradas · '+s.rooms+'/10 ambientes com registros';
  document.querySelectorAll('[data-discovery]').forEach(e=>{e.textContent='Descobertas: '+(s.counts[e.dataset.discovery]||0)});
  document.getElementById('resume-expedition').textContent=Codice.active(Codice.read(storage,'mysite-expedicao-ativa-v1',null))?'Retomar expedição':'Explorar a masmorra';
+ const archive=ConquistasAbismo.clean(Codice.read(storage,ConquistasAbismo.key,null)),titles=document.getElementById('abyss-title-list');titles.replaceChildren();document.getElementById('abyss-title-summary').textContent=archive.earned.length+'/'+ConquistasAbismo.titles.length+' títulos conquistados';
+ for(const t of ConquistasAbismo.titles){const earned=archive.earned.includes(t.id),card=make('article',null,'codice-card'+(earned?' route-earned':''));card.dataset.title=t.id;card.append(make('h3',(earned?'✓ ':'○ ')+t.name),make('p',t.description),make('p',earned?'Conquistado':'A descobrir','route-reward'));titles.append(card)}
  const routes=Rotas.evaluate(raw,Progresso.summarize(history)),container=document.getElementById('route-cards');
  document.getElementById('route-summary').textContent=routes.filter(r=>r.done).length+'/'+routes.length+' rotas concluídas';
  container.replaceChildren();
