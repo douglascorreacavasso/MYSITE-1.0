@@ -113,6 +113,16 @@ def main():
                 assert 'Pavimento 1/3' in page.locator('#abyss-status').inner_text()
                 click('#abyss-down')
                 assert 'Pavimento 2/3' in page.locator('#abyss-status').inner_text()
+                page.emulate_media(reduced_motion='no-preference')
+                click('#abyss-up')
+                # The destination is committed before the visual animation, including on reload.
+                assert page.evaluate("JSON.parse(localStorage.getItem('mysite-abismo-v1')).floor")==0
+                page.wait_for_function("()=>!document.querySelector('#abyss-board').hasAttribute('aria-busy')")
+                assert page.locator('#abyss-down').is_enabled()
+                click('#abyss-down')
+                page.reload()
+                assert 'Pavimento 2/3' in page.locator('#abyss-status').inner_text()
+                assert not page.locator('#abyss-board').get_attribute('aria-busy')
                 click('#abyss-map')
                 assert page.locator('#abyss-board').get_attribute('data-mode')=='map'
                 assert not errors,(name,errors)

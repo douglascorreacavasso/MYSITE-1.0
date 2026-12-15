@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const B=AbismoFactory(Masmorra,Arquitetura),$=id=>document.getElementById(id),board=$('abyss-board'),ctx=board.getContext('2d'),seed=$('abyss-seed'),dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};let state,ms,rawView;const V=AbismoVisaoFactory(Perspectiva),mobile=window.matchMedia('(any-pointer: coarse), (max-width:600px)').matches;
+const B=AbismoFactory(Masmorra,Arquitetura),$=id=>document.getElementById(id),board=$('abyss-board'),ctx=board.getContext('2d'),seed=$('abyss-seed'),dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};let state,ms,rawView,transition=null,transitionRAF=0,transitionTimer=0;const V=AbismoVisaoFactory(Perspectiva),mobile=window.matchMedia('(any-pointer: coarse), (max-width:600px)').matches;
 try{const raw=JSON.parse(localStorage.getItem(B.key)||'null');if(raw&&typeof raw.seed==='string'){ms=B.maps(raw.seed);state=B.restore(raw,ms);if(state)rawView=raw.view}}catch{}
 if(!state){ms=B.maps(seed.value);state=B.initial(seed.value,ms)}seed.value=state.seed;let view=V.restore(rawView,mobile);if(!rawView)view.headings=ms.map((m,i)=>V.facing(m,state.floors[i].pos));
 function save(){try{localStorage.setItem(B.key,JSON.stringify({...state,view}));return true}catch{return false}}
@@ -28,21 +28,36 @@ function draw3d(m,s){
  const a=B.stairs(ms,state);if(a.up||a.down){ctx.textBaseline='bottom';ctx.fillText(a.down?(state.floor===2?'Limiar final ao alcance':'Escada de descida ao alcance'):'Escada de subida ao alcance',w/2,h-5)}
 }
 function render(msg=''){const m=ms[state.floor],s=state.floors[state.floor],summary=B.summary(state),a=B.stairs(ms,state);
- board.dataset.mode=view.mode;view.mode==='3d'?draw3d(m,s):drawMap(m,s);
+ board.dataset.mode=view.mode;if(!transition){view.mode==='3d'?draw3d(m,s):drawMap(m,s)}
  $('abyss-map').setAttribute('aria-pressed',String(view.mode==='map'));$('abyss-3d').setAttribute('aria-pressed',String(view.mode==='3d'));$('abyss-quality').value=view.quality;
  $('abyss-help').textContent=view.mode==='3d'?'↑/↓ avançar ou recuar · ←/→ girar.':'Setas e WASD: pontos cardeais.';
  board.setAttribute('aria-label',view.mode==='3d'?'Perspectiva do pavimento, direção '+V.names[view.headings[state.floor]]:'Mapa do pavimento atual');
  $('abyss-status').textContent=(msg?msg+' · ':'')+B.names[state.floor]+' · Pavimento '+(state.floor+1)+'/3 · Runas '+summary.runes+'/9 · Passos '+summary.steps;
  $('abyss-floors').replaceChildren();for(let i=0;i<3;i++){const e=document.createElement('span');e.className=i===state.floor?'current-floor':'';e.textContent=(i>state.deepest?'▣ ':i===state.floor?'◆ ':'○ ')+(i+1)+' · '+B.names[i]+' · '+state.floors[i].found.length+'/3';$('abyss-floors').append(e)}
- $('abyss-up').disabled=!a.up;$('abyss-down').disabled=!a.down;$('abyss-down').textContent=state.floor===2?'Concluir expedição':'↓ Descer escada';$('abyss-win').hidden=!state.won;document.querySelectorAll('[data-dir]').forEach(b=>{b.disabled=state.won;b.setAttribute('aria-label',(view.mode==='3d'?{up:'Avançar',down:'Recuar',left:'Girar à esquerda',right:'Girar à direita'}:{up:'Norte',down:'Sul',left:'Oeste',right:'Leste'})[b.dataset.dir])});
+ $('abyss-up').disabled=!!transition||!a.up;$('abyss-down').disabled=!!transition||!a.down;for(const id of ['abyss-map','abyss-3d','abyss-quality','abyss-hint','abyss-new'])$(id).disabled=!!transition;$('abyss-down').textContent=state.floor===2?'Concluir expedição':'↓ Descer escada';$('abyss-win').hidden=!state.won;document.querySelectorAll('[data-dir]').forEach(b=>{b.disabled=state.won||!!transition;b.setAttribute('aria-label',(view.mode==='3d'?{up:'Avançar',down:'Recuar',left:'Girar à esquerda',right:'Girar à direita'}:{up:'Norte',down:'Sul',left:'Oeste',right:'Leste'})[b.dataset.dir])});
 }
 function update(next,msg){if(next===state){render(msg);return}state=next;const saved=save();render(saved?msg:(msg?msg+' · ':'')+'Não foi possível salvar.')}
-function move(dir){if(state.won)return;const c=V.command(view.mode,view.headings[state.floor],dir);if(!c)return;view.headings[state.floor]=c.heading;if(!c.delta){render(save()?'':'Não foi possível salvar.');return}const n=B.move(ms,state,...c.delta);if(n===state){save();render('Passagem bloqueada.')}else update(n,'')}
+function move(dir){if(state.won||transition)return;const c=V.command(view.mode,view.headings[state.floor],dir);if(!c)return;view.headings[state.floor]=c.heading;if(!c.delta){render(save()?'':'Não foi possível salvar.');return}const n=B.move(ms,state,...c.delta);if(n===state){save();render('Passagem bloqueada.')}else update(n,'')}
 document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{move(b.dataset.dir);board.focus({preventScroll:true})});board.addEventListener('keydown',e=>{const d=keys[e.key];if(d){e.preventDefault();move(d)}});
-function travel(dir){const n=B.travel(ms,state,dir);if(n===state)return;if(n.floor!==state.floor)view.headings[n.floor]=V.facing(ms[n.floor],n.floors[n.floor].pos);update(n,n.won?'Expedição concluída!':dir==='up'?'Subindo ao pavimento anterior.':'Descendo ao próximo pavimento.')}
+function finishTransition(){if(!transition)return;const message=transition.message;transition=null;cancelAnimationFrame(transitionRAF);clearTimeout(transitionTimer);transitionRAF=transitionTimer=0;board.removeAttribute('aria-busy');render(message)}
+function drawTransition(now){if(!transition)return;const w=view.quality==='eco'?240:480,h=w*5/8;if(board.width!==w)board.width=w;if(board.height!==h)board.height=h;const f=EscadasAbismo.frame(transition.dir,now-transition.start,w,h,transition.mesh);
+ ctx.fillStyle='#100b19';ctx.fillRect(0,0,w,h);
+ const palette={wall:[112,87,125],ceiling:[65,47,77],tread:[144,119,148],riser:[93,70,105],landing:[130,105,136],exit:[38,25,55]};
+ for(const p of f.faces){const shade=Math.max(.24,1/(1+p.depth*.18)),color=palette[p.kind];ctx.fillStyle='rgb('+color.map(v=>Math.round(v*shade)).join(',')+')';ctx.beginPath();ctx.moveTo(...p.points[0]);for(const v of p.points.slice(1))ctx.lineTo(...v);ctx.closePath();ctx.fill();if(view.quality==='normal'){ctx.strokeStyle='rgba(15,9,25,.45)';ctx.lineWidth=.75;ctx.stroke()}}
+ const glow=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.65);glow.addColorStop(0,'rgba(0,0,0,0)');glow.addColorStop(1,'rgba(3,1,7,.85)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#ffe1ad';ctx.font='bold '+Math.max(11,Math.round(h*.055))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(transition.dir==='up'?'Subindo…':'Descendo…',w/2,h-8);
+ if(f.done){finishTransition();return}transitionRAF=requestAnimationFrame(drawTransition);
+}
+function travel(dir){if(transition)return;const n=B.travel(ms,state,dir);if(n===state)return;const changed=n.floor!==state.floor;if(changed)view.headings[n.floor]=V.facing(ms[n.floor],n.floors[n.floor].pos);
+ const message=n.won?'Expedição concluída!':dir==='up'?'Pavimento anterior alcançado.':'Próximo pavimento alcançado.';
+ if(!changed||view.mode!=='3d'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){update(n,message);return}
+ state=n;const saved=save();transition={dir,start:performance.now(),mesh:EscadasAbismo.mesh(dir),message:saved?message:message+' · Não foi possível salvar.'};board.setAttribute('aria-busy','true');render(dir==='up'?'Subindo escada…':'Descendo escada…');drawTransition(transition.start);
+ transitionTimer=setTimeout(finishTransition,EscadasAbismo.duration+200);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finishTransition()});window.addEventListener('pagehide',finishTransition);
 $('abyss-up').onclick=()=>travel('up');$('abyss-down').onclick=()=>travel('down');
-for(const [id,mode] of [['abyss-map','map'],['abyss-3d','3d']])$(id).onclick=()=>{view.mode=mode;render(save()?'':'Não foi possível salvar.')};
-$('abyss-quality').onchange=()=>{view.quality=$('abyss-quality').value==='normal'?'normal':'eco';render(save()?'':'Não foi possível salvar.')};
-$('abyss-hint').onclick=()=>{if(state.won){render('Expedição concluída.');return}if(B.stairs(ms,state).down){render('Use o botão de descida.');return}const d=Perspectiva.hint(ms[state.floor],state.floors[state.floor]);render(d?'Dica: '+(view.mode==='3d'?V.relative(view.headings[state.floor],d):'siga para '+({'0,-1':'norte','0,1':'sul','-1,0':'oeste','1,0':'leste'}[d.join(',')]))+'.':'Nenhuma dica necessária.')};
-$('abyss-setup').onsubmit=e=>{e.preventDefault();if(B.summary(state).steps>0&&!state.won&&!window.confirm('Substituir esta expedição do abismo?'))return;ms=B.maps(seed.value);state=B.initial(seed.value,ms);view.headings=ms.map(m=>V.facing(m,m.start));seed.value=state.seed;render(save()?'Nova expedição.':'Não foi possível salvar.')};
+for(const [id,mode] of [['abyss-map','map'],['abyss-3d','3d']])$(id).onclick=()=>{if(transition)return;view.mode=mode;render(save()?'':'Não foi possível salvar.')};
+$('abyss-quality').onchange=()=>{if(transition)return;view.quality=$('abyss-quality').value==='normal'?'normal':'eco';render(save()?'':'Não foi possível salvar.')};
+$('abyss-hint').onclick=()=>{if(transition)return;if(state.won){render('Expedição concluída.');return}if(B.stairs(ms,state).down){render('Use o botão de descida.');return}const d=Perspectiva.hint(ms[state.floor],state.floors[state.floor]);render(d?'Dica: '+(view.mode==='3d'?V.relative(view.headings[state.floor],d):'siga para '+({'0,-1':'norte','0,1':'sul','-1,0':'oeste','1,0':'leste'}[d.join(',')]))+'.':'Nenhuma dica necessária.')};
+$('abyss-setup').onsubmit=e=>{e.preventDefault();if(transition)return;if(B.summary(state).steps>0&&!state.won&&!window.confirm('Substituir esta expedição do abismo?'))return;ms=B.maps(seed.value);state=B.initial(seed.value,ms);view.headings=ms.map(m=>V.facing(m,m.start));seed.value=state.seed;render(save()?'Nova expedição.':'Não foi possível salvar.')};
 render(save()?'':'Armazenamento indisponível.')})();
