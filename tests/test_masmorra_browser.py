@@ -96,6 +96,25 @@ def main():
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 page.locator('#abyss-board').scroll_into_view_if_needed()
                 page.screenshot(path=str(OUT/(name+'-abismo.png')))
+                click('#abyss-3d')
+                assert page.locator('#abyss-board').get_attribute('data-mode')=='3d'
+                assert page.locator('#abyss-board').evaluate('(e)=>e.width')==(240 if touch else 480)
+                before=page.evaluate("JSON.parse(localStorage.getItem('mysite-abismo-v1'))")
+                click('[data-dir="right"]')
+                after=page.evaluate("JSON.parse(localStorage.getItem('mysite-abismo-v1'))")
+                assert after['floors']==before['floors']
+                assert after['view']['headings'][1]==(before['view']['headings'][1]+1)%4
+                page.reload()
+                assert page.locator('#abyss-board').get_attribute('data-mode')=='3d'
+                assert page.evaluate("JSON.parse(localStorage.getItem('mysite-abismo-v1'))")['view']==after['view']
+                page.locator('#abyss-board').scroll_into_view_if_needed()
+                page.screenshot(path=str(OUT/(name+'-abismo-3d.png')))
+                click('#abyss-up')
+                assert 'Pavimento 1/3' in page.locator('#abyss-status').inner_text()
+                click('#abyss-down')
+                assert 'Pavimento 2/3' in page.locator('#abyss-status').inner_text()
+                click('#abyss-map')
+                assert page.locator('#abyss-board').get_attribute('data-mode')=='map'
                 assert not errors,(name,errors)
                 print('APROVADO',engine,name,flush=True)
                 context.close()
