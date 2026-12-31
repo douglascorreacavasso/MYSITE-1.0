@@ -28,3 +28,5 @@
 .abyss-floors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.5rem;margin:.75rem 0}.abyss-floors span{padding:.55rem;border:1px solid #765876;border-radius:.5rem;font-size:.85rem;overflow-wrap:anywhere}.abyss-floors .current-floor{border-color:#e7bd7d;color:#ffdfa3;background:#382648}#abyss-win[hidden]{display:none}#abyss-board{image-rendering:pixelated}.panel button:disabled{opacity:.5;cursor:not-allowed}
 
 #abyss-encounter[hidden]{display:none}#abyss-encounter button{margin:.25rem .35rem .25rem 0;touch-action:manipulation}#abyss-fragments:empty{display:none}#abyss-fragments{color:#f8dfa9;padding-left:1.3rem}#abyss-status:focus{outline:2px solid #e7bd7d;outline-offset:3px}
+
+#destination-hint{margin:.4rem 0 1rem;color:#d9c6df;font-size:.9rem}#destination-empty{padding:.8rem;border:1px solid #88698a;border-radius:.5rem;color:#ffdfa3}#destination-empty[hidden]{display:none}.directory-search button{font-size:.9rem}#destination-count{flex-basis:100%}
